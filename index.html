@@ -1,374 +1,333 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#8b101c">
-<meta name="description" content="Sindh Youth Literature Festival — Celebrating Literature, Culture, Creativity and Youth.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Sindh Youth Literature Festival | SYLF</title>
+  <title>Sindh Youth Literature Festival | SYLF</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="description" content="Sindh Youth Literature Festival — celebrating literature, culture, art, ideas and young talent.">
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 
-<link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<!-- TOP BAR -->
-<div class="topbar">
-  <span>CELEBRATING LITERATURE • CULTURE • YOUTH</span>
-  <span>HYDERABAD, SINDH, PAKISTAN</span>
-</div>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav-container">
 
-<!-- HEADER -->
-<header class="header">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">SYLF</span>
+        <span class="logo-text">
+          <strong>Sindh Youth</strong>
+          <small>Literature Festival</small>
+        </span>
+      </a>
 
-  <a href="index.html" class="brand">
-    <div class="logo">S<span>✳</span></div>
-    <div>
-      <strong>SYLF</strong>
-      <small>SINDH YOUTH LITERATURE FESTIVAL</small>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        ☰
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="festival.html">Festival</a>
+        <a href="programs.html">Programs</a>
+        <a href="upcoming-programs.html">Upcoming Programs</a>
+        <a href="speakers.html">Speakers</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="volunteer.html">Volunteer</a>
+        <a href="talent.html">Talent</a>
+        <a href="sponsors.html">Sponsors</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <a href="visitor-registration.html" class="nav-button">
+        Register Now
+      </a>
+
     </div>
-  </a>
+  </header>
 
-  <button class="menu-toggle" id="menuToggle">☰</button>
 
-  <nav id="mainNav">
-    <a href="index.html">HOME</a>
-    <a href="about.html">ABOUT US</a>
-    <a href="festival.html">FESTIVAL</a>
-    <a href="programmes.html">PROGRAMMES</a>
-    <a href="upcoming.html">UPCOMING</a>
-    <a href="speakers.html">SPEAKERS</a>
-    <a href="gallery.html">GALLERY</a>
-    <a href="volunteers.html">VOLUNTEERS</a>
-    <a href="sponsors.html">SPONSORS</a>
-    <a href="contact.html">CONTACT</a>
-  </nav>
+  <!-- HERO SECTION -->
+  <main>
 
-  <div class="header-actions">
-    <select id="languageSelect">
-      <option value="en">EN</option>
-      <option value="sd">سنڌي</option>
-      <option value="ur">اردو</option>
-    </select>
-    <a href="visitor-registration.html" class="register-btn">REGISTER ↗</a>
-  </div>
+    <section class="hero">
+      <div class="hero-overlay"></div>
 
-</header>
+      <div class="container hero-content">
 
-<main>
+        <span class="eyebrow">
+          Literature • Culture • Art • Ideas
+        </span>
 
-<!-- HERO -->
-<section class="hero">
+        <h1>
+          Where Stories<br>
+          <span>Bring Us Together</span>
+        </h1>
 
-  <div class="hero-overlay"></div>
+        <p>
+          Celebrating the literary spirit, cultural heritage,
+          creative expression and emerging voices of Sindh.
+        </p>
 
-  <div class="hero-content">
+        <div class="hero-buttons">
+          <a href="visitor-registration.html" class="btn btn-primary">
+            Register as Visitor
+          </a>
 
-    <span class="eyebrow">A CELEBRATION OF IDEAS AND IMAGINATION</span>
+          <a href="volunteer.html" class="btn btn-outline">
+            Become a Volunteer
+          </a>
+        </div>
 
-    <h1>
-      WHERE IDEAS<br>
-      <em>FIND THEIR VOICE.</em>
-    </h1>
+      </div>
 
-    <p>
-      Sindh Youth Literature Festival brings together
-      writers, readers, thinkers, artists and young
-      minds to celebrate literature, culture and creativity.
-    </p>
+      <div class="hero-bottom">
+        <span>SINDH YOUTH LITERATURE FESTIVAL</span>
+        <span>Celebrating Words, Culture & Creativity</span>
+      </div>
+    </section>
 
-    <div class="hero-buttons">
-      <a href="festival.html" class="btn-red">EXPLORE THE FESTIVAL ↗</a>
-      <a href="visitor-registration.html" class="btn-outline">GET YOUR PASS</a>
+
+    <!-- INTRODUCTION -->
+    <section class="intro-section section-padding">
+      <div class="container intro-grid">
+
+        <div>
+          <span class="section-label">WELCOME TO SYLF</span>
+
+          <h2>
+            A Platform for<br>
+            <span>Ideas & Expression</span>
+          </h2>
+        </div>
+
+        <div class="intro-text">
+          <p>
+            Sindh Youth Literature Festival is a platform dedicated
+            to literature, art, culture, dialogue and youth creativity.
+            It brings together writers, poets, artists, students,
+            thinkers and communities.
+          </p>
+
+          <a href="about.html" class="text-link">
+            Discover Our Story →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- FESTIVAL HIGHLIGHTS -->
+    <section class="highlights-section section-padding">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label">EXPLORE SYLF</span>
+          <h2>Experience the Festival</h2>
+          <p>
+            Discover the different dimensions of literature,
+            culture and creative expression.
+          </p>
+        </div>
+
+        <div class="highlight-grid">
+
+          <a href="festival.html" class="highlight-card">
+            <span class="card-number">01</span>
+            <h3>The Festival</h3>
+            <p>Explore the vision, spirit and experience of SYLF.</p>
+            <span class="card-link">Explore →</span>
+          </a>
+
+          <a href="programs.html" class="highlight-card">
+            <span class="card-number">02</span>
+            <h3>Programs</h3>
+            <p>Literary sessions, conversations, performances and more.</p>
+            <span class="card-link">Explore →</span>
+          </a>
+
+          <a href="speakers.html" class="highlight-card">
+            <span class="card-number">03</span>
+            <h3>Speakers</h3>
+            <p>Meet the voices, writers, thinkers and creative minds.</p>
+            <span class="card-link">Explore →</span>
+          </a>
+
+          <a href="talent.html" class="highlight-card">
+            <span class="card-number">04</span>
+            <h3>Youth Talent</h3>
+            <p>A space for young creators to share their abilities.</p>
+            <span class="card-link">Explore →</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- UPCOMING PROGRAMS -->
+    <section class="upcoming-section section-padding">
+      <div class="container upcoming-grid">
+
+        <div>
+          <span class="section-label">WHAT'S NEXT</span>
+          <h2>Upcoming<br><span>Programs</span></h2>
+
+          <p>
+            Stay connected with upcoming festival activities,
+            literary gatherings, workshops and cultural events.
+          </p>
+
+          <a href="upcoming-programs.html" class="btn btn-primary">
+            View All Programs
+          </a>
+        </div>
+
+        <div class="upcoming-visual">
+          <div class="visual-content">
+            <span>SYLF</span>
+            <h3>Ideas. Voices. Possibilities.</h3>
+            <p>Be part of the next chapter.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- VOLUNTEER CTA -->
+    <section class="volunteer-section section-padding">
+      <div class="container volunteer-content">
+
+        <span class="section-label">BE PART OF THE TEAM</span>
+
+        <h2>
+          Your Energy.<br>
+          Your Ideas. <span>Your Festival.</span>
+        </h2>
+
+        <p>
+          Join the SYLF volunteer team, contribute your skills,
+          work with creative people and become part of a cultural
+          experience.
+        </p>
+
+        <a href="volunteer.html" class="btn btn-light">
+          Explore Volunteering
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- GALLERY PREVIEW -->
+    <section class="gallery-section section-padding">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label">MOMENTS & MEMORIES</span>
+          <h2>Festival Gallery</h2>
+          <p>Explore moments from literature, art and culture.</p>
+        </div>
+
+        <div class="gallery-preview">
+          <div class="gallery-box gallery-box-one">Literature</div>
+          <div class="gallery-box gallery-box-two">Culture</div>
+          <div class="gallery-box gallery-box-three">Creativity</div>
+        </div>
+
+        <div class="center-button">
+          <a href="gallery.html" class="btn btn-primary">
+            View Full Gallery
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- REGISTRATION CTA -->
+    <section class="register-section section-padding">
+      <div class="container register-content">
+
+        <span class="section-label">JOIN THE EXPERIENCE</span>
+
+        <h2>Be Part of Something Meaningful.</h2>
+
+        <p>
+          Register as a visitor and become part of
+          Sindh Youth Literature Festival.
+        </p>
+
+        <a href="visitor-registration.html" class="btn btn-primary">
+          Register Now
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="container footer-grid">
+
+      <div class="footer-brand">
+        <a href="index.html" class="logo footer-logo">
+          <span class="logo-mark">SYLF</span>
+          <span class="logo-text">
+            <strong>Sindh Youth</strong>
+            <small>Literature Festival</small>
+          </span>
+        </a>
+
+        <p>
+          Celebrating literature, culture, art,
+          ideas and the creative spirit of youth.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Explore</h3>
+        <a href="about.html">About</a>
+        <a href="festival.html">Festival</a>
+        <a href="programs.html">Programs</a>
+        <a href="speakers.html">Speakers</a>
+        <a href="gallery.html">Gallery</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>Get Involved</h3>
+        <a href="volunteer.html">Volunteer</a>
+        <a href="talent.html">Youth Talent</a>
+        <a href="sponsors.html">Sponsors</a>
+        <a href="visitor-registration.html">Visitor Registration</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+
     </div>
 
-    <div class="hero-note">
-      LITERATURE · CULTURE · EDUCATION · YOUTH
-    </div>
-
-  </div>
-
-  <div class="hero-caption">
-    ROOTED IN SINDH. OPEN TO THE WORLD.
-  </div>
-
-</section>
-
-<!-- INTRODUCTION -->
-<section class="intro section">
-
-  <div class="intro-image">
-    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=85" alt="Library and literature">
-  </div>
-
-  <div class="intro-content">
-
-    <span class="section-tag">ABOUT THE FESTIVAL</span>
-
-    <h2>
-      A NEW GENERATION.<br>
-      <em>A SHARED FUTURE.</em>
-    </h2>
-
-    <p>
-      Sindh Youth Literature Festival is a platform
-      dedicated to literature, education, culture,
-      creativity and youth empowerment.
-    </p>
-
-    <p>
-      Bringing together diverse voices and perspectives,
-      the festival aims to create opportunities for
-      meaningful conversations, artistic expression
-      and intellectual growth.
-    </p>
-
-    <a href="about.html" class="text-link">DISCOVER OUR STORY ↗</a>
-
-  </div>
-
-</section>
-
-<!-- FESTIVAL -->
-<section class="festival">
-
-  <div class="festival-content">
-
-    <span class="section-tag light">THE FESTIVAL</span>
-
-    <h2>
-      STORIES THAT<br>
-      <em>BRING US TOGETHER.</em>
-    </h2>
-
-    <p>
-      A meeting place for writers, poets, educators,
-      artists, students and cultural communities.
-    </p>
-
-    <a href="festival.html" class="btn-white">EXPLORE FESTIVAL ↗</a>
-
-  </div>
-
-  <div class="festival-image">
-    <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1000&q=85" alt="Festival gathering">
-  </div>
-
-</section>
-
-<!-- PROGRAMMES -->
-<section class="section programmes">
-
-  <div class="section-heading">
-    <div>
-      <span class="section-tag">EXPLORE</span>
-      <h2>OUR <em>PROGRAMMES.</em></h2>
-    </div>
-
-    <a href="programmes.html" class="text-link">VIEW ALL PROGRAMMES ↗</a>
-  </div>
-
-  <div class="programme-grid">
-
-    <a href="programmes.html" class="programme-card">
-      <span>✍</span>
-      <h3>LITERATURE & POETRY</h3>
-      <p>Poetry, books, writers and literary conversations.</p>
-    </a>
-
-    <a href="programmes.html" class="programme-card">
-      <span>📚</span>
-      <h3>BOOKS & PUBLISHING</h3>
-      <p>Book launches, publishers and reading culture.</p>
-    </a>
-
-    <a href="programmes.html" class="programme-card">
-      <span>🎓</span>
-      <h3>EDUCATION & IDEAS</h3>
-      <p>Learning, academic discussions and opportunities.</p>
-    </a>
-
-    <a href="programmes.html" class="programme-card">
-      <span>✦</span>
-      <h3>ART & CULTURE</h3>
-      <p>Music, theatre, heritage and creative expression.</p>
-    </a>
-
-    <a href="programmes.html" class="programme-card">
-      <span>◎</span>
-      <h3>YOUTH & INNOVATION</h3>
-      <p>Technology, entrepreneurship and young leadership.</p>
-    </a>
-
-    <a href="programmes.html" class="programme-card">
-      <span>♀</span>
-      <h3>WOMEN & LEADERSHIP</h3>
-      <p>Inclusion, representation and equal opportunities.</p>
-    </a>
-
-  </div>
-
-</section>
-
-<!-- UPCOMING -->
-<section class="upcoming">
-
-  <div>
-    <span class="section-tag light">WHAT'S NEXT</span>
-    <h2>UPCOMING<br><em>PROGRAMMES.</em></h2>
-    <p>Discover upcoming festival activities and announcements.</p>
-    <a href="upcoming.html" class="btn-white">EXPLORE UPCOMING EVENTS ↗</a>
-  </div>
-
-  <div class="upcoming-image">
-    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85" alt="Cultural event">
-  </div>
-
-</section>
-
-<!-- SPEAKERS -->
-<section class="section speakers">
-
-  <div class="section-heading">
-    <div>
-      <span class="section-tag">VOICES THAT INSPIRE</span>
-      <h2>MEET OUR <em>SPEAKERS.</em></h2>
-    </div>
-    <a href="speakers.html" class="text-link">VIEW SPEAKERS ↗</a>
-  </div>
-
-  <div class="speaker-banner">
-    <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1600&q=85" alt="Conference and speakers">
-    <div>
-      <h3>IDEAS. CONVERSATIONS. INSPIRATION.</h3>
-      <p>Celebrating the voices that inspire new generations.</p>
-    </div>
-  </div>
-
-</section>
-
-<!-- VOLUNTEERS -->
-<section class="volunteers">
-
-  <div class="volunteer-image">
-    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1000&q=85" alt="People working together">
-  </div>
-
-  <div class="volunteer-content">
-
-    <span class="section-tag light">BE PART OF THE TEAM</span>
-
-    <h2>
-      YOUR ENERGY.<br>
-      YOUR IDEAS.<br>
-      <em>YOUR FESTIVAL.</em>
-    </h2>
-
-    <p>
-      Become part of a passionate team.
-      Learn leadership, communication and event management
-      while contributing to literature and culture.
-    </p>
-
-    <a href="volunteers.html" class="btn-white">EXPLORE VOLUNTEERING ↗</a>
-
-  </div>
-
-</section>
-
-<!-- GALLERY -->
-<section class="section gallery">
-
-  <div class="section-heading">
-    <div>
-      <span class="section-tag">VISUAL STORIES</span>
-      <h2>FESTIVAL <em>GALLERY.</em></h2>
-    </div>
-
-    <a href="gallery.html" class="text-link">VIEW GALLERY ↗</a>
-  </div>
-
-  <div class="gallery-grid">
-
-    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=85" alt="Learning">
-    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=85" alt="Performance">
-    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=85" alt="Writing">
-
-  </div>
-
-</section>
-
-<!-- SPONSORS -->
-<section class="sponsors">
-
-  <span class="section-tag">PARTNER WITH US</span>
-
-  <h2>LET'S BUILD SOMETHING <em>MEANINGFUL.</em></h2>
-
-  <p>
-    Join us in supporting literature, education,
-    creativity and youth development across Sindh.
-  </p>
-
-  <a href="sponsors.html" class="btn-red">BECOME A PARTNER ↗</a>
-
-</section>
-
-<!-- REGISTRATION -->
-<section class="registration">
-
-  <div>
-    <span class="section-tag light">YOUR EXPERIENCE STARTS HERE</span>
-    <h2>BE PART OF<br><em>THE FESTIVAL.</em></h2>
-    <p>Register as a visitor and receive your digital festival pass.</p>
-  </div>
-
-  <a href="visitor-registration.html" class="btn-white">VISITOR REGISTRATION ↗</a>
-
-</section>
-
-</main>
-
-<!-- FOOTER -->
-<footer class="footer">
-
-  <div class="footer-top">
-
-    <div class="brand footer-brand">
-      <div class="logo">S<span>✳</span></div>
-      <div>
-        <strong>SYLF</strong>
-        <small>SINDH YOUTH LITERATURE FESTIVAL</small>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 Sindh Youth Literature Festival. All rights reserved.</p>
       </div>
     </div>
 
-    <p>CELEBRATING LITERATURE. EMPOWERING YOUTH.</p>
+  </footer>
 
-  </div>
 
-  <div class="footer-links">
-    <a href="about.html">ABOUT</a>
-    <a href="festival.html">FESTIVAL</a>
-    <a href="programmes.html">PROGRAMMES</a>
-    <a href="volunteers.html">VOLUNTEERS</a>
-    <a href="sponsors.html">SPONSORS</a>
-    <a href="contact.html">CONTACT</a>
-  </div>
-
-  <div class="footer-bottom">
-    <span>© 2026 SINDH YOUTH LITERATURE FESTIVAL</span>
-    <span>HYDERABAD · SINDH · PAKISTAN</span>
-  </div>
-
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>
