@@ -1,85 +1,153 @@
-const config = window.SYLF_CONFIG;
+/* =====================================
+   SINDH YOUTH LITERATURE FESTIVAL
+   Main JavaScript
+===================================== */
 
-const db = window.supabase.createClient(
-  config.SUPABASE_URL,
-  config.SUPABASE_ANON_KEY
-);
+document.addEventListener("DOMContentLoaded", function () {
 
-document.getElementById('year').textContent =
-  new Date().getFullYear();
+    // MOBILE MENU
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
 
-document.getElementById('registrationForm')
-.addEventListener('submit', async function(e) {
+    if (menuToggle && mainNav) {
 
-  e.preventDefault();
+        menuToggle.addEventListener("click", function () {
+            mainNav.classList.toggle("open");
 
-  const form = e.currentTarget;
-  const button = form.querySelector('[type="submit"]');
-  const message = document.getElementById('formMessage');
+            const isOpen = mainNav.classList.contains("open");
+            menuToggle.setAttribute("aria-expanded", isOpen);
+        });
 
-  button.disabled = true;
-  message.textContent = 'Submitting registration...';
+        // Close menu after clicking a link
+        mainNav.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                mainNav.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+            });
+        });
 
-  const fd = new FormData(form);
+    }
 
-  const data = {
-    p_category: fd.get('category'),
-    p_full_name: fd.get('full_name'),
-    p_father_name: fd.get('father_name') || null,
-    p_phone: fd.get('phone'),
-    p_email: fd.get('email') || null,
-    p_city: fd.get('city'),
-    p_age: fd.get('age') ? Number(fd.get('age')) : null,
-    p_institution: fd.get('institution') || null,
-    p_message: fd.get('message') || null
-  };
 
-  try {
+    // FOOTER YEAR
+    const yearElement = document.getElementById("currentYear");
 
-    const { data: code, error } = await db.rpc(
-      'submit_registration',
-      data
-    );
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
 
-    if (error) throw error;
 
-    document.getElementById('registrationCode')
-      .textContent = code;
+    // LANGUAGE SELECTOR
+    const navContainer = document.querySelector(".nav-container");
 
-    document.getElementById('qrcode').innerHTML = '';
+    if (navContainer && !document.getElementById("languageSelect")) {
 
-    new QRCode(
-      document.getElementById('qrcode'),
-      {
-        text: JSON.stringify({
-          festival: 'SYLF',
-          registration_code: code
-        }),
-        width: 200,
-        height: 200
-      }
-    );
+        const languageSelect = document.createElement("select");
 
-    document.getElementById('qrResult').hidden = false;
+        languageSelect.id = "languageSelect";
+        languageSelect.className = "language-select";
+        languageSelect.setAttribute("aria-label", "Select Language");
 
-    message.textContent =
-      'Registration successfully saved!';
+        languageSelect.innerHTML = `
+            <option value="en">English</option>
+            <option value="ur">اردو</option>
+            <option value="sd">سنڌي</option>
+        `;
 
-    document.getElementById('qrResult')
-      .scrollIntoView({ behavior: 'smooth' });
+        const navButton = navContainer.querySelector(".nav-button");
 
-    form.reset();
+        if (navButton) {
+            navContainer.insertBefore(languageSelect, navButton);
+        } else {
+            navContainer.appendChild(languageSelect);
+        }
 
-  } catch (error) {
+        // Load saved language
+        const savedLanguage = localStorage.getItem("sylf_language") || "en";
 
-    console.error(error);
+        languageSelect.value = savedLanguage;
+        setLanguage(savedLanguage);
 
-    message.textContent =
-      'Registration failed: ' + error.message;
+        languageSelect.addEventListener("change", function () {
+            setLanguage(this.value);
+        });
 
-  } finally {
+    }
 
-    button.disabled = false;
-  }
+
+    // LANGUAGE FUNCTION
+    function setLanguage(language) {
+
+        document.documentElement.lang = language;
+
+        if (language === "ur" || language === "sd") {
+            document.documentElement.dir = "rtl";
+            document.body.classList.add("rtl");
+        } else {
+            document.documentElement.dir = "ltr";
+            document.body.classList.remove("rtl");
+        }
+
+        localStorage.setItem("sylf_language", language);
+
+        // Update page elements that have translation attributes
+        document.querySelectorAll("[data-en]").forEach(function (element) {
+
+            const translatedText = element.getAttribute("data-" + language);
+
+            if (translatedText) {
+                element.textContent = translatedText;
+            }
+
+        });
+
+    }
+
+
+    // SMOOTH SCROLL
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+        link.addEventListener("click", function (event) {
+
+            const targetId = this.getAttribute("href");
+
+            if (targetId && targetId.length > 1) {
+
+                const target = document.querySelector(targetId);
+
+                if (target) {
+                    event.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }
+
+            }
+
+        });
+
+    });
+
+
+    // BACK TO TOP
+    const backToTop = document.getElementById("backToTop");
+
+    if (backToTop) {
+
+        window.addEventListener("scroll", function () {
+            backToTop.style.display =
+                window.scrollY > 400 ? "block" : "none";
+        });
+
+        backToTop.addEventListener("click", function () {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+
+    }
 
 });
