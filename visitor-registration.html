@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visitor Registration | Sindh Youth Literature Festival</title>
+
+<link rel="stylesheet" href="styles.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+<a href="index.html" class="brand">
+<span class="brand-mark">S</span>
+<span>
+<b>SYLF</b>
+<small>SINDH YOUTH LITERATURE FESTIVAL</small>
+</span>
+</a>
+
+<a href="index.html">HOME</a>
+</header>
+
+<section class="section registration-section">
+
+<h1>VISITOR REGISTRATION</h1>
+
+<p>Register yourself to attend Sindh Youth Literature Festival.</p>
+
+<div class="form-card">
+
+<form id="visitorForm">
+
+<label>Full Name *</label>
+<input type="text" name="full_name" required>
+
+<label>Father's Name *</label>
+<input type="text" name="father_name" required>
+
+<label>Designation *</label>
+<input type="text" name="designation" required>
+
+<label>City *</label>
+<input type="text" name="city" required>
+
+<label>Mobile Number *</label>
+<input type="tel" name="phone" required placeholder="+92">
+
+<label class="consent">
+<input type="checkbox" required>
+I agree to the festival registration terms.
+</label>
+
+<button type="submit" class="btn btn-dark" id="submitBtn">
+SUBMIT REGISTRATION ↗
+</button>
+
+<p id="message"></p>
+
+</form>
+
+<div id="qrResult" hidden>
+<h2>REGISTRATION SUCCESSFUL!</h2>
+<p>Your visitor QR pass:</p>
+
+<div id="qrcode"></div>
+
+<h3 id="regCode"></h3>
+
+<button onclick="window.print()" class="btn btn-dark">
+PRINT VISITOR PASS
+</button>
+</div>
+
+</div>
+</section>
+
+<script src="config.js"></script>
+
+<script>
+
+const config = window.SYLF_CONFIG;
+
+const db = window.supabase.createClient(
+config.SUPABASE_URL,
+config.SUPABASE_ANON_KEY
+);
+
+document.getElementById("visitorForm")
+.addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+const btn = document.getElementById("submitBtn");
+const msg = document.getElementById("message");
+
+btn.disabled = true;
+btn.textContent = "PLEASE WAIT...";
+
+const form = new FormData(this);
+
+const payload = {
+full_name: form.get("full_name"),
+father_name: form.get("father_name"),
+designation: form.get("designation"),
+city: form.get("city"),
+phone: form.get("phone"),
+category: "visitor"
+};
+
+try {
+
+const {data,error} = await db
+.from("registrations")
+.insert(payload)
+.select("registration_code")
+.single();
+
+if(error) throw error;
+
+const code = data.registration_code;
+
+document.getElementById("regCode").textContent = code;
+
+document.getElementById("qrcode").innerHTML = "";
+
+new QRCode(
+document.getElementById("qrcode"),
+{
+text: JSON.stringify({
+festival: "SYLF",
+registration_code: code
+}),
+width: 200,
+height: 200
+}
+);
+
+document.getElementById("qrResult").hidden = false;
+
+msg.textContent = "Registration completed successfully!";
+
+this.hidden = true;
+
+} catch(error) {
+
+console.error(error);
+
+msg.textContent = "Registration failed. Please try again.";
+
+} finally {
+
+btn.disabled = false;
+btn.textContent = "SUBMIT REGISTRATION ↗";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
