@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SYLF | Gate Scanner</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<link rel="stylesheet" href="styles.css">
+
+<style>
+.scanner-page {
+  min-height:100vh;
+  background:#fff8f5;
+  padding:40px 20px;
+}
+
+.scanner-box {
+  max-width:550px;
+  margin:40px auto;
+  background:white;
+  padding:30px;
+  border-top:5px solid #b51f32;
+  box-shadow:0 10px 35px #0001;
+  text-align:center;
+}
+
+.scanner-box h1 {
+  color:#b51f32;
+  font-size:28px;
+}
+
+.scanner-box p {
+  color:#666;
+  line-height:1.7;
+}
+
+#reader {
+  width:100%;
+  margin:25px auto;
+}
+
+.scan-result {
+  padding:20px;
+  margin-top:20px;
+  border-radius:8px;
+  display:none;
+  text-align:left;
+}
+
+.success {
+  display:block;
+  background:#e5f7eb;
+  color:#176b35;
+}
+
+.error {
+  display:block;
+  background:#ffe8e8;
+  color:#a40000;
+}
+
+.scanner-btn {
+  background:#b51f32;
+  color:white;
+  padding:14px 25px;
+  border:0;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:15px;
+}
+
+.back-link {
+  display:inline-block;
+  margin-top:25px;
+  color:#b51f32;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scanner-page">
+
+<div class="scanner-box">
+
+<h1>SYLF GATE ENTRY</h1>
+
+<p>
+SINDH YOUTH LITERATURE FESTIVAL<br>
+OFFICIAL QR CODE VERIFICATION SYSTEM
+</p>
+
+<hr>
+
+<h3>SCAN VISITOR QR CODE</h3>
+
+<div id="reader"></div>
+
+<div id="scanResult" class="scan-result"></div>
+
+<button class="scanner-btn"
+onclick="startScanner()">
+START SCANNER
+</button>
+
+<a href="index.html" class="back-link">
+← BACK TO WEBSITE
+</a>
+
+</div>
+</div>
+
+<script src="config.js"></script>
+<script src="gate-scanner.js"></script>
+
+</body>
+</html>
