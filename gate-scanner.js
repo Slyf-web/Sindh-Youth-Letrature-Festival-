@@ -22,6 +22,7 @@ async function verifyQR(decodedText) {
     try {
         let qrData;
 
+        // Read QR data
         try {
             qrData = JSON.parse(decodedText);
         } catch {
@@ -29,67 +30,65 @@ async function verifyQR(decodedText) {
             return;
         }
 
+        // Verify SYLF QR format
         if (
             qrData.festival !== "SYLF" ||
             !qrData.registration_code
         ) {
-            showResult("یہ SYLF کا درست QR Code نہیں ہے۔", "error");
+            showResult(
+                "یہ SYLF کا درست QR Code نہیں ہے۔",
+                "error"
+            );
             return;
         }
 
         const code = qrData.registration_code;
 
-        // Verify registration
-        const { data: registration, error: regError } =
-            await supabase
-                .from("registrations")
-                .select("*")
-                .eq("registration_code", code)
-                .maybeSingle();
+        showResult("Verifying Registration...", "info");
 
-        if (regError) throw regError;
+        // Verify through secure Supabase Edge Function
+        const { data, error } = await supabase.functions.invoke(
+            "verify-gate-entry",
+            {
+                body: {
+                    registration_code: code,
+                    gate_name: "Main Gate"
+                }
+            }
+        );
 
-        if (!registration) {
-            showResult("Registration Not Found!", "error");
+        if (error) {
+            throw error;
+        }
+
+        if (!data || data.success === false || data.error) {
+            showResult(
+                data?.error || "Entry Verification Failed!",
+                "error"
+            );
             return;
         }
 
-        // Check previous entry
-        const { data: previousEntry, error: checkError } =
-            await supabase
-                .from("gate_checkins")
-                .select("id")
-                .eq("registration_code", code)
-                .maybeSingle();
-
-        if (checkError) throw checkError;
-
-        if (previousEntry) {
-            showResult("⚠️ یہ QR Code پہلے ہی استعمال ہو چکا ہے!", "error");
-            return;
-        }
-
-        // Record entry
-        const { error: insertError } = await supabase
-            .from("gate_checkins")
-            .insert({
-                registration_code: code,
-                checked_in_at: new Date().toISOString()
-            });
-
-        if (insertError) throw insertError;
+        // Successful entry
+        const visitor = data.visitor || {};
 
         showResult(
-            "✅ ENTRY SUCCESSFUL\nRegistration: " + code,
+            "✅ ENTRY SUCCESSFUL\n" +
+            "Registration: " + code +
+            (visitor.full_name
+                ? "\nName: " + visitor.full_name
+                : ""),
             "success"
         );
 
     } catch (error) {
-        console.error(error);
+        console.error("QR Verification Error:", error);
+
         showResult(
             "System Error: " + error.message,
             "error"
         );
+
     } finally {
         setTimeout(() => {
             isProcessing = false;
@@ -97,6 +96,7 @@ async function verifyQR(decodedText) {
     }
 }
 
+// Start QR Scanner
 startButton.addEventListener("click", async () => {
     try {
         if (!scanner) {
@@ -105,13 +105,24 @@ startButton.addEventListener("click", async () => {
 
         await scanner.start(
             { facingMode: "environment" },
-            { fps: 10, qrbox: 250 },
+            {
+                fps: 10,
+                qrbox: 250
+            },
             verifyQR
         );
 
-        showResult("Scanner Started. QR Code Scan کریں۔", "info");
+        showResult(
+            "Scanner Started. QR Code Scan کریں۔",
+            "info"
+        );
 
     } catch (error) {
-        showResult("Camera Error: " + error, "error");
+        console.error("Camera Error:", error);
+
+        showResult(
+            "Camera Error: " + error.message,
+            "error"
+        );
     }
 });
