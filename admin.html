@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SYLF Admin Check-in</title>
+<link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/html5-qrcode"></script></head><body>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">S</span><span><b>SYLF</b><small>ADMINISTRATION PORTAL</small></span></a><a class="btn btn-dark" href="index.html">PUBLIC WEBSITE</a></header>
+<main class="section"><div class="section-label">RESTRICTED AREA</div><h2>ENTRY<br><em>MANAGEMENT.</em></h2>
+<p class="small-note">This admin page requires Supabase configuration and an authenticated admin account. Do not publish admin credentials in client-side code.</p>
+<div class="form-card" style="max-width:650px;margin-top:30px">
+<h3>Staff Sign In</h3><form id="loginForm"><label>Email<input id="email" type="email" required></label><br><label>Password<input id="password" type="password" required></label><br><button class="btn btn-dark" type="submit">SIGN IN</button><p id="status"></p></form>
+<div id="adminPanel" hidden><hr><h3>QR Check-in Scanner</h3><div id="reader" style="max-width:450px"></div><p id="scanStatus"></p><button id="logout" class="btn btn-outline-dark">SIGN OUT</button></div>
+</div></main>
+<script src="config.js"></script><script>
+(()=>{const c=window.SYLF_CONFIG||{},ready=c.SUPABASE_URL&&c.SUPABASE_ANON_KEY;const status=document.getElementById('status');let client,scanner;
+if(ready)client=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);
+else status.textContent='Supabase is not configured. Add project URL and anon key in config.js.';
+document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!client)return;const {error}=await client.auth.signInWithPassword({email:email.value,password:password.value});if(error){status.textContent=error.message;return;}document.getElementById('adminPanel').hidden=false;startScanner();});
+async function startScanner(){scanner=new Html5Qrcode('reader');try{await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:230,height:230}},async text=>{try{const data=JSON.parse(text);if(!data.registration_code)throw Error('Invalid QR');const {data:row,error}=await client.rpc('check_in_registration',{p_registration_code:data.registration_code});if(error)throw error;document.getElementById('scanStatus').textContent=row?.message||JSON.stringify(row);await scanner.pause(true);setTimeout(()=>scanner.resume(),1800);}catch(err){document.getElementById('scanStatus').textContent='Check-in failed: '+err.message;}},()=>{});}catch(err){document.getElementById('scanStatus').textContent='Camera error: '+err;}}
+document.getElementById('logout').addEventListener('click',async()=>{if(scanner)try{await scanner.stop()}catch{};if(client)await client.auth.signOut();document.getElementById('adminPanel').hidden=true;});
+})();
+</script></body></html>
