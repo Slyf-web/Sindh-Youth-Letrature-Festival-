@@ -62,6 +62,6 @@
     finally{button.disabled=false;button.textContent='SUBMIT REGISTRATION ↗';}
   });
   $('#newsletterForm').addEventListener('submit',e=>{
-    e.preventDefault();$('#newsletterMessage').textContent='Thank you. Newsletter subscription will be enabled when the database is connected.';e.currentTarget.reset();
+    e.preventDefault();$('#newsletterMessage').textContent='Thank you. Newsletter subscription will be enabled when the database is connected.';e.currentTarget.reset()
   });
 })();
