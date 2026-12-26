@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SINDH LITERATURE YOUTH FESTIVAL | SLYF</title>
+
+  <meta name="description" content="Sindh Literature Youth Festival — Celebrating Literature, Culture, Creativity and Youth.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #101e32;
+      --navy-light: #1b304b;
+      --gold: #d6ad62;
+      --cream: #f8f5ed;
+      --rust: #a94d36;
+      --white: #ffffff;
+      --text: #263244;
+      --muted: #6d7682;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 9px 0;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-align: center;
+    }
+
+    header {
+      background: rgba(248, 245, 237, 0.97);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #e7dfd0;
+    }
+
+    .navbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand-name {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1.25;
+      letter-spacing: 1px;
+    }
+
+    .brand-name span {
+      display: block;
+      color: var(--rust);
+      font-size: 11px;
+      letter-spacing: 3px;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    .nav-links a:hover {
+      color: var(--rust);
+    }
+
+    .nav-register {
+      background: var(--rust);
+      color: white !important;
+      padding: 11px 17px;
+      border-radius: 4px;
+    }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(12, 26, 45, .96), rgba(12, 26, 45, .76)),
+        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=2000&q=85');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 125px 0 115px;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 4px;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6vw, 76px);
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #e5e8ed;
+      font-size: 17px;
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .25s;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-outline {
+      border-color: rgba(255,255,255,.7);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading .eyebrow {
+      color: var(--rust);
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 4vw, 43px);
+      color: var(--navy);
+      line-height: 1.2;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      line-height: 1.2;
+      color: var(--navy);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .about-card {
+      background: var(--navy);
+      color: white;
+      padding: 40px;
+      border-left: 5px solid var(--gold);
+    }
+
+    .about-card h3 {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .about-card p {
+      color: #e1e5eb;
+    }
+
+    .cream-section {
+      background: #eee8dc;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 8px 25px rgba(16, 30, 50, .06);
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-number {
+      color: var(--rust);
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 17px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .divisions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .division {
+      background: var(--navy);
+      color: white;
+      padding: 23px;
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .registration-section {
+      background: var(--navy);
+      color: white;
+    }
+
+    .registration-section .section-heading h2 {
+      color: white;
+    }
+
+    .registration-section .section-heading p {
+      color: #d5dce5;
+    }
+
+    .registration-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .registration-card {
+      background: white;
+      color: var(--text);
+      padding: 35px;
+      border-top: 5px solid var(--gold);
+    }
+
+    .registration-card h3 {
+      color: var(--navy);
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .registration-card p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .registration-card .btn {
+      background: var(--rust);
+      color: white;
+    }
+
+    .contact-box {
+      background: white;
+      padding: 40px;
+      text-align: center;
+      border: 1px solid #e8dfd0;
+    }
+
+    .contact-box h2 {
+      color: var(--navy);
+      font-family: 'Playfair Display', serif;
+      text-transform: uppercase;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    footer {
+      background: #0a1525;
+      color: white;
+      padding: 35px 0;
+      text-align: center;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    footer p {
+      font-size: 13px;
+      color: #c5cbd3;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 10px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .navbar {
+        flex-direction: column;
+        padding: 15px 0;
+      }
+
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        padding: 85px 0;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .cards,
+      .divisions,
+      .registration-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .registration-card {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    CELEBRATING LITERATURE • CULTURE • CREATIVITY • YOUTH
+  </div>
+
+  <header>
+    <div class="container navbar">
+
+      <a href="#home" class="brand">
+        <div class="brand-logo">SLYF</div>
+        <div class="brand-name">
+          SINDH LITERATURE
+          <br>YOUTH FESTIVAL
+          <span>SLYF</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#programme">PROGRAMME</a></li>
+        <li><a href="#volunteers">VOLUNTEERS</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+        <li><a class="nav-register" href="#registration">REGISTER</a></li>
+      </ul>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+
+          <div class="eyebrow">
+            A CELEBRATION OF IDEAS AND IDENTITY
+          </div>
+
+          <h1>
+            SINDH LITERATURE
+            <span>YOUTH FESTIVAL</span>
+          </h1>
+
+          <p>
+            A platform celebrating the power of literature, poetry,
+            books, art, music, culture and young minds.
+            Bringing together writers, readers, artists and youth
+            from across Sindh and beyond.
+          </p>
+
+          <div class="buttons">
+            <a href="#registration" class="btn btn-gold">
+              REGISTER NOW
+            </a>
+
+            <a href="#about" class="btn btn-outline">
+              EXPLORE THE FESTIVAL
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <div class="container about-grid">
+
+        <div class="about-text">
+          <div class="eyebrow">WHO WE ARE</div>
+
+          <h2>
+            A FESTIVAL OF LITERATURE, CULTURE AND YOUTH
+          </h2>
+
+          <p>
+            Sindh Literature Youth Festival (SLYF) is envisioned
+            as a vibrant cultural and educational platform that
+            brings together young people, writers, poets,
+            intellectuals, artists, educators and creative minds.
+          </p>
+
+          <p>
+            The festival aims to promote reading, critical thinking,
+            creative expression, cultural heritage, dialogue and
+            meaningful engagement among the youth.
+          </p>
+
+          <a href="#programme" class="btn btn-gold">
+            DISCOVER OUR PROGRAMME
+          </a>
+        </div>
+
+        <div class="about-card">
+          <h3>OUR VISION</h3>
+
+          <p>
+            To create an inclusive platform where literature,
+            knowledge, creativity and cultural identity inspire
+            a new generation of thinkers, readers and leaders.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- OBJECTIVES -->
+    <section class="cream-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">OUR PURPOSE</div>
+          <h2>WHAT WE STAND FOR</h2>
+          <p>
+            Creating opportunities for learning, expression,
+            cultural connection and youth participation.
+          </p>
+        </div>
+
+        <div class="cards">
+
+          <div class="card">
+            <div class="card-number">01</div>
+            <h3>LITERATURE & READING</h3>
+            <p>
+              Promoting books, reading habits, literary discussions
+              and creative writing among young people.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-number">02</div>
+            <h3>YOUTH EMPOWERMENT</h3>
+            <p>
+              Providing young minds with opportunities to learn,
+              participate, lead and express their ideas.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-number">03</div>
+            <h3>CULTURAL HERITAGE</h3>
+            <p>
+              Celebrating Sindh's language, traditions, history,
+              music, arts and cultural identity.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-number">04</div>
+            <h3>WOMEN & INCLUSION</h3>
+            <p>
+              Encouraging the participation and leadership of
+              women and underrepresented communities.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-number">05</div>
+            <h3>EDUCATION & IDEAS</h3>
+            <p>
+              Creating spaces for knowledge sharing, dialogue,
+              intellectual development and innovation.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-number">06</div>
+            <h3>ARTS & CREATIVITY</h3>
+            <p>
+              Supporting music, theatre, visual arts, performance
+              and creative expression.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMME -->
+    <section id="programme">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">EXPERIENCE THE FESTIVAL</div>
+          <h2>FESTIVAL PROGRAMME</h2>
+          <p>
+            A diverse celebration of knowledge, creativity,
+            artistic expression and cultural exchange.
+          </p>
+        </div>
+
+        <div class="cards">
+
+          <div class="card">
+            <h3>LITERARY SESSIONS</h3>
+            <p>
+              Conversations with writers, authors, intellectuals
+              and literary personalities.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>POETRY & MUSHaira</h3>
+            <p>
+              Poetry readings, mushaira, spoken word and
+              literary performances.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>BOOK STALLS</h3>
+            <p>
+              Book exhibitions, publishers, independent bookstores
+              and literary collections.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>MUSIC & PERFORMANCE</h3>
+            <p>
+              Live music, folk performances and cultural
+              musical experiences.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>THEATRE & DRAMA</h3>
+            <p>
+              Stage performances, theatre, storytelling
+              and creative presentations.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>YOUTH & EDUCATION</h3>
+            <p>
+              Workshops, discussions, competitions and
+              interactive learning activities.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>CULTURAL EXHIBITION</h3>
+            <p>
+              Traditional crafts, cultural stalls, heritage
+              displays and local creativity.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>WOMEN'S DIALOGUE</h3>
+            <p>
+              Conversations highlighting women's voices,
+              achievements and leadership.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>ART & CREATIVE SPACE</h3>
+            <p>
+              Visual arts, photography, painting and
+              interactive creative activities.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SINDH DIVISIONS -->
+    <section class="cream-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">CONNECTED THROUGH CULTURE</div>
+          <h2>FROM ALL ACROSS SINDH</h2>
+          <p>
+            A platform connecting communities, cities and
+            young people from every corner of Sindh.
+          </p>
+        </div>
+
+        <div class="divisions">
+          <div class="division">KARACHI DIVISION</div>
+          <div class="division">HYDERABAD DIVISION</div>
+          <div class="division">MIRPURKHAS DIVISION</div>
+          <div class="division">SHAHEED BENAZIRABAD DIVISION</div>
+          <div class="division">SUKKUR DIVISION</div>
+          <div class="division">LARKANA DIVISION</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- REGISTRATION -->
+    <section class="registration-section" id="registration">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">BECOME PART OF SLYF</div>
+          <h2>JOIN THE FESTIVAL</h2>
+          <p>
+            Whether you are a visitor, student, writer, artist
+            or literature enthusiast, you are welcome.
+          </p>
+        </div>
+
+        <div class="registration-cards">
+
+          <div class="registration-card">
+            <h3>VISITOR REGISTRATION</h3>
+
+            <p>
+              Interested in attending the Sindh Literature Youth
+              Festival? Register your interest as a visitor and
+              become part of this cultural celebration.
+            </p>
+
+            <a href="#visitor-form" class="btn">
+              VISITOR REGISTRATION
+            </a>
+          </div>
+
+          <div class="registration-card" id="volunteers">
+            <h3>VOLUNTEER REGISTRATION</h3>
+
+            <p>
+              Are you energetic, responsible and passionate
+              about literature and culture? Join the SLYF
+              volunteer team and contribute to the festival.
+            </p>
+
+            <a href="#volunteer-form" class="btn">
+              APPLY AS VOLUNTEER
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VISITOR FORM -->
+    <section id="visitor-form">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">ATTEND THE FESTIVAL</div>
+          <h2>VISITOR REGISTRATION FORM</h2>
+          <p>
+            Complete the form to register your interest
+            in attending the festival.
+          </p>
+        </div>
+
+        <div class="registration-card">
+
+          <!-- Connect this form to a registration service before launch -->
+          <form action="YOUR_VISITOR_FORM_ENDPOINT" method="POST">
+
+            <label for="visitor-name">FULL NAME</label>
+            <input id="visitor-name" name="full_name"
+              type="text" placeholder="Enter your full name" required>
+
+            <br><br>
+
+            <label for="visitor-email">EMAIL ADDRESS</label>
+            <input id="visitor-email" name="email"
+              type="email" placeholder="Enter your email">
+
+            <br><br>
+
+            <label for="visitor-phone">CONTACT NUMBER</label>
+            <input id="visitor-phone" name="phone"
+              type="tel" placeholder="03XXXXXXXXX" required>
+
+            <br><br>
+
+            <label for="visitor-city">CITY</label>
+            <input id="visitor-city" name="city"
+              type="text" placeholder="Your city" required>
+
+            <br><br>
+
+            <label for="visitor-category">PARTICIPANT CATEGORY</label>
+            <select id="visitor-category" name="category" required>
+              <option value="">Select category</option>
+              <option>Student</option>
+              <option>Writer / Poet</option>
+              <option>Teacher / Researcher</option>
+              <option>Artist</option>
+              <option>General Visitor</option>
+              <option>Other</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit" class="btn btn-gold">
+              SUBMIT REGISTRATION
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOLUNTEER FORM -->
+    <section class="cream-section" id="volunteer-form">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">BE PART OF THE TEAM</div>
+          <h2>VOLUNTEER APPLICATION FORM</h2>
+          <p>
+            Help us create a meaningful festival experience.
+            Submit your application to join the volunteer team.
+          </p>
+        </div>
+
+        <div class="registration-card">
+
+          <!-- Connect this form to a registration service before launch -->
+          <form action="YOUR_VOLUNTEER_FORM_ENDPOINT" method="POST">
+
+            <label for="volunteer-name">FULL NAME</label>
+            <input id="volunteer-name" name="full_name"
+              type="text" placeholder="Enter your full name" required>
+
+            <br><br>
+
+            <label for="volunteer-phone">CONTACT NUMBER</label>
+            <input id="volunteer-phone" name="phone"
+              type="tel" placeholder="03XXXXXXXXX" required>
+
+            <br><br>
+
+            <label for="volunteer-email">EMAIL ADDRESS</label>
+            <input id="volunteer-email" name="email"
+              type="email" placeholder="Enter your email">
+
+            <br><br>
+
+            <label for="volunteer-city">CITY</label>
+            <input id="volunteer-city" name="city"
+              type="text" placeholder="Your city" required>
+
+            <br><br>
+
+            <label for="volunteer-age">AGE</label>
+            <input id="volunteer-age" name="age"
+              type="number" min="16" max="70" required>
+
+            <br><br>
+
+            <label for="volunteer-education">EDUCATION</label>
+            <input id="volunteer-education" name="education"
+              type="text" placeholder="Your education">
+
+            <br><br>
+
+            <label for="volunteer-committee">PREFERRED COMMITTEE</label>
+            <select id="volunteer-committee" name="preferred_committee" required>
+              <option value="">Select a committee</option>
+              <option>Registration</option>
+              <option>Reception & Guest Relations</option>
+              <option>Hall Management</option>
+              <option>Food & Hospitality</option>
+              <option>Media & Communication</option>
+              <option>Stage & Programme Management</option>
+              <option>Logistics & Coordination</option>
+              <option>Volunteer Management</option>
+              <option>Any Suitable Committee</option>
+            </select>
+
+            <br><br>
+
+            <label for="volunteer-experience">PREVIOUS VOLUNTEERING EXPERIENCE</label>
+            <textarea id="volunteer-experience"
+              name="experience" rows="4"
+              placeholder="Tell us about your experience"></textarea>
+
+            <br><br>
+
+            <label>
+              <input type="checkbox" name="availability"
+                value="yes" required>
+              I confirm that I am willing to participate
+              in volunteer activities and follow festival guidelines.
+            </label>
+
+            <br><br>
+
+            <button type="submit" class="btn btn-gold">
+              SUBMIT VOLUNTEER APPLICATION
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+
+          <div class="eyebrow">STAY CONNECTED</div>
+
+          <h2>BE PART OF THE MOVEMENT</h2>
+
+          <p>
+            For partnerships, institutional collaboration,
+            media enquiries and general information,
+            connect with the SLYF team.
+          </p>
+
+          <br>
+
+          <a href="mailto:hello@slyf.org.pk" class="btn btn-gold">
+            CONTACT THE ORGANISERS
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <strong>SINDH LITERATURE YOUTH FESTIVAL</strong>
+
+      <p>
+        CELEBRATING LITERATURE • CULTURE • CREATIVITY • YOUTH
+      </p>
+
+      <p>
+        © 2027 SLYF. ALL RIGHTS RESERVED.
+      </p>
+
+    </div>
+  </footer>
+
+</body>
+</html>
