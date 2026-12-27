@@ -4,858 +4,769 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>| SINDH YOUTH LITERATURE FESTIVALl</title>
-
-<meta name="description" content="Sindh Youth Literature Festival — empowering young voices, celebrating literature, culture, art and ideas.">
-
-<meta name="theme-color" content="#681b29">
+<title>SYLF — Sindh Youth Literature Festival</title>
+<meta name="description" content="Sindh Youth Literature Festival — where Ajrak's timeless colors meet the voices of a new generation. Celebrating Sindhi literature, culture, and youth.">
+<meta name="theme-color" content="#1a1a4e">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 
 <style>
+/* ============================================
+   SYLF — AJRAK YOUTH THEME
+   Indigo • Crimson • Cream • Gold
+============================================ */
 
-:root {
-  --maroon: #751f32;
-  --dark: #35131d;
-  --burgundy: #541725;
-  --gold: #c49a54;
-  --cream: #f8f4ed;
-  --white: #ffffff;
-  --text: #342b2b;
-  --muted: #777071;
-  --serif: 'Playfair Display', serif;
-  --sans: 'DM Sans', sans-serif;
+:root{
+  --indigo:#1a1a4e;
+  --indigo-deep:#0e0e2c;
+  --indigo-soft:#2a2a6e;
+  --crimson:#b8243c;
+  --crimson-bright:#d92e4a;
+  --cream:#faf3e8;
+  --cream-warm:#f4e9d4;
+  --gold:#d4a04c;
+  --gold-light:#e8c176;
+  --white:#ffffff;
+  --ink:#151520;
+  --muted:#6b6b7e;
+  --line:rgba(26,26,78,.12);
+
+  --serif:'Playfair Display',serif;
+  --sans:'DM Sans',sans-serif;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+.container{width:min(1240px,90%);margin:auto}
+
+/* ── Ajrak Pattern ── */
+.ajrak-pattern{
+  background-color:var(--indigo);
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(184,36,60,.15) 0%, transparent 45%),
+    radial-gradient(circle at 75% 75%, rgba(212,160,76,.12) 0%, transparent 45%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,.04) 0,
+      rgba(255,255,255,.04) 1px,
+      transparent 1px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255,255,255,.04) 0,
+      rgba(255,255,255,.04) 1px,
+      transparent 1px,
+      transparent 22px
+    );
 }
 
-html {
-  scroll-behavior: smooth;
+.ajrak-strip{
+  height:6px;
+  background:linear-gradient(90deg,
+    var(--crimson) 0%, var(--crimson) 20%,
+    var(--gold) 20%, var(--gold) 40%,
+    var(--indigo) 40%, var(--indigo) 60%,
+    var(--gold) 60%, var(--gold) 80%,
+    var(--crimson) 80%, var(--crimson) 100%);
 }
 
-body {
-  font-family: var(--sans);
-  background: var(--cream);
-  color: var(--text);
-  line-height: 1.7;
+/* ── HEADER ── */
+.site-header{
+  position:absolute;
+  top:0;left:0;right:0;
+  z-index:100;
+  padding:22px 0;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+
+.logo{display:flex;align-items:center;gap:12px;color:var(--cream)}
+.logo-mark{
+  width:46px;height:46px;
+  display:grid;place-items:center;
+  background:var(--crimson);
+  color:var(--cream);
+  font-family:var(--serif);
+  font-size:24px;
+  font-weight:800;
+  position:relative;
+}
+.logo-mark::before,
+.logo-mark::after{
+  content:"";position:absolute;
+  width:6px;height:6px;
+  background:var(--gold);
+}
+.logo-mark::before{top:4px;right:4px}
+.logo-mark::after{bottom:4px;left:4px}
+.logo-text strong{
+  display:block;
+  font-family:var(--serif);
+  font-size:22px;
+  font-weight:800;
+  line-height:1;
+  letter-spacing:.5px;
+}
+.logo-text small{
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--gold-light);
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+.main-nav{display:flex;align-items:center;gap:22px}
+.main-nav a{
+  font-size:13px;
+  font-weight:600;
+  color:rgba(250,243,232,.82);
+  letter-spacing:.3px;
+  transition:.25s;
+  position:relative;
 }
-
-img {
-  width: 100%;
-  display: block;
-  object-fit: cover;
-}
-
-.container {
-  width: min(1180px, 90%);
-  margin: auto;
-}
-
-/* NAVIGATION */
-
-.site-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 100;
-  border-bottom: 1px solid rgba(255,255,255,.17);
-}
-
-.nav-container {
-  min-height: 88px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: white;
-  flex-shrink: 0;
-}
-
-.logo-mark {
-  width: 47px;
-  height: 47px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  font-family: var(--serif);
-  font-size: 27px;
-}
-
-.logo-text strong {
-  display: block;
-  font-family: var(--serif);
-  font-size: 23px;
-  line-height: 1.2;
-}
-
-.logo-text small {
-  font-size: 9px;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-  opacity: .8;
-}
-
-.main-nav {
-  display: flex;
-  align-items: center;
-  gap: 19px;
-}
-
-.main-nav a {
-  font-size: 12px;
-  font-weight: 600;
-  color: rgba(255,255,255,.87);
-  transition: .3s;
-}
-
 .main-nav a:hover,
-.main-nav a.active {
-  color: var(--gold);
-}
-
-.nav-cta {
-  padding: 11px 17px;
-  border: 1px solid var(--gold);
-  color: white !important;
-}
-
-.menu-toggle {
-  display: none;
-  background: none;
-  border: 0;
-  color: white;
-  font-size: 28px;
-  cursor: pointer;
-}
-
-/* HERO */
-
-.hero {
-  min-height: 720px;
-  height: 95vh;
-  max-height: 850px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  background:
-    linear-gradient(90deg, rgba(35,9,18,.93), rgba(62,17,30,.76), rgba(35,9,18,.35)),
-    url("https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=2000&q=90")
-    center/cover;
-  color: white;
-}
-
-.hero-content {
-  position: relative;
-  padding-top: 100px;
-  z-index: 2;
-}
-
-.eyebrow {
-  display: inline-block;
-  color: var(--gold);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  margin-bottom: 24px;
-}
-
-.hero h1 {
-  font-family: var(--serif);
-  font-size: clamp(52px, 7vw, 91px);
-  line-height: 1.08;
-  font-weight: 600;
-  max-width: 850px;
-  margin-bottom: 26px;
-}
-
-.hero h1 span {
-  color: #d8b875;
-  font-style: italic;
-}
-
-.hero-content > p {
-  max-width: 560px;
-  color: rgba(255,255,255,.82);
-  font-size: 17px;
-  line-height: 1.9;
-  margin-bottom: 35px;
-}
-
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.btn {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 14px 25px;
-  font-size: 13px;
-  font-weight: 700;
-  transition: .3s;
-}
-
-.btn-primary {
-  background: var(--gold);
-  color: #28151a;
-}
-
-.btn-primary:hover {
-  background: white;
-  transform: translateY(-3px);
-}
-
-.btn-outline {
-  border: 1px solid rgba(255,255,255,.65);
-  color: white;
-}
-
-.btn-outline:hover {
-  background: white;
-  color: var(--dark);
-}
-
-.hero-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 35px;
-  margin-top: 85px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255,255,255,.25);
-}
-
-.hero-bottom span {
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: rgba(255,255,255,.8);
-}
-
-/* COMMON SECTIONS */
-
-.section {
-  padding: 105px 0;
-}
-
-.section-label {
-  color: var(--maroon);
-  font-size: 10px;
-  letter-spacing: 3px;
-  font-weight: 800;
-  display: block;
-  margin-bottom: 15px;
-}
-
-.section-heading {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto 55px;
-}
-
-.section-heading h2,
-.intro-content h2,
-.network-content h2 {
-  font-family: var(--serif);
-  font-size: clamp(34px, 4vw, 48px);
-  color: var(--dark);
-  line-height: 1.2;
-  margin-bottom: 18px;
-}
-
-.section-heading p,
-.intro-content p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* INTRO */
-
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 75px;
-  align-items: center;
-}
-
-.intro-image {
-  position: relative;
-}
-
-.intro-image img {
-  height: 490px;
-  object-fit: cover;
-}
-
-.image-caption {
-  position: absolute;
-  bottom: -22px;
-  right: -20px;
-  background: var(--maroon);
-  color: white;
-  padding: 22px 30px;
-  font-family: var(--serif);
-  font-size: 17px;
-}
-
-.intro-content h2 {
-  margin-bottom: 25px;
-}
-
-.intro-content p {
-  margin-bottom: 18px;
-  line-height: 1.9;
-}
-
-.text-link {
-  display: inline-block;
-  color: var(--maroon);
-  font-weight: 800;
-  font-size: 13px;
-  margin-top: 15px;
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 5px;
-}
-
-/* HIGHLIGHTS */
-
-.highlights-section {
-  background: #f0e9df;
-}
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.feature-card {
-  background: white;
-  padding: 35px 27px;
-  min-height: 280px;
-  border-bottom: 3px solid transparent;
-  transition: .3s;
-}
-
-.feature-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--gold);
-  box-shadow: 0 15px 35px rgba(50,20,25,.08);
-}
-
-.feature-icon {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  color: var(--maroon);
-  border: 1px solid #dfc9a5;
-  font-size: 24px;
-  margin-bottom: 25px;
-}
-
-.feature-card h3 {
-  font-family: var(--serif);
-  font-size: 22px;
-  color: var(--dark);
-  margin-bottom: 12px;
-}
-
-.feature-card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.9;
-  margin-bottom: 20px;
-}
-
-.card-link {
-  color: var(--maroon);
-  font-size: 11px;
-  font-weight: 800;
-}
-
-/* UPCOMING */
-
-.upcoming-card {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: white;
-  box-shadow: 0 15px 45px rgba(50,20,25,.07);
-}
-
-.upcoming-visual {
-  min-height: 350px;
-  background:
-    linear-gradient(rgba(60,15,29,.5), rgba(60,15,29,.8)),
-    url("https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1000&q=85")
-    center/cover;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  color: white;
-}
-
-.visual-symbol {
-  font-family: var(--serif);
-  font-size: 75px;
-  color: #e5c48c;
-}
-
-.visual-caption {
-  letter-spacing: 3px;
-  font-size: 10px;
-}
-
-.upcoming-content {
-  padding: 55px;
-  align-self: center;
-}
-
-.status-label {
-  color: var(--maroon);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 3px;
-}
-
-.upcoming-content h3 {
-  font-family: var(--serif);
-  font-size: 34px;
-  color: var(--dark);
-  margin: 15px 0;
-}
-
-.upcoming-content p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 25px;
-}
-
-/* PERSONALITIES */
-
-.personalities-section {
-  background: var(--dark);
-  color: white;
-}
-
-.personalities-section .section-label {
-  color: var(--gold);
-}
-
-.personalities-section .section-heading h2 {
-  color: white;
-}
-
-.personalities-section .section-heading p {
-  color: rgba(255,255,255,.65);
-}
-
-.personality-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-}
-
-.personality-card {
-  text-align: center;
-  padding: 45px 25px;
-  border: 1px solid rgba(255,255,255,.15);
-  transition: .3s;
-}
-
-.personality-card:hover {
-  background: rgba(255,255,255,.06);
-  border-color: var(--gold);
-  transform: translateY(-5px);
-}
-
-.personality-placeholder {
-  width: 75px;
-  height: 75px;
-  display: grid;
-  place-items: center;
-  margin: 0 auto 22px;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  font-family: var(--serif);
-  font-size: 36px;
-}
-
-.personality-card h3 {
-  font-family: var(--serif);
-  font-size: 24px;
-  margin-bottom: 10px;
-}
-
-.personality-card p {
-  color: rgba(255,255,255,.6);
-  font-size: 12px;
-}
-
-.center-button {
-  text-align: center;
-  margin-top: 40px;
-}
-
-.btn-dark {
-  background: var(--maroon);
-  color: white;
-}
-
-.btn-dark:hover {
-  background: var(--gold);
-  color: var(--dark);
-}
-
-/* GALLERY */
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr;
-  gap: 18px;
-}
-
-.gallery-item {
-  height: 320px;
-  position: relative;
-  overflow: hidden;
-}
-
-.gallery-item img {
-  height: 100%;
-  transition: .5s;
-}
-
-.gallery-item:hover img {
-  transform: scale(1.08);
-}
-
-.gallery-item::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent, rgba(30,10,15,.8));
-}
-
-.gallery-item span {
-  position: absolute;
-  bottom: 25px;
-  left: 25px;
-  color: white;
-  font-family: var(--serif);
-  font-size: 23px;
-  z-index: 2;
-}
-
-/* VOLUNTEER */
-
-.volunteer-section {
-  background:
-    linear-gradient(rgba(91,22,39,.93), rgba(55,13,25,.95)),
-    url("https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1600&q=85")
-    center/cover;
-  text-align: center;
-  color: white;
-}
-
-.volunteer-section .section-label {
-  color: var(--gold);
-}
-
-.volunteer-content h2 {
-  max-width: 750px;
-  margin: 0 auto 20px;
-  font-family: var(--serif);
-  font-size: clamp(35px, 4vw, 51px);
-  line-height: 1.2;
-}
-
-.volunteer-content p {
-  max-width: 650px;
-  margin: 0 auto 30px;
-  color: rgba(255,255,255,.75);
-  font-size: 14px;
-}
-
-.btn-light {
-  background: white;
-  color: var(--maroon);
-}
-
-/* NETWORK */
-
-.network-grid {
-  display: grid;
-  grid-template-columns: 1.3fr .7fr;
-  gap: 60px;
-  align-items: center;
-}
-
-.network-grid p {
-  color: var(--muted);
-  font-size: 14px;
-  max-width: 550px;
-  margin-bottom: 25px;
-}
-
-.network-box {
-  background: #eee5d9;
-  padding: 45px;
-  text-align: center;
-}
-
-.network-symbol {
-  color: var(--maroon);
-  font-size: 70px;
-  line-height: 1.3;
-}
-
-.network-box h3 {
-  font-family: var(--serif);
-  font-size: 27px;
-  color: var(--dark);
-}
-
-.network-box p {
-  margin: 10px auto;
-  font-size: 12px;
-}
-
-/* REGISTRATION */
-
-.registration-section {
-  background: var(--burgundy);
-  padding: 75px 0;
-  text-align: center;
-  color: white;
-}
-
-.registration-content h2 {
-  font-family: var(--serif);
-  font-size: 43px;
-  margin-bottom: 12px;
-}
-
-.registration-content p {
-  color: rgba(255,255,255,.7);
-  margin-bottom: 25px;
-  font-size: 14px;
-}
-
-/* FOOTER */
-
-.site-footer {
-  background: #241016;
-  color: white;
-  padding-top: 75px;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 40px;
-  padding-bottom: 60px;
-}
-
-.footer-about p {
-  max-width: 260px;
-  color: rgba(255,255,255,.55);
-  font-size: 12px;
-  margin-top: 22px;
-}
-
-.footer-column h3 {
-  color: var(--gold);
-  font-family: var(--serif);
-  font-size: 19px;
-  margin-bottom: 20px;
-}
-
-.footer-column a {
-  display: block;
-  font-size: 12px;
-  color: rgba(255,255,255,.65);
-  margin-bottom: 12px;
-  transition: .3s;
-}
-
-.footer-column a:hover {
-  color: var(--gold);
-  padding-left: 4px;
-}
-
-.footer-bottom {
-  border-top: 1px solid rgba(255,255,255,.1);
-  padding: 20px 0;
-  text-align: center;
-  color: rgba(255,255,255,.5);
-  font-size: 11px;
-}
-
-#backToTop {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  width: 43px;
-  height: 43px;
-  border: 0;
-  background: var(--gold);
-  color: var(--dark);
-  font-size: 22px;
-  cursor: pointer;
-  display: none;
-  z-index: 90;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1050px) {
-
-  .menu-toggle {
-    display: block;
+.main-nav a.active{color:var(--gold-light)}
+.main-nav a.active::after{
+  content:"";position:absolute;
+  left:0;right:0;bottom:-6px;
+  height:2px;background:var(--gold);
+}
+
+.nav-cta{
+  padding:11px 22px;
+  background:var(--crimson);
+  color:var(--cream) !important;
+  font-weight:700 !important;
+  border-radius:2px;
+  transition:.25s !important;
+}
+.nav-cta:hover{
+  background:var(--crimson-bright);
+  transform:translateY(-2px);
+}
+
+.menu-toggle{
+  display:none;
+  color:var(--cream);
+  font-size:26px;
+  padding:6px 10px;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:140px 0 80px;
+  color:var(--cream);
+  overflow:hidden;
+}
+
+/* Ajrak geometric pattern overlay on hero */
+.hero::before{
+  content:"";
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(184,36,60,.35), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(212,160,76,.25), transparent 45%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0, rgba(255,255,255,.03) 1px, transparent 1px, transparent 30px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0, rgba(255,255,255,.03) 1px, transparent 1px, transparent 30px);
+  background-color:var(--indigo-deep);
+  z-index:-2;
+}
+
+/* Ajrak corners (traditional diamond motifs) */
+.hero::after{
+  content:"";
+  position:absolute;
+  bottom:0;right:0;
+  width:280px;height:280px;
+  background-image:
+    linear-gradient(45deg, transparent 42%, var(--gold) 42%, var(--gold) 44%, transparent 44%),
+    linear-gradient(-45deg, transparent 42%, var(--crimson) 42%, var(--crimson) 44%, transparent 44%),
+    linear-gradient(45deg, transparent 46%, var(--crimson) 46%, var(--crimson) 48%, transparent 48%),
+    linear-gradient(-45deg, transparent 46%, var(--gold) 46%, var(--gold) 48%, transparent 48%);
+  opacity:.25;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.hero-content{position:relative;z-index:2}
+
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 16px;
+  background:rgba(212,160,76,.15);
+  border:1px solid rgba(212,160,76,.4);
+  color:var(--gold-light);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:32px;
+}
+.hero-eyebrow::before{
+  content:"◆";
+  color:var(--crimson-bright);
+  font-size:10px;
+}
+
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(48px,8vw,110px);
+  font-weight:800;
+  line-height:.98;
+  letter-spacing:-2px;
+  max-width:900px;
+  margin-bottom:32px;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--gold-light);
+  font-weight:600;
+  position:relative;
+}
+.hero h1 em::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:8px;
+  height:3px;
+  background:var(--crimson-bright);
+}
+
+.hero p{
+  max-width:560px;
+  font-size:17px;
+  line-height:1.8;
+  color:rgba(250,243,232,.78);
+  margin-bottom:40px;
+}
+
+.hero-buttons{display:flex;flex-wrap:wrap;gap:14px}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:15px 28px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.5px;
+  transition:.3s;
+  border-radius:2px;
+}
+.btn-primary{
+  background:var(--crimson);
+  color:var(--cream);
+}
+.btn-primary:hover{
+  background:var(--crimson-bright);
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px rgba(184,36,60,.35);
+}
+.btn-outline{
+  border:1px solid rgba(250,243,232,.4);
+  color:var(--cream);
+}
+.btn-outline:hover{
+  background:var(--cream);
+  color:var(--indigo-deep);
+}
+
+/* Hero stats bar */
+.hero-stats{
+  margin-top:70px;
+  padding-top:30px;
+  border-top:1px solid rgba(250,243,232,.15);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+  max-width:820px;
+}
+.stat{}
+.stat-num{
+  font-family:var(--serif);
+  font-size:38px;
+  font-weight:700;
+  color:var(--gold-light);
+  line-height:1;
+  margin-bottom:6px;
+}
+.stat-label{
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:rgba(250,243,232,.6);
+}
+
+/* ── SECTION BASE ── */
+.section{padding:110px 0;position:relative}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:var(--crimson);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+.eyebrow::before{
+  content:"◆";
+  color:var(--gold);
+  font-size:9px;
+}
+
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(34px,4.5vw,56px);
+  font-weight:700;
+  color:var(--indigo);
+  line-height:1.1;
+  margin-bottom:22px;
+  letter-spacing:-1px;
+}
+.section-title em{font-style:italic;color:var(--crimson)}
+
+.section-sub{
+  color:var(--muted);
+  font-size:15px;
+  max-width:560px;
+  line-height:1.8;
+}
+
+.section-head{text-align:center;max-width:720px;margin:0 auto 60px}
+.section-head .section-sub{margin:0 auto}
+
+/* ── ABOUT / INTRO ── */
+.intro{background:var(--cream)}
+.intro-grid{
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  gap:70px;
+  align-items:center;
+}
+
+.intro-image{
+  position:relative;
+  aspect-ratio:4/5;
+  background:var(--indigo);
+  overflow:hidden;
+  border-radius:2px;
+}
+.intro-image img{
+  width:100%;height:100%;
+  object-fit:cover;
+  opacity:.85;
+  transition:.6s;
+}
+.intro-image:hover img{transform:scale(1.05);opacity:1}
+
+.intro-image::before{
+  content:"";
+  position:absolute;
+  inset:14px;
+  border:1px solid var(--gold);
+  z-index:2;
+  pointer-events:none;
+}
+
+.image-badge{
+  position:absolute;
+  bottom:-24px;
+  right:-24px;
+  background:var(--crimson);
+  color:var(--cream);
+  padding:26px 32px;
+  font-family:var(--serif);
+  font-size:16px;
+  font-weight:600;
+  max-width:180px;
+  line-height:1.3;
+  z-index:3;
+  box-shadow:0 20px 40px rgba(184,36,60,.25);
+}
+
+.intro-content p{
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.9;
+  margin-bottom:18px;
+}
+
+.text-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--crimson);
+  font-weight:700;
+  font-size:13px;
+  letter-spacing:.5px;
+  border-bottom:1px solid var(--gold);
+  padding-bottom:4px;
+  margin-top:16px;
+  transition:.25s;
+}
+.text-link:hover{gap:14px;color:var(--indigo)}
+
+/* ── PROGRAM CARDS ── */
+.programs{background:var(--cream-warm)}
+
+.program-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+.program-card{
+  background:var(--white);
+  padding:42px 32px;
+  border-radius:2px;
+  position:relative;
+  overflow:hidden;
+  transition:.35s;
+  border:1px solid var(--line);
+}
+.program-card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:4px;
+  background:var(--crimson);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:.4s;
+}
+.program-card:hover::before{transform:scaleX(1)}
+.program-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 25px 50px rgba(26,26,78,.12);
+}
+
+.program-icon{
+  width:52px;height:52px;
+  display:grid;place-items:center;
+  background:var(--indigo);
+  color:var(--gold-light);
+  font-family:var(--serif);
+  font-size:24px;
+  font-weight:700;
+  margin-bottom:26px;
+  position:relative;
+}
+.program-icon::after{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border:1px solid var(--gold);
+  opacity:.4;
+}
+
+.program-card h3{
+  font-family:var(--serif);
+  font-size:22px;
+  font-weight:700;
+  color:var(--indigo);
+  margin-bottom:12px;
+}
+.program-card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.85;
+  margin-bottom:18px;
+}
+
+/* ── TALENT ── */
+.talent{background:var(--indigo);color:var(--cream);position:relative;overflow:hidden}
+.talent::before{
+  content:"";
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0, rgba(255,255,255,.02) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.02) 0, rgba(255,255,255,.02) 1px, transparent 1px, transparent 40px),
+    radial-gradient(circle at 80% 20%, rgba(184,36,60,.25), transparent 45%);
+  z-index:0;
+}
+.talent .container{position:relative;z-index:1}
+.talent .eyebrow{color:var(--gold-light)}
+.talent .section-title{color:var(--cream)}
+.talent .section-sub{color:rgba(250,243,232,.7)}
+
+.talent-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.talent-card{
+  background:rgba(250,243,232,.06);
+  border:1px solid rgba(250,243,232,.15);
+  padding:38px 28px;
+  text-align:center;
+  border-radius:2px;
+  transition:.35s;
+  position:relative;
+}
+.talent-card:hover{
+  background:rgba(250,243,232,.1);
+  border-color:var(--gold);
+  transform:translateY(-6px);
+}
+
+.talent-avatar{
+  width:76px;height:76px;
+  display:grid;place-items:center;
+  margin:0 auto 20px;
+  background:var(--crimson);
+  color:var(--cream);
+  font-family:var(--serif);
+  font-size:32px;
+  font-weight:800;
+  position:relative;
+}
+.talent-avatar::after{
+  content:"";
+  position:absolute;
+  inset:-6px;
+  border:1px solid var(--gold);
+  opacity:.5;
+}
+
+.talent-card h3{
+  font-family:var(--serif);
+  font-size:22px;
+  color:var(--cream);
+  margin-bottom:8px;
+}
+.talent-card .role{
+  color:var(--gold-light);
+  font-size:12px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  font-weight:600;
+  margin-bottom:14px;
+}
+.talent-card p{
+  color:rgba(250,243,232,.65);
+  font-size:13px;
+  line-height:1.7;
+}
+
+/* ── GALLERY ── */
+.gallery{background:var(--cream)}
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  grid-template-rows:260px 260px;
+  gap:16px;
+}
+.gallery-item{
+  position:relative;
+  overflow:hidden;
+  border-radius:2px;
+  background:var(--indigo);
+}
+.gallery-item:nth-child(1){grid-row:1 / 3}
+.gallery-item img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:.6s;
+  opacity:.9;
+}
+.gallery-item:hover img{transform:scale(1.08);opacity:1}
+.gallery-item::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(14,14,44,.85), transparent 55%);
+}
+.gallery-item span{
+  position:absolute;
+  bottom:22px;left:22px;
+  color:var(--cream);
+  font-family:var(--serif);
+  font-size:20px;
+  font-weight:600;
+  z-index:2;
+}
+
+/* ── CTA ── */
+.cta{
+  background:var(--crimson);
+  color:var(--cream);
+  padding:100px 0;
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+}
+.cta::before{
+  content:"";
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0, rgba(255,255,255,.05) 1px, transparent 1px, transparent 25px),
+    radial-gradient(circle at 20% 50%, rgba(212,160,76,.25), transparent 40%),
+    radial-gradient(circle at 80% 50%, rgba(26,26,78,.35), transparent 45%);
+}
+.cta .container{position:relative;z-index:1}
+.cta h2{
+  font-family:var(--serif);
+  font-size:clamp(36px,5vw,64px);
+  font-weight:800;
+  line-height:1.1;
+  margin-bottom:20px;
+  letter-spacing:-1px;
+}
+.cta h2 em{font-style:italic;color:var(--gold-light)}
+.cta p{
+  max-width:600px;
+  margin:0 auto 36px;
+  color:rgba(250,243,232,.85);
+  font-size:16px;
+  line-height:1.8;
+}
+
+/* ── FOOTER ── */
+.site-footer{
+  background:var(--indigo-deep);
+  color:var(--cream);
+  padding:80px 0 30px;
+  position:relative;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:50px;
+  padding-bottom:50px;
+  border-bottom:1px solid rgba(250,243,232,.1);
+}
+.footer-about p{
+  color:rgba(250,243,232,.55);
+  font-size:13px;
+  line-height:1.8;
+  max-width:280px;
+  margin-top:22px;
+}
+.footer-col h4{
+  font-family:var(--serif);
+  font-size:16px;
+  color:var(--gold-light);
+  margin-bottom:22px;
+  font-weight:600;
+}
+.footer-col a{
+  display:block;
+  font-size:13px;
+  color:rgba(250,243,232,.6);
+  margin-bottom:12px;
+  transition:.25s;
+}
+.footer-col a:hover{color:var(--gold-light);padding-left:6px}
+
+.footer-bottom{
+  padding-top:28px;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+  font-size:12px;
+  color:rgba(250,243,232,.45);
+}
+
+/* ── BACK TO TOP ── */
+#backToTop{
+  position:fixed;
+  bottom:30px;right:30px;
+  width:48px;height:48px;
+  background:var(--crimson);
+  color:var(--cream);
+  font-size:20px;
+  display:none;
+  z-index:90;
+  border-radius:2px;
+  transition:.3s;
+  box-shadow:0 10px 30px rgba(184,36,60,.35);
+}
+#backToTop:hover{background:var(--crimson-bright);transform:translateY(-3px)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1050px){
+  .menu-toggle{display:block}
+  .main-nav{
+    display:none;
+    position:absolute;
+    top:90px;left:0;right:0;
+    background:var(--indigo-deep);
+    padding:24px 5%;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:18px;
+    border-top:1px solid rgba(250,243,232,.1);
+    max-height:75vh;
+    overflow-y:auto;
   }
+  .main-nav.show{display:flex}
+  .main-nav a{font-size:15px}
 
-  .main-nav {
-    display: none;
-    position: absolute;
-    top: 88px;
-    left: 0;
-    width: 100%;
-    background: #35131d;
-    padding: 25px 5%;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-    max-height: 75vh;
-    overflow-y: auto;
-  }
-
-  .main-nav.show {
-    display: flex;
-  }
-
-  .card-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
+  .program-grid,
+  .talent-grid{grid-template-columns:repeat(2,1fr)}
 }
 
-@media(max-width:700px) {
-
-  .hero {
-    min-height: 700px;
-    height: auto;
+@media(max-width:850px){
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .intro-grid{grid-template-columns:1fr;gap:50px}
+  .gallery-grid{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto;
   }
-
-  .hero h1 {
-    font-size: 51px;
-  }
-
-  .hero-content > p {
-    font-size: 14px;
-  }
-
-  .hero-bottom {
-    margin-top: 55px;
-    gap: 15px;
-  }
-
-  .section {
-    padding: 75px 0;
-  }
-
-  .intro-grid,
-  .upcoming-card,
-  .network-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .intro-image img {
-    height: 330px;
-  }
-
-  .image-caption {
-    right: 0;
-  }
-
-  .upcoming-content {
-    padding: 30px;
-  }
-
-  .personality-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .gallery-item {
-    height: 280px;
-  }
-
-  .card-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-  }
-
-  .registration-content h2 {
-    font-size: 34px;
-  }
-
+  .gallery-item:nth-child(1){grid-row:auto;grid-column:1 / 3;height:280px}
+  .gallery-item{height:220px}
+  .footer-grid{grid-template-columns:1fr 1fr}
 }
 
-@media(max-width:420px) {
-
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero h1 {
-    font-size: 43px;
-  }
-
-  .hero-buttons .btn {
-    width: 100%;
-  }
-
+@media(max-width:600px){
+  .section{padding:70px 0}
+  .hero{padding:120px 0 60px;min-height:auto}
+  .hero h1{font-size:46px;letter-spacing:-1px}
+  .hero p{font-size:15px}
+  .hero-stats{grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
+  .stat-num{font-size:30px}
+  .program-grid,
+  .talent-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-item,
+  .gallery-item:nth-child(1){grid-column:auto;height:230px}
+  .footer-grid{grid-template-columns:1fr;gap:36px}
+  .image-badge{right:0;bottom:-16px;padding:18px 22px;font-size:14px}
+  .btn{width:100%;justify-content:center}
+  .hero-buttons{flex-direction:column}
+  .footer-bottom{flex-direction:column;text-align:center}
 }
-
 </style>
 </head>
-
 <body>
 
-<!-- HEADER -->
-
+<!-- ============ HEADER ============ -->
 <header class="site-header">
-<div class="container nav-container">
+<div class="container nav-wrap">
 
 <a href="index.html" class="logo">
 <span class="logo-mark">S</span>
@@ -865,42 +776,38 @@ img {
 </span>
 </a>
 
-<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+<button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
 
 <nav class="main-nav" id="mainNav">
 <a href="index.html" class="active">Home</a>
 <a href="about.html">About</a>
 <a href="festival.html">Festival</a>
 <a href="programs.html">Programs</a>
-<a href="upcoming-programs.html">Upcoming Programs</a>
-<a href="speakers.html">Speakers</a>
+<a href="speakers.html">Sindh Literature</a>
+<a href="talent.html">Young Voices</a>
 <a href="gallery.html">Gallery</a>
 <a href="volunteer.html">Volunteer</a>
-<a href="talent.html">Talent</a>
-<a href="sponsors.html">Sponsors</a>
 <a href="contact.html">Contact</a>
-<a href="visitor-registration.html" class="nav-cta">Register Now</a>
+<a href="visitor-registration.html" class="nav-cta">Register</a>
 </nav>
 
 </div>
 </header>
 
-
-<!-- HERO -->
-
-<section class="hero">
+<!-- ============ HERO ============ -->
+<section class="hero ajrak-pattern">
 <div class="container hero-content">
 
-<span class="eyebrow">LITERATURE • CULTURE • ART • IDEAS</span>
+<span class="hero-eyebrow">Literature • Culture • Youth • Ideas</span>
 
 <h1>
-Where Stories<br>
-<span>Bring Us Together.</span>
+Where <em>Sindh's</em><br>
+New Voices Rise.
 </h1>
 
 <p>
-A celebration of imagination, knowledge and cultural identity.
-Discover the voices shaping Sindh's literary and creative future.
+From the timeless colors of Ajrak to the bold voices of a new generation — 
+SYLF is where Sindhi literature meets its future.
 </p>
 
 <div class="hero-buttons">
@@ -908,31 +815,40 @@ Discover the voices shaping Sindh's literary and creative future.
 <a href="about.html" class="btn btn-outline">Discover SYLF</a>
 </div>
 
-<div class="hero-bottom">
-<span>✦ Celebrating Literature</span>
-<span>✦ Empowering Young Voices</span>
-<span>✦ Connecting Communities</span>
+<div class="hero-stats">
+<div class="stat">
+<div class="stat-num">50+</div>
+<div class="stat-label">Literary Voices</div>
+</div>
+<div class="stat">
+<div class="stat-num">3</div>
+<div class="stat-label">Festival Days</div>
+</div>
+<div class="stat">
+<div class="stat-num">15+</div>
+<div class="stat-label">Sessions</div>
+</div>
+<div class="stat">
+<div class="stat-num">2000+</div>
+<div class="stat-label">Young Minds</div>
+</div>
 </div>
 
 </div>
 </section>
 
-
-<!-- INTRODUCTION -->
-
-<section class="section">
+<!-- ============ INTRO ============ -->
+<section class="section intro">
 <div class="container intro-grid">
 
 <div class="intro-image">
-<img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85" alt="Literary creativity">
-<div class="image-caption">A world shaped by words.</div>
+<img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85" alt="Sindhi literary heritage">
+<div class="image-badge">A world shaped by words.</div>
 </div>
 
 <div class="intro-content">
-
-<span class="section-label">WELCOME TO SYLF</span>
-
-<h2>Where Literature Meets the Future.</h2>
+<span class="eyebrow">Welcome to SYLF</span>
+<h2 class="section-title">Where Literature Meets <em>the Future.</em></h2>
 
 <p>
 Sindh Youth Literature Festival is a platform dedicated to youth development, literature, intellectual dialogue and cultural expression.
@@ -947,140 +863,119 @@ Our vision is to empower the next generation while preserving the literary and c
 </p>
 
 <a href="about.html" class="text-link">Discover Our Story →</a>
-
 </div>
+
 </div>
 </section>
 
-
-<!-- EXPLORE -->
-
-<section class="section highlights-section">
+<!-- ============ PROGRAMS ============ -->
+<section class="section programs">
 <div class="container">
 
-<div class="section-heading">
-<span class="section-label">EXPLORE SYLF</span>
-<h2>Discover Our World</h2>
-<p>Explore the many dimensions of creativity, knowledge and cultural expression.</p>
+<div class="section-head">
+<span class="eyebrow">Explore SYLF</span>
+<h2 class="section-title">Discover Our <em>World</em></h2>
+<p class="section-sub">Explore the many dimensions of creativity, knowledge and cultural expression.</p>
 </div>
 
-<div class="card-grid">
+<div class="program-grid">
 
-<a href="festival.html" class="feature-card">
-<div class="feature-icon">✦</div>
+<a href="festival.html" class="program-card">
+<div class="program-icon">✦</div>
 <h3>The Festival</h3>
 <p>Discover our vision, mission and the spirit behind SYLF.</p>
-<span class="card-link">Explore Festival →</span>
+<span class="text-link">Explore Festival →</span>
 </a>
 
-<a href="programs.html" class="feature-card">
-<div class="feature-icon">◈</div>
+<a href="programs.html" class="program-card">
+<div class="program-icon">◈</div>
 <h3>Programs & Sessions</h3>
 <p>Literary discussions, workshops, cultural activities and ideas.</p>
-<span class="card-link">Explore Programs →</span>
+<span class="text-link">Explore Programs →</span>
 </a>
 
-<a href="speakers.html" class="feature-card">
-<div class="feature-icon">✍</div>
-<h3>Writers & Speakers</h3>
+<a href="speakers.html" class="program-card">
+<div class="program-icon">✍</div>
+<h3>Sindh Literature</h3>
 <p>Meet distinguished literary personalities and inspiring voices.</p>
-<span class="card-link">Meet Personalities →</span>
+<span class="text-link">Meet Personalities →</span>
 </a>
 
-<a href="talent.html" class="feature-card">
-<div class="feature-icon">✧</div>
+<a href="talent.html" class="program-card">
+<div class="program-icon">✧</div>
 <h3>Young Voices</h3>
 <p>Discover emerging writers, poets, artists and young creators.</p>
-<span class="card-link">Explore Young Talent →</span>
+<span class="text-link">Explore Young Talent →</span>
+</a>
+
+<a href="gallery.html" class="program-card">
+<div class="program-icon">▦</div>
+<h3>Gallery</h3>
+<p>Moments that bring literature, creativity and community together.</p>
+<span class="text-link">View Gallery →</span>
+</a>
+
+<a href="volunteer.html" class="program-card">
+<div class="program-icon">♥</div>
+<h3>Volunteer</h3>
+<p>Be part of a community that believes in creativity and youth.</p>
+<span class="text-link">Join Us →</span>
 </a>
 
 </div>
 </div>
 </section>
 
-
-<!-- UPCOMING -->
-
-<section class="section">
+<!-- ============ TALENT ============ -->
+<section class="section talent">
 <div class="container">
 
-<div class="section-heading">
-<span class="section-label">WHAT'S HAPPENING</span>
-<h2>Programs & Opportunities</h2>
-<p>Stay connected with literary activities, educational opportunities and upcoming events.</p>
+<div class="section-head">
+<span class="eyebrow">Voices of Sindh</span>
+<h2 class="section-title">Literary <em>Personalitites</em></h2>
+<p class="section-sub">Celebrating the people whose words, ideas and contributions shape our literary landscape.</p>
 </div>
 
-<div class="upcoming-card">
+<div class="talent-grid">
 
-<div class="upcoming-visual">
-<span class="visual-symbol">SYLF</span>
-<span class="visual-caption">LITERATURE • CULTURE • IDEAS</span>
-</div>
-
-<div class="upcoming-content">
-<span class="status-label">DISCOVER • PARTICIPATE • CONNECT</span>
-<h3>Ideas Deserve a Platform.</h3>
-<p>
-Explore upcoming programs, creative opportunities, literary gatherings and activities designed to connect people through knowledge and culture.
-</p>
-<a href="upcoming-programs.html" class="btn btn-primary">Explore Programs →</a>
-</div>
-
-</div>
-</div>
-</section>
-
-
-<!-- PERSONALITIES -->
-
-<section class="section personalities-section">
-<div class="container">
-
-<div class="section-heading">
-<span class="section-label">VOICES OF SINDH</span>
-<h2>Literary Personalities</h2>
-<p>Celebrating the people whose words, ideas and contributions shape our literary landscape.</p>
-</div>
-
-<div class="personality-grid">
-
-<a href="speakers.html" class="personality-card">
-<div class="personality-placeholder">W</div>
+<a href="speakers.html" class="talent-card">
+<div class="talent-avatar">W</div>
 <h3>Writers</h3>
-<p>Stories, ideas and creative expressions.</p>
+<div class="role">Storytellers</div>
+<p>Stories, ideas and creative expressions from across Sindh.</p>
 </a>
 
-<a href="speakers.html" class="personality-card">
-<div class="personality-placeholder">P</div>
+<a href="speakers.html" class="talent-card">
+<div class="talent-avatar">P</div>
 <h3>Poets</h3>
-<p>Voices of emotion, imagination and identity.</p>
+<div class="role">Voice of Emotion</div>
+<p>Voices of emotion, imagination and identity across generations.</p>
 </a>
 
-<a href="speakers.html" class="personality-card">
-<div class="personality-placeholder">T</div>
+<a href="speakers.html" class="talent-card">
+<div class="talent-avatar">T</div>
 <h3>Thinkers</h3>
-<p>Ideas that inspire awareness and change.</p>
+<div class="role">Ideas & Vision</div>
+<p>Ideas that inspire awareness, dialogue and change.</p>
 </a>
 
 </div>
 
-<div class="center-button">
+<div style="text-align:center;margin-top:50px">
 <a href="speakers.html" class="btn btn-primary">Explore All Personalities →</a>
 </div>
 
 </div>
 </section>
 
-
-<!-- GALLERY -->
-
-<section class="section">
+<!-- ============ GALLERY ============ -->
+<section class="section gallery">
 <div class="container">
 
-<div class="section-heading">
-<span class="section-label">MOMENTS & MEMORIES</span>
-<h2>Stories Beyond Words.</h2>
-<p>Explore the moments that bring literature, creativity and community together.</p>
+<div class="section-head">
+<span class="eyebrow">Moments & Memories</span>
+<h2 class="section-title">Stories Beyond <em>Words.</em></h2>
+<p class="section-sub">Explore the moments that bring literature, creativity and community together.</p>
 </div>
 
 <div class="gallery-grid">
@@ -1100,87 +995,41 @@ Explore upcoming programs, creative opportunities, literary gatherings and activ
 <span>Creativity</span>
 </a>
 
+<a href="gallery.html" class="gallery-item">
+<img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=85" alt="Youth gathering">
+<span>Youth</span>
+</a>
+
+<a href="gallery.html" class="gallery-item">
+<img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=85" alt="Literary event">
+<span>Community</span>
+</a>
+
 </div>
 
-<div class="center-button">
-<a href="gallery.html" class="btn btn-dark">View Full Gallery →</a>
-</div>
-
-</div>
-</section>
-
-
-<!-- VOLUNTEER -->
-
-<section class="section volunteer-section">
-<div class="container volunteer-content">
-
-<span class="section-label">BE PART OF SOMETHING MEANINGFUL</span>
-
-<h2>Your Ideas. Your Energy. Your Contribution.</h2>
-
-<p>
-Become part of a community that believes in creativity, knowledge, cultural identity and the power of young people.
-</p>
-
-<div class="hero-buttons" style="justify-content:center">
-<a href="volunteer.html" class="btn btn-primary">Become a Volunteer →</a>
-<a href="talent.html" class="btn btn-outline">Showcase Your Talent</a>
+<div style="text-align:center;margin-top:44px">
+<a href="gallery.html" class="btn btn-primary" style="background:var(--indigo)">View Full Gallery →</a>
 </div>
 
 </div>
 </section>
 
-
-<!-- NETWORK -->
-
-<section class="section">
-<div class="container network-grid">
-
-<div>
-<span class="section-label">CONNECT WITH SINDH</span>
-<h2 class="network-content h2">One Network. Thousands of Possibilities.</h2>
-
-<p>
-Connect with writers, readers, students, artists and cultural contributors across Sindh. Build relationships, exchange ideas and become part of a growing literary community.
-</p>
-
-<a href="network.html" class="btn btn-primary">Explore Our Network →</a>
-</div>
-
-<div class="network-box">
-<div class="network-symbol">∞</div>
-<h3>One Community</h3>
-<p>Many voices. Shared ideas. A stronger future.</p>
-<a href="join-network.html" class="text-link">Join the Network →</a>
-</div>
-
-</div>
-</section>
-
-
-<!-- REGISTRATION -->
-
-<section class="registration-section">
-<div class="container registration-content">
-
-<h2>Your Voice Belongs Here.</h2>
-
+<!-- ============ CTA ============ -->
+<section class="cta">
+<div class="container">
+<h2>Your Voice <em>Belongs Here.</em></h2>
 <p>Be part of a movement that celebrates literature, creativity and the future of Sindh.</p>
-
-<a href="visitor-registration.html" class="btn btn-primary">Register as Visitor →</a>
-
+<a href="visitor-registration.html" class="btn btn-primary" style="background:var(--cream);color:var(--crimson)">Register as Visitor →</a>
 </div>
 </section>
 
-
-<!-- FOOTER -->
-
+<!-- ============ FOOTER ============ -->
 <footer class="site-footer">
-<div class="container footer-grid">
+<div class="container">
+
+<div class="footer-grid">
 
 <div class="footer-about">
-
 <a href="index.html" class="logo">
 <span class="logo-mark">S</span>
 <span class="logo-text">
@@ -1188,82 +1037,69 @@ Connect with writers, readers, students, artists and cultural contributors acros
 <small>Sindh Youth Literature Festival</small>
 </span>
 </a>
-
 <p>
 Empowering young voices, celebrating literary heritage and connecting communities through literature, culture, art and ideas.
 </p>
-
 </div>
 
-<div class="footer-column">
-<h3>Explore</h3>
+<div class="footer-col">
+<h4>Explore</h4>
 <a href="about.html">About Us</a>
 <a href="festival.html">The Festival</a>
 <a href="programs.html">Programs</a>
-<a href="upcoming-programs.html">Upcoming Programs</a>
-<a href="speakers.html">Speakers</a>
+<a href="speakers.html">Sindh Literature</a>
+<a href="talent.html">Young Voices</a>
 <a href="gallery.html">Gallery</a>
 </div>
 
-<div class="footer-column">
-<h3>Get Involved</h3>
-<a href="visitor-registration.html">Visitor Registration</a>
+<div class="footer-col">
+<h4>Get Involved</h4>
+<a href="visitor-registration.html">Registration</a>
 <a href="volunteer.html">Volunteer</a>
-<a href="talent.html">Youth Talent</a>
-<a href="network.html">Provincial Network</a>
+<a href="network.html">Network</a>
 <a href="join-network.html">Join Network</a>
 <a href="sponsors.html">Sponsors</a>
 </div>
 
-<div class="footer-column">
-<h3>Information</h3>
+<div class="footer-col">
+<h4>Information</h4>
 <a href="contact.html">Contact Us</a>
 <a href="about.html">Our Mission</a>
-<a href="festival.html">Festival Information</a>
+<a href="festival.html">Festival Info</a>
 </div>
 
 </div>
 
 <div class="footer-bottom">
-<div class="container">
-<p>© <span id="currentYear"></span> Sindh Youth Literature Festival. All Rights Reserved.</p>
-</div>
+<p>© <span id="year"></span> Sindh Youth Literature Festival. All rights reserved.</p>
+<p>Crafted with ◆ for the youth of Sindh</p>
 </div>
 
+</div>
 </footer>
-
 
 <button id="backToTop" aria-label="Back to top">↑</button>
 
-
 <script>
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
 
-menuToggle.addEventListener("click", function() {
-  mainNav.classList.toggle("show");
+menuToggle.addEventListener('click', () => {
+  mainNav.classList.toggle('show');
 });
 
-document.querySelectorAll(".main-nav a").forEach(link => {
-  link.addEventListener("click", () => {
-    mainNav.classList.remove("show");
-  });
+document.querySelectorAll('.main-nav a').forEach(a => {
+  a.addEventListener('click', () => mainNav.classList.remove('show'));
 });
 
-document.getElementById("currentYear").textContent =
-  new Date().getFullYear();
+document.getElementById('year').textContent = new Date().getFullYear();
 
-const backToTop = document.getElementById("backToTop");
-
-window.addEventListener("scroll", function() {
-  backToTop.style.display = window.scrollY > 400 ? "block" : "none";
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backToTop.style.display = window.scrollY > 400 ? 'block' : 'none';
 });
-
-backToTop.addEventListener("click", function() {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+backToTop.addEventListener('click', () => {
+  window.scrollTo({top: 0, behavior: 'smooth'});
 });
 </script>
 
