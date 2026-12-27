@@ -1533,3 +1533,333 @@ p {
   }
 
 }
+
+/* ==========================
+   SYLF YOUNG VOICES
+========================== */
+
+.voices-hero {
+  background: linear-gradient(135deg, #941f2b, #54131c);
+  color: #fff;
+  padding: 110px 7%;
+  text-align: center;
+}
+
+.voices-hero .eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.voices-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.2;
+  margin: 28px 0;
+}
+
+.voices-hero h1 span {
+  color: #e9c99a;
+}
+
+.voices-hero p {
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+.voices-button {
+  display: inline-block;
+  background: #e9c99a;
+  color: #54131c;
+  padding: 15px 28px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 800;
+  margin-top: 28px;
+  transition: 0.3s;
+}
+
+.voices-button:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+/* INTRO */
+
+.voices-grid,
+.submission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.voices-grid h2,
+.submission-grid h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 45px);
+  line-height: 1.3;
+  color: #292321;
+  margin-top: 18px;
+}
+
+.voices-grid p,
+.submission-grid p {
+  color: #655b55;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+/* CATEGORIES */
+
+.voices-categories {
+  background: #f7f0e8;
+}
+
+.voices-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px;
+}
+
+.voices-category-card {
+  background: #fff;
+  padding: 32px;
+  border-radius: 10px;
+  border-bottom: 4px solid #941f2b;
+  transition: 0.3s;
+}
+
+.voices-category-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.09);
+}
+
+.voices-category-card > span {
+  color: #c49a65;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.voices-category-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  color: #941f2b;
+  margin: 18px 0;
+}
+
+.voices-category-card p {
+  color: #655b55;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.voices-category-card.special-card {
+  background: #941f2b;
+  border-bottom-color: #e9c99a;
+}
+
+.voices-category-card.special-card h3,
+.voices-category-card.special-card p {
+  color: #fff;
+}
+
+.voices-category-card.special-card > span {
+  color: #e9c99a;
+}
+
+/* DIRECTORY */
+
+.talent-directory {
+  background: #fff;
+}
+
+.talent-search {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 15px;
+  margin: 35px 0;
+}
+
+.talent-search input,
+.talent-search select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #e4d9ce;
+  border-radius: 6px;
+  background: #faf7f3;
+  color: #292321;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+.talent-search input:focus,
+.talent-search select:focus {
+  border-color: #941f2b;
+}
+
+.talent-results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.talent-empty {
+  grid-column: 1 / -1;
+  background: #faf7f3;
+  padding: 55px 25px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.talent-empty > span {
+  font-size: 38px;
+  color: #c49a65;
+}
+
+.talent-empty h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  color: #941f2b;
+  margin: 18px 0;
+}
+
+.talent-empty p {
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.8;
+  color: #655b55;
+}
+
+.directory-note {
+  text-align: center;
+  font-size: 13px;
+  color: #887d74;
+  margin-top: 25px;
+}
+
+/* IMPACT */
+
+.youth-impact {
+  background: #f7f0e8;
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.impact-grid article {
+  background: #fff;
+  padding: 28px;
+  border-radius: 9px;
+  border-top: 4px solid #941f2b;
+}
+
+.impact-grid h3 {
+  font-family: 'Playfair Display', serif;
+  color: #941f2b;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.impact-grid p {
+  color: #655b55;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* SUBMISSION */
+
+.talent-submission {
+  background: #fff;
+}
+
+/* CLOSING */
+
+.voices-closing {
+  background: linear-gradient(135deg, #941f2b, #54131c);
+  padding: 100px 7%;
+  text-align: center;
+  color: #fff;
+}
+
+.voices-closing .eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.voices-closing h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 5vw, 58px);
+  line-height: 1.3;
+  margin: 25px 0;
+}
+
+.voices-closing p {
+  color: #f2dfca;
+  line-height: 1.8;
+}
+
+.light-voices-button {
+  background: #fff;
+  color: #941f2b;
+}
+
+.light-voices-button:hover {
+  background: #e9c99a;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .impact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .talent-results {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .voices-hero {
+    padding: 80px 6%;
+  }
+
+  .section-padding {
+    padding: 65px 6%;
+  }
+
+  .voices-grid,
+  .submission-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .voices-category-grid,
+  .talent-results {
+    grid-template-columns: 1fr;
+  }
+
+  .talent-search {
+    grid-template-columns: 1fr;
+  }
+
+  .impact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .voices-closing {
+    padding: 75px 6%;
+  }
+
+}
