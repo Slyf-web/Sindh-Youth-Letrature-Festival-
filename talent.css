@@ -1,0 +1,313 @@
+/* =====================================
+   SYLF LITERARY TALENT DIRECTORY
+   Design: Maroon | Cream | Gold
+===================================== */
+
+:root {
+  --maroon: #941f2b;
+  --dark-maroon: #64131d;
+  --cream: #faf6ef;
+  --gold: #c49a52;
+  --text: #302724;
+  --muted: #766d66;
+  --white: #ffffff;
+  --border: #eadfd2;
+}
+
+/* GLOBAL */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  background: var(--cream);
+  color: var(--text);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* HERO */
+
+.talent-hero {
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(100, 19, 29, .97),
+      rgba(148, 31, 43, .94)
+    );
+  color: var(--white);
+}
+
+.talent-hero-content {
+  max-width: 800px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.talent-hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 6vw, 66px);
+  line-height: 1.15;
+  margin: 0 0 20px;
+}
+
+.talent-hero p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #f4e8df;
+}
+
+/* DIRECTORY */
+
+.talent-directory {
+  max-width: 1250px;
+  margin: auto;
+  padding: 80px 25px;
+}
+
+.directory-heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 45px;
+}
+
+.directory-heading h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(30px, 4vw, 43px);
+  color: var(--dark-maroon);
+  margin: 5px 0 15px;
+}
+
+.directory-heading p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* CONTROLS */
+
+.talent-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 35px;
+}
+
+#talent-search {
+  width: 100%;
+  max-width: 650px;
+  padding: 17px 22px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  outline: none;
+  font-size: 15px;
+}
+
+#talent-search:focus {
+  border-color: var(--maroon);
+  box-shadow: 0 0 0 3px rgba(148, 31, 43, .08);
+}
+
+.generation-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.generation-filters button {
+  padding: 12px 22px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--white);
+  color: var(--text);
+  cursor: pointer;
+  transition: .25s;
+}
+
+.generation-filters button:hover,
+.generation-filters button.active {
+  background: var(--maroon);
+  color: var(--white);
+  border-color: var(--maroon);
+}
+
+#talent-category {
+  min-width: 220px;
+  padding: 13px 18px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* RESULTS */
+
+.talent-results-info {
+  margin: 25px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* GRID */
+
+.talent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+/* PROFILE CARD */
+
+.talent-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.talent-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(60, 30, 20, .10);
+}
+
+.talent-card img,
+.talent-card__image {
+  width: 100%;
+  height: 270px;
+  display: block;
+  object-fit: cover;
+  background: #eee5d9;
+}
+
+.talent-card__media {
+  background: #eee5d9;
+}
+
+.talent-card__placeholder {
+  width: 100%;
+  height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0e5d9;
+  color: var(--maroon);
+  font-family: "Playfair Display", serif;
+  font-size: 65px;
+}
+
+.talent-card-content,
+.talent-card__content {
+  padding: 23px;
+}
+
+.talent-card h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  color: var(--dark-maroon);
+  margin: 12px 0;
+}
+
+.talent-category,
+.talent-card__category {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.talent-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.talent-card__credit {
+  font-size: 11px !important;
+}
+
+.talent-card__credit a {
+  color: var(--maroon);
+}
+
+/* NO RESULTS */
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--white);
+  border-radius: 10px;
+}
+
+.no-results h3 {
+  color: var(--maroon);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .talent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .talent-hero {
+    min-height: 320px;
+    padding: 60px 20px;
+  }
+
+  .talent-directory {
+    padding: 55px 16px;
+  }
+
+  .talent-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .generation-filters {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .generation-filters button {
+    width: 100%;
+  }
+
+  #talent-category {
+    width: 100%;
+  }
+
+  .talent-card img,
+  .talent-card__image,
+  .talent-card__placeholder {
+    height: 280px;
+  }
+}
