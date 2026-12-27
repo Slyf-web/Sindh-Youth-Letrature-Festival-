@@ -1076,3 +1076,208 @@ p {
   }
 
 }
+/* ==========================
+   SYLF FESTIVAL PAGE
+========================== */
+
+.festival-hero {
+  background: linear-gradient(135deg, #941f2b, #54131c);
+  color: #fff;
+  padding: 110px 7%;
+  text-align: center;
+}
+
+.festival-hero .eyebrow {
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.festival-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.2;
+  margin: 28px 0;
+}
+
+.festival-hero h1 span {
+  color: #e9c99a;
+}
+
+.festival-hero p {
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+.festival-button {
+  display: inline-block;
+  background: #e9c99a;
+  color: #54131c;
+  padding: 15px 28px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 800;
+  margin-top: 28px;
+  transition: 0.3s;
+}
+
+.festival-button:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+.festival-grid,
+.literature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.festival-grid h2,
+.literature-grid h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 45px);
+  color: #292321;
+  line-height: 1.3;
+  margin-top: 18px;
+}
+
+.festival-grid p,
+.literature-grid p {
+  color: #655b55;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.festival-concept,
+.festival-youth {
+  background: #f7f0e8;
+}
+
+.concept-grid,
+.youth-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.concept-card,
+.youth-card {
+  background: #fff;
+  padding: 35px;
+  border-radius: 10px;
+  border-bottom: 4px solid #941f2b;
+  transition: 0.3s;
+}
+
+.concept-card:hover,
+.youth-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.concept-card > span {
+  color: #c49a65;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.concept-card h3,
+.youth-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: #941f2b;
+  margin: 20px 0;
+}
+
+.concept-card p,
+.youth-card p {
+  color: #655b55;
+  line-height: 1.8;
+}
+
+.festival-literature {
+  background: #fff;
+}
+
+.festival-youth .section-heading > p {
+  max-width: 650px;
+  margin: 20px auto;
+  line-height: 1.8;
+  color: #655b55;
+}
+
+.youth-card {
+  border-bottom-color: #c49a65;
+}
+
+.youth-action {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.festival-closing {
+  background: linear-gradient(135deg, #941f2b, #54131c);
+  padding: 100px 7%;
+  text-align: center;
+  color: #fff;
+}
+
+.festival-closing .eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.festival-closing h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 5vw, 58px);
+  line-height: 1.3;
+  margin: 25px 0;
+}
+
+.festival-closing p {
+  color: #f2dfca;
+  line-height: 1.8;
+}
+
+.light-button {
+  background: #fff;
+  color: #941f2b;
+}
+
+.light-button:hover {
+  background: #e9c99a;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+  .festival-hero {
+    padding: 80px 6%;
+  }
+
+  .section-padding {
+    padding: 65px 6%;
+  }
+
+  .festival-grid,
+  .literature-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .concept-grid,
+  .youth-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .festival-closing {
+    padding: 75px 6%;
+  }
+
+}
