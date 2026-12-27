@@ -1,334 +1,519 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Meet the proposed Senior Literary Board of Sindh Youth Literature Festival.">
-  <title>Senior Literary Board | SYLF</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="styles.css">
+<title>Senior Literary Board | SYLF — Celebrating Youth, Inspiring Literature</title>
+<meta name="description" content="Meet the proposed Senior Literary Board of the Sindh Youth Literature Festival — distinguished writers, scholars, poets and cultural contributors of Sindh.">
+<meta name="theme-color" content="#1a1a4e">
 
-  <style>
-    :root {
-      --red: #8e2428;
-      --dark-red: #64191d;
-      --gold: #c49a45;
-      --cream: #fbf7ed;
-      --ink: #292522;
-      --muted: #746d64;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 
-    * { box-sizing: border-box; }
+<style>
+:root{
+  --indigo:#1a1a4e;
+  --indigo-deep:#0e0e2c;
+  --crimson:#b8243c;
+  --crimson-bright:#d92e4a;
+  --cream:#faf3e8;
+  --cream-warm:#f4e9d4;
+  --gold:#d4a04c;
+  --gold-light:#e8c176;
+  --white:#ffffff;
+  --ink:#151520;
+  --muted:#6b6b7e;
+  --line:rgba(26,26,78,.12);
 
-    body {
-      margin: 0;
-      background: var(--cream);
-      color: var(--ink);
-      font-family: Arial, sans-serif;
-    }
+  --serif:'Times New Roman', Times, 'Noto Nastaliq Urdu', serif;
+  --sans:'Times New Roman', Times, serif;
+}
 
-    .leadership-hero {
-      padding: 85px 20px 75px;
-      text-align: center;
-      color: white;
-      background: linear-gradient(135deg, var(--dark-red), var(--red));
-    }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.container{width:min(1240px,90%);margin:auto}
 
-    .leadership-hero .eyebrow {
-      color: #f1d99f;
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      font-size: 12px;
-      font-weight: bold;
-    }
+/* === ALL HEADINGS CAPITAL === */
+h1, h2, h3, h4, h5, h6{
+  font-family:var(--serif);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  line-height: 1.15;
+}
 
-    .leadership-hero h1 {
-      font-family: Georgia, serif;
-      font-size: clamp(35px, 6vw, 58px);
-      margin: 18px 0;
-    }
+/* HEADER */
+.site-header{
+  position:absolute;top:0;left:0;right:0;z-index:1000;
+  padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(to bottom,rgba(14,14,44,.65),transparent);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--cream)}
+.logo-mark{
+  width:44px;height:44px;display:grid;place-items:center;
+  background:var(--crimson);color:var(--cream);
+  font-family:var(--serif);font-size:23px;font-weight:800;position:relative;
+  text-transform:uppercase;
+}
+.logo-mark::before,.logo-mark::after{content:"";position:absolute;width:6px;height:6px;background:var(--gold)}
+.logo-mark::before{top:4px;right:4px}
+.logo-mark::after{bottom:4px;left:4px}
+.logo-text strong{
+  display:block;font-family:var(--serif);font-size:21px;font-weight:800;line-height:1;
+  text-transform:uppercase;letter-spacing:2px;
+}
+.logo-text small{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-light)}
+.main-nav{display:flex;align-items:center;gap:20px}
+.main-nav a{
+  font-size:13px;font-weight:600;color:rgba(250,243,232,.88);
+  transition:.25s;text-transform:uppercase;letter-spacing:1px;
+}
+.main-nav a:hover,.main-nav a.active{color:var(--gold-light)}
+.nav-cta{padding:10px 20px;background:var(--crimson);color:var(--cream) !important;font-weight:700 !important;border-radius:2px}
+.nav-cta:hover{background:var(--crimson-bright)}
+.menu-toggle{display:none;color:var(--cream);font-size:26px;padding:6px 10px}
 
-    .leadership-hero p {
-      max-width: 720px;
-      margin: auto;
-      line-height: 1.8;
-      color: #f4e9dc;
-      font-size: 16px;
-    }
+/* HERO */
+.lead-hero{
+  padding:170px 0 100px;color:var(--cream);position:relative;overflow:hidden;
+  background-color:var(--indigo-deep);
+  background-image:
+    radial-gradient(circle at 15% 20%,rgba(184,36,60,.35),transparent 40%),
+    radial-gradient(circle at 85% 80%,rgba(212,160,76,.25),transparent 45%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 30px);
+}
+.lead-hero h1{
+  font-family:var(--serif);
+  font-size:clamp(42px,6.5vw,84px);
+  font-weight:800;line-height:1.02;letter-spacing:1.5px;
+  margin-bottom:22px;max-width:900px;
+  text-transform:uppercase;
+}
+.lead-hero h1 em{
+  font-style:normal;color:var(--gold-light);font-weight:700;
+  position:relative;
+}
+.lead-hero h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:6px;
+  height:3px;background:var(--crimson-bright);
+}
+.lead-hero p{max-width:660px;font-size:16px;line-height:1.8;color:rgba(250,243,232,.8);margin-bottom:32px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--gold-light);font-size:11px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:18px;
+}
+.eyebrow::before{content:"◆";color:var(--crimson-bright);font-size:9px}
+.eyebrow-dark{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--crimson);font-size:11px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;
+}
+.eyebrow-dark::before{content:"◆";color:var(--gold);font-size:9px}
 
-    .gold-line {
-      width: 75px;
-      height: 3px;
-      background: var(--gold);
-      margin: 25px auto;
-    }
+/* SECTIONS */
+.section{padding:100px 0;position:relative}
+.section-head{text-align:center;max-width:760px;margin:0 auto 55px}
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(32px,4.6vw,54px);
+  font-weight:700;color:var(--indigo);
+  line-height:1.12;margin-bottom:18px;letter-spacing:1px;
+  text-transform:uppercase;
+}
+.section-title em{
+  font-style:normal;color:var(--crimson);
+  border-bottom:3px solid var(--gold);
+}
+.section-sub{color:var(--muted);font-size:15px;line-height:1.85;max-width:600px;margin:0 auto}
 
-    .board-section {
-      max-width: 1200px;
-      margin: auto;
-      padding: 65px 22px;
-    }
+/* BOARD GRID */
+.board-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+.board-card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-top:4px solid var(--crimson);
+  padding:38px 30px;
+  text-align:center;
+  transition:.35s;
+  position:relative;
+  overflow:hidden;
+}
+.board-card::before{
+  content:"◆";position:absolute;top:14px;right:16px;
+  color:var(--gold);font-size:12px;opacity:.5;
+}
+.board-card::after{
+  content:"◆";position:absolute;bottom:14px;left:16px;
+  color:var(--gold);font-size:12px;opacity:.5;
+}
+.board-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 30px 60px rgba(26,26,78,.15);
+  border-top-color:var(--gold);
+}
 
-    .section-heading {
-      text-align: center;
-      margin-bottom: 40px;
-    }
+.board-portrait{
+  width:140px;height:140px;
+  margin:0 auto 24px;
+  position:relative;
+  border-radius:50%;
+  background:var(--indigo);
+  display:grid;place-items:center;
+  overflow:hidden;
+  border:4px solid var(--gold);
+  box-shadow:0 10px 30px rgba(26,26,78,.2);
+}
+.board-portrait .initials{
+  font-family:var(--serif);
+  font-size:52px;
+  font-weight:800;
+  color:var(--gold-light);
+  letter-spacing:2px;
+  line-height:1;
+}
+.board-portrait::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 30%,rgba(184,36,60,.35),transparent 60%);
+  pointer-events:none;
+}
 
-    .section-heading h2 {
-      color: var(--red);
-      font-family: Georgia, serif;
-      font-size: clamp(28px, 4vw, 38px);
-      margin-bottom: 12px;
-    }
+.board-card h3{
+  font-family:var(--serif);
+  font-size:22px;
+  font-weight:700;
+  color:var(--indigo);
+  line-height:1.25;
+  margin-bottom:12px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.board-type{
+  display:inline-block;
+  color:var(--crimson);
+  background:var(--cream-warm);
+  padding:6px 14px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:16px;
+  font-family:var(--sans);
+}
+.board-card p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+  margin:0;
+}
+.board-note{
+  background:var(--cream-warm);
+  border-left:4px solid var(--gold);
+  padding:24px 28px;
+  margin-top:50px;
+  font-size:14px;
+  line-height:1.9;
+  color:#454555;
+}
+.board-note strong{color:var(--indigo)}
 
-    .section-heading p {
-      color: var(--muted);
-      line-height: 1.7;
-    }
+/* CTA */
+.lead-cta{
+  background:var(--crimson);color:var(--cream);
+  padding:100px 0;text-align:center;position:relative;overflow:hidden;
+}
+.lead-cta::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0,rgba(255,255,255,.05) 1px,transparent 1px,transparent 25px),
+    radial-gradient(circle at 20% 50%,rgba(212,160,76,.25),transparent 40%),
+    radial-gradient(circle at 80% 50%,rgba(26,26,78,.35),transparent 45%);
+}
+.lead-cta .container{position:relative;z-index:1}
+.lead-cta .eyebrow{color:var(--gold-light)}
+.lead-cta h2{
+  font-family:var(--serif);
+  font-size:clamp(34px,5vw,60px);
+  font-weight:800;line-height:1.1;
+  margin-bottom:20px;letter-spacing:1px;
+  text-transform:uppercase;
+}
+.lead-cta h2 em{font-style:normal;color:var(--gold-light);border-bottom:3px solid var(--cream)}
+.lead-cta p{max-width:600px;margin:0 auto 32px;color:rgba(250,243,232,.88);font-size:15.5px;line-height:1.8}
 
-    .board-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;font-size:13px;font-weight:700;letter-spacing:1px;
+  transition:.3s;border-radius:2px;text-transform:uppercase;
+}
+.btn-primary{background:var(--crimson);color:var(--cream)}
+.btn-primary:hover{background:var(--crimson-bright);transform:translateY(-3px);box-shadow:0 12px 30px rgba(184,36,60,.4)}
+.btn-cream{background:var(--cream);color:var(--crimson)}
+.btn-cream:hover{background:var(--white);transform:translateY(-3px)}
 
-    .person-card {
-      background: white;
-      border: 1px solid #eadfc9;
-      border-radius: 12px;
-      overflow: hidden;
-      text-align: center;
-      padding: 30px 22px;
-      box-shadow: 0 8px 25px rgba(60, 35, 20, 0.06);
-      transition: transform .25s, box-shadow .25s;
-    }
+/* FOOTER */
+.site-footer{background:var(--indigo-deep);color:var(--cream);padding:70px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;padding-bottom:42px;border-bottom:1px solid rgba(250,243,232,.1)}
+.footer-about p{color:rgba(250,243,232,.55);font-size:13px;line-height:1.8;max-width:280px;margin-top:20px}
+.footer-col h4{
+  font-family:var(--serif);font-size:16px;color:var(--gold-light);
+  margin-bottom:18px;text-transform:uppercase;letter-spacing:1.5px;
+}
+.footer-col a{display:block;font-size:13px;color:rgba(250,243,232,.6);margin-bottom:11px;transition:.25s}
+.footer-col a:hover{color:var(--gold-light)}
+.footer-bottom{
+  padding-top:24px;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:14px;font-size:12px;color:rgba(250,243,232,.45);
+}
 
-    .person-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 14px 32px rgba(60, 35, 20, 0.12);
-    }
-
-    .person-image {
-      width: 125px;
-      height: 125px;
-      border-radius: 50%;
-      margin: 0 auto 20px;
-      border: 3px solid var(--gold);
-      background: #f3ead9;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: var(--red);
-      font-family: Georgia, serif;
-      font-size: 38px;
-      font-weight: bold;
-    }
-
-    .person-card h3 {
-      font-family: Georgia, serif;
-      color: var(--red);
-      font-size: 21px;
-      margin: 10px 0;
-    }
-
-    .person-type {
-      display: inline-block;
-      color: #806126;
-      background: #f8f0df;
-      padding: 6px 13px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 15px;
-    }
-
-    .person-card p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.7;
-      margin: 5px 0;
-    }
-
-    .profile-note {
-      font-size: 12px !important;
-      color: #9a8c79 !important;
-      margin-top: 14px !important;
-    }
-
-    .board-note {
-      background: #f3ead9;
-      border-left: 4px solid var(--gold);
-      border-radius: 5px;
-      padding: 22px;
-      margin-top: 45px;
-      line-height: 1.8;
-      color: #5f5142;
-      font-size: 14px;
-    }
-
-    .back-home {
-      text-align: center;
-      padding: 0 20px 65px;
-    }
-
-    .back-home a {
-      display: inline-block;
-      padding: 13px 28px;
-      border-radius: 5px;
-      background: var(--red);
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .back-home a:hover {
-      background: var(--dark-red);
-    }
-
-    @media (max-width: 850px) {
-      .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 560px) {
-      .board-grid { grid-template-columns: 1fr; }
-      .leadership-hero { padding: 65px 18px; }
-      .board-section { padding: 45px 16px; }
-    }
-  </style>
+/* RESPONSIVE */
+@media(max-width:1050px){
+  .menu-toggle{display:block}
+  .main-nav{display:none;position:absolute;top:82px;left:0;right:0;background:var(--indigo-deep);padding:22px 5%;flex-direction:column;align-items:flex-start;gap:16px;border-top:1px solid rgba(250,243,232,.1)}
+  .main-nav.show{display:flex}
+  .main-nav a{font-size:15px}
+  .board-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .lead-hero{padding:140px 0 70px}
+  .lead-hero h1{font-size:40px;letter-spacing:1px}
+  .section{padding:70px 0}
+  .board-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:30px}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+</style>
 </head>
-
 <body>
 
-  <header class="leadership-hero">
-    <div class="eyebrow">Sindh Youth Literature Festival</div>
-    <h1>Senior Literary Board</h1>
-    <div class="gold-line"></div>
-    <p>
-      A proposed circle of distinguished literary voices, scholars,
-      writers and cultural contributors of Sindh.
-    </p>
-  </header>
+<!-- HEADER -->
+<header class="site-header">
+<div class="container nav-wrap">
+  <a href="index.html" class="logo">
+    <span class="logo-mark">S</span>
+    <span class="logo-text">
+      <strong>SYLF</strong>
+      <small>Sindh Youth Literature Festival</small>
+    </span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="festival.html">Festival</a>
+    <a href="programs.html">Programs</a>
+    <a href="speakers.html">Sindh Literature</a>
+    <a href="talent.html">Young Voices</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="archive.html">Archive</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="contact.html">Contact</a>
+    <a href="visitor-registration.html" class="nav-cta">Register</a>
+  </nav>
+</div>
+</header>
 
-  <main class="board-section">
+<!-- HERO -->
+<section class="lead-hero">
+<div class="container">
+  <span class="eyebrow">Sindh Youth Literature Festival</span>
+  <h1>SENIOR LITERARY <em>BOARD.</em></h1>
+  <p>A proposed circle of distinguished literary voices, scholars, writers and cultural contributors of Sindh — guiding the next generation of young writers.</p>
+</div>
+</section>
 
-    <div class="section-heading">
-      <h2>Proposed Board Members</h2>
-      <p>
-        Celebrating the people who contribute to Sindhi literature,
-        knowledge, language and cultural heritage.
-      </p>
-    </div>
-
-    <div class="board-grid">
-
-      <!-- Women Members -->
-
-      <article class="person-card">
-        <div class="person-image">SS</div>
-        <span class="person-type">Proposed Member</span>
-        <h3>Soorath Sindhu</h3>
-        <p>Writer and literary personality.</p>
-        <p class="profile-note">Detailed biography and photograph to be verified.</p>
-      </article>
-
-      <article class="person-card">
-        <div class="person-image">AS</div>
-        <span class="person-type">Proposed Member</span>
-        <h3>Amar Sindhu</h3>
-        <p>Poet, writer, academic and social activist associated with Sindhi literature and cultural dialogue.</p>
-        <p class="profile-note">Biography subject to final verification.</p>
-      </article>
-
-      <article class="person-card">
-        <div class="person-image">HM</div>
-        <span class="person-type">Proposed Member</span>
-        <h3>Haseen Musarat</h3>
-        <p>Literary and cultural personality.</p>
-        <p class="profile-note">Full name, biography and photograph to be verified.</p>
-      </article>
-
-      <article class="person-card">
-        <div class="person-image">FH</div>
-        <span class="person-type">Proposed Member</span>
-        <h3>Dr. Fahmida Hussain</h3>
-        <p>Renowned scholar, linguist, author and researcher of Sindhi language and literature.</p>
-        <p class="profile-note">Biography subject to final verification.</p>
-      </article>
-
-      <article class="person-card">
-        <div class="person-image">AD</div>
-        <span class="person-type">Proposed Member</span>
-        <h3>Atiya Dawood</h3>
-        <p>Sindhi poet, writer and feminist voice known for her literary work on women's experiences and rights.</p>
-        <p class="profile-note">Biography subject to final verification.</p>
-      </article>
-
-      <!-- Men Members -->
-
-      <article class="person-card">
-        <div class="person-image">SS</div>
-        <span class="person-type">Proposed Member</span>
-        <h3>Sardar Shah</h3>
-        <p>Literary and cultural personality.</p>
-        <p class="profile-note">Full identity and biography to be confirmed.</p>
-      </article>
-
-      <article class="person-card">
-        <div class="person-image">AL</div>
-        <span class="person-type">Proposed Member</span>
-        <h3>Akbar Laghari</h3>
-        <p>Proposed member of the Senior Literary Board.</p>
-        <p class="profile-note">Biography and photograph to be verified.</p>
-      </article>
-
-      <article class="person-card">
-        <div class="person-image">MC</div>
-        <span class="person-type">Proposed Member</span>
-        <h3>Dr. Majeed Chandio</h3>
-        <p>Proposed member of the Senior Literary Board.</p>
-        <p class="profile-note">Full identity and biography to be confirmed.</p>
-      </article>
-
-      <article class="person-card">
-        <div class="person-image">JC</div>
-        <span class="person-type">Proposed Member</span>
-        <h3>Jami Chandio</h3>
-        <p>Writer and intellectual associated with literary and cultural discussions in Sindh.</p>
-        <p class="profile-note">Biography subject to final verification.</p>
-      </article>
-
-      <article class="person-card">
-        <div class="person-image">IS</div>
-        <span class="person-type">Proposed Member</span>
-        <h3>Dr. Ishaq Samejo</h3>
-        <p>Sindhi poet, literary critic and academic associated with Sindhi language and literature.</p>
-        <p class="profile-note">Biography subject to final verification.</p>
-      </article>
-
-      <article class="person-card">
-        <div class="person-image">AS</div>
-        <span class="person-type">Proposed Member</span>
-        <h3>Dr. Adal Soomro</h3>
-        <p>Sindhi poet, writer and academic whose work contributes to Sindhi literature.</p>
-        <p class="profile-note">Biography subject to final verification.</p>
-      </article>
-
-    </div>
-
-    <div class="board-note">
-      <strong>Important Note:</strong>
-      The names displayed on this page represent a proposed Senior Literary
-      Board. Membership, designations and official association with the
-      Sindh Youth Literature Festival will be announced only after
-      consultation and confirmation. Photographs and detailed biographies
-      will be added after verification and permission where required.
-    </div>
-
-  </main>
-
-  <div class="back-home">
-    <a href="index.html">Back to Home</a>
+<!-- BOARD -->
+<section class="section">
+<div class="container">
+  <div class="section-head">
+    <span class="eyebrow-dark">◆ Proposed Board Members</span>
+    <h2 class="section-title">CELEBRATING SINDH'S <em>LITERARY ELDERS.</em></h2>
+    <p class="section-sub">Recognising the people who contribute to Sindhi literature, knowledge, language and cultural heritage.</p>
   </div>
+
+  <div class="board-grid">
+
+    <!-- 1 -->
+    <article class="board-card">
+      <div class="board-portrait"><span class="initials">SS</span></div>
+      <span class="board-type">Proposed Member</span>
+      <h3>Soorath Sindhu</h3>
+      <p>Writer and literary personality contributing to Sindhi literature and cultural heritage.</p>
+    </article>
+
+    <!-- 2 -->
+    <article class="board-card">
+      <div class="board-portrait"><span class="initials">AS</span></div>
+      <span class="board-type">Proposed Member</span>
+      <h3>Amar Sindhu</h3>
+      <p>Poet, writer, academic and social activist associated with Sindhi literature and cultural dialogue.</p>
+    </article>
+
+    <!-- 3 -->
+    <article class="board-card">
+      <div class="board-portrait"><span class="initials">HM</span></div>
+      <span class="board-type">Proposed Member</span>
+      <h3>Haseen Musarat</h3>
+      <p>Literary and cultural personality known for her contribution to Sindhi letters.</p>
+    </article>
+
+    <!-- 4 -->
+    <article class="board-card">
+      <div class="board-portrait"><span class="initials">FH</span></div>
+      <span class="board-type">Proposed Member</span>
+      <h3>Dr. Fahmida Hussain</h3>
+      <p>Renowned scholar, linguist, author and researcher of Sindhi language and literature.</p>
+    </article>
+
+    <!-- 5 -->
+    <article class="board-card">
+      <div class="board-portrait"><span class="initials">AD</span></div>
+      <span class="board-type">Proposed Member</span>
+      <h3>Atiya Dawood</h3>
+      <p>Sindhi poet, writer and feminist voice known for her work on women's experiences and rights.</p>
+    </article>
+
+    <!-- 6 -->
+    <article class="board-card">
+      <div class="board-portrait"><span class="initials">SS</span></div>
+      <span class="board-type">Proposed Member</span>
+      <h3>Sardar Shah</h3>
+      <p>Literary and cultural personality contributing to Sindhi intellectual life.</p>
+    </article>
+
+    <!-- 7 -->
+    <article class="board-card">
+      <div class="board-portrait"><span class="initials">AL</span></div>
+      <span class="board-type">Proposed Member</span>
+      <h3>Akbar Laghari</h3>
+      <p>Proposed member of the Senior Literary Board — writer and thinker.</p>
+    </article>
+
+    <!-- 8 -->
+    <article class="board-card">
+      <div class="board-portrait"><span class="initials">MC</span></div>
+      <span class="board-type">Proposed Member</span>
+      <h3>Dr. Majeed Chandio</h3>
+      <p>Scholar and academic contributing to Sindhi language and literary research.</p>
+    </article>
+
+    <!-- 9 -->
+    <article class="board-card">
+      <div class="board-portrait"><span class="initials">JC</span></div>
+      <span class="board-type">Proposed Member</span>
+      <h3>Jami Chandio</h3>
+      <p>Writer and intellectual associated with literary and cultural discussions in Sindh.</p>
+    </article>
+
+    <!-- 10 -->
+    <article class="board-card">
+      <div class="board-portrait"><span class="initials">IS</span></div>
+      <span class="board-type">Proposed Member</span>
+      <h3>Dr. Ishaq Samejo</h3>
+      <p>Sindhi poet, literary critic and academic associated with Sindhi language and literature.</p>
+    </article>
+
+    <!-- 11 -->
+    <article class="board-card">
+      <div class="board-portrait"><span class="initials">AS</span></div>
+      <span class="board-type">Proposed Member</span>
+      <h3>Dr. Adal Soomro</h3>
+      <p>Sindhi poet, writer and academic whose work contributes to Sindhi literature.</p>
+    </article>
+
+  </div>
+
+  <div class="board-note">
+    <strong>IMPORTANT NOTE:</strong> The names displayed on this page represent a proposed Senior Literary Board. Membership, designations and official association with the Sindh Youth Literature Festival will be announced only after consultation and confirmation. Photographs and detailed biographies will be added after verification and permission where required.
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="lead-cta">
+<div class="container">
+  <span class="eyebrow">Guiding the Next Generation</span>
+  <h2>THEIR WORDS SHAPE <em>OUR FUTURE.</em></h2>
+  <p>Senior literary figures provide mentorship, guidance and inspiration to Sindh's young writers — bridging generations through the love of literature.</p>
+  <a href="contact.html" class="btn btn-cream">Connect With SYLF →</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+<div class="container">
+  <div class="footer-grid">
+    <div class="footer-about">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">S</span>
+        <span class="logo-text">
+          <strong>SYLF</strong>
+          <small>Sindh Youth Literature Festival</small>
+        </span>
+      </a>
+      <p>Youth First, Literature Always — empowering young voices, celebrating literary heritage.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="about.html">About Us</a>
+      <a href="festival.html">The Festival</a>
+      <a href="programs.html">Programs</a>
+      <a href="speakers.html">Sindh Literature</a>
+      <a href="talent.html">Young Voices</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="archive.html">Archive</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <a href="visitor-registration.html">Registration</a>
+      <a href="volunteer.html">Volunteer</a>
+      <a href="network.html">Network</a>
+      <a href="join-network.html">Join Network</a>
+      <a href="sponsors.html">Sponsors</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html">Our Mission</a>
+      <a href="festival.html">Festival Info</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> Sindh Youth Literature Festival. All rights reserved.</p>
+    <p>Crafted with ◆ for the youth of Sindh</p>
+  </div>
+</div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+menuToggle.addEventListener('click', () => mainNav.classList.toggle('show'));
+document.querySelectorAll('.main-nav a').forEach(a => {
+  a.addEventListener('click', () => mainNav.classList.remove('show'));
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
