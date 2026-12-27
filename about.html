@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +10,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Noto+Nastaliq+Urdu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="language.css">
 
 <style>
 :root{
@@ -123,10 +125,6 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   transform:translateY(-6px);
   box-shadow:0 25px 55px rgba(26,26,78,.12);
   border-top-color:var(--crimson);
-}
-.card-number{
-  font-family:var(--serif);font-size:48px;font-weight:800;
-  color:var(--gold);line-height:1;margin-bottom:16px;
 }
 .mission-card h3{
   font-family:var(--serif);font-size:26px;font-weight:700;
@@ -267,22 +265,29 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
     <span class="logo-mark">S</span>
     <span class="logo-text">
       <strong>SYLF</strong>
-      <small>Sindh Youth Literature Festival</small>
+      <small data-translate="footer_credit_short">Sindh Youth Literature Festival</small>
     </span>
   </a>
+
+  <div class="lang-switcher">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="ur" onclick="setLang('ur')">اردو</button>
+    <button class="lang-btn" data-lang="sd" onclick="setLang('sd')">سنڌي</button>
+  </div>
+
   <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
   <nav class="main-nav" id="mainNav">
-    <a href="index.html">Home</a>
-    <a href="about.html" class="active">About</a>
-    <a href="festival.html">Festival</a>
-    <a href="programs.html">Programs</a>
-    <a href="speakers.html">Sindh Literature</a>
-    <a href="talent.html">Young Voices</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="archive.html">Archive</a>
-    <a href="volunteer.html">Volunteer</a>
-    <a href="contact.html">Contact</a>
-    <a href="visitor-registration.html" class="nav-cta">Register</a>
+    <a href="index.html" data-translate="nav_home">Home</a>
+    <a href="about.html" class="active" data-translate="nav_about">About</a>
+    <a href="festival.html" data-translate="nav_festival">Festival</a>
+    <a href="programs.html" data-translate="nav_programs">Programs</a>
+    <a href="speakers.html" data-translate="nav_speakers">Sindh Literature</a>
+    <a href="talent.html" data-translate="nav_talent">Young Voices</a>
+    <a href="gallery.html" data-translate="nav_gallery">Gallery</a>
+    <a href="archive.html" data-translate="nav_archive">Archive</a>
+    <a href="volunteer.html" data-translate="nav_volunteer">Volunteer</a>
+    <a href="contact.html" data-translate="nav_contact">Contact</a>
+    <a href="visitor-registration.html" class="nav-cta" data-translate="nav_register">Register</a>
   </nav>
 </div>
 </header>
@@ -290,9 +295,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 <!-- HERO -->
 <section class="about-hero">
 <div class="container">
-  <span class="eyebrow">Our Story · Our Purpose</span>
-  <h1>Literature is Our Heritage.<br><em>Young Voices Are Our Future.</em></h1>
-  <p>Celebrating Sindhi language, literature, culture and the creative spirit of a new generation.</p>
+  <span class="eyebrow" data-translate="about_eyebrow">Our Story · Our Purpose</span>
+  <h1 data-translate="about_title">Literature is Our Heritage. Young Voices Are Our Future.</h1>
+  <p data-translate="about_sub">Celebrating Sindhi language, literature, culture and the creative spirit of a new generation.</p>
 </div>
 </section>
 
@@ -300,14 +305,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 <section class="section about-intro">
 <div class="container intro-grid">
   <div class="intro-left">
-    <span class="eyebrow-dark">◆ Who We Are</span>
-    <h2 class="section-title">A Platform for <em>Literature, Culture</em> &amp; Ideas.</h2>
+    <span class="eyebrow-dark" data-translate="about_who_eyebrow">◆ Who We Are</span>
+    <h2 class="section-title" data-translate="about_who_title">A Platform for Literature, Culture & Ideas.</h2>
   </div>
   <div class="intro-right">
-    <p>Sindh Youth Literature Festival (SYLF) is a literary and cultural initiative dedicated to promoting Sindhi language, literature, intellectual dialogue and creative expression among young people.</p>
-    <p>We believe that literature is not merely a reflection of society; it is a powerful force that shapes thought, preserves identity and inspires positive change.</p>
-    <p>SYLF aims to connect established literary voices with emerging writers, poets, students and readers through meaningful cultural and intellectual engagement.</p>
-    <p>Founded on the principle of <strong>Youth First, Literature Always</strong>, the festival is led by young people, guided by experienced mentors, and rooted in the rich literary and cultural heritage of Sindh.</p>
+    <p data-translate="about_who_p1">Sindh Youth Literature Festival (SYLF) is a literary and cultural initiative dedicated to promoting Sindhi language, literature, intellectual dialogue and creative expression among young people.</p>
+    <p data-translate="about_who_p2">We believe that literature is not merely a reflection of society; it is a powerful force that shapes thought, preserves identity and inspires positive change.</p>
+    <p data-translate="about_who_p3">SYLF aims to connect established literary voices with emerging writers, poets, students and readers through meaningful cultural and intellectual engagement.</p>
+    <p data-translate="about_who_p4">Founded on the principle of <strong>Youth First, Literature Always</strong>, the festival is led by young people, guided by experienced mentors, and rooted in the rich literary and cultural heritage of Sindh.</p>
   </div>
 </div>
 </section>
@@ -316,22 +321,20 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 <section class="section mission">
 <div class="container">
   <div class="section-head">
-    <span class="eyebrow-dark">◆ Our Foundation</span>
-    <h2 class="section-title">Mission &amp; <em>Vision</em></h2>
-    <p class="section-sub">Building a vibrant literary future where young generations actively participate in preserving, developing and celebrating Sindh's rich cultural and literary heritage.</p>
+    <span class="eyebrow-dark" data-translate="about_foundation_eyebrow">◆ Our Foundation</span>
+    <h2 class="section-title" data-translate="about_foundation_title">Mission & Vision</h2>
+    <p class="section-sub" data-translate="about_foundation_sub">Building a vibrant literary future where young generations actively participate in preserving, developing and celebrating Sindh's rich cultural and literary heritage.</p>
   </div>
 
   <div class="mission-grid">
     <article class="mission-card">
-      <div class="card-number">01</div>
-      <h3>Our Mission</h3>
-      <p>To promote Sindhi language and literature, encourage reading and writing, support emerging literary talent and create inclusive spaces for intellectual and cultural exchange.</p>
+      <h3 data-translate="about_mission_title">Our Mission</h3>
+      <p data-translate="about_mission_p">To promote Sindhi language and literature, encourage reading and writing, support emerging literary talent and create inclusive spaces for intellectual and cultural exchange.</p>
     </article>
 
     <article class="mission-card">
-      <div class="card-number">02</div>
-      <h3>Our Vision</h3>
-      <p>To build a vibrant literary future where young generations actively participate in preserving, developing and celebrating Sindh's rich cultural and literary heritage.</p>
+      <h3 data-translate="about_vision_title">Our Vision</h3>
+      <p data-translate="about_vision_p">To build a vibrant literary future where young generations actively participate in preserving, developing and celebrating Sindh's rich cultural and literary heritage.</p>
     </article>
   </div>
 </div>
@@ -341,35 +344,35 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 <section class="section objectives">
 <div class="container">
   <div class="section-head">
-    <span class="eyebrow-dark">◆ What We Stand For</span>
-    <h2 class="section-title">Our <em>Objectives</em></h2>
-    <p class="section-sub">The festival aims to create lasting opportunities for youth development through intellectual, literary and cultural engagement.</p>
+    <span class="eyebrow-dark" data-translate="about_stand_eyebrow">◆ What We Stand For</span>
+    <h2 class="section-title" data-translate="about_objectives_title">Our Objectives</h2>
+    <p class="section-sub" data-translate="about_objectives_sub">The festival aims to create lasting opportunities for youth development through intellectual, literary and cultural engagement.</p>
   </div>
 
   <div class="objectives-grid">
     <article class="objective-card">
-      <h3>01. Literary Promotion</h3>
-      <p>Encourage Sindhi poetry, prose, fiction, research and literary criticism.</p>
+      <h3 data-translate="obj_1_title">Literary Promotion</h3>
+      <p data-translate="obj_1_p">Encourage Sindhi poetry, prose, fiction, research and literary criticism.</p>
     </article>
     <article class="objective-card">
-      <h3>02. Youth Empowerment</h3>
-      <p>Provide young poets and emerging writers with opportunities to present their work.</p>
+      <h3 data-translate="obj_2_title">Youth Empowerment</h3>
+      <p data-translate="obj_2_p">Provide young poets and emerging writers with opportunities to present their work.</p>
     </article>
     <article class="objective-card">
-      <h3>03. Language Preservation</h3>
-      <p>Strengthen the use and appreciation of Sindhi language among new generations.</p>
+      <h3 data-translate="obj_3_title">Language Preservation</h3>
+      <p data-translate="obj_3_p">Strengthen the use and appreciation of Sindhi language among new generations.</p>
     </article>
     <article class="objective-card">
-      <h3>04. Cultural Dialogue</h3>
-      <p>Create opportunities for meaningful conversations about literature, society and culture.</p>
+      <h3 data-translate="obj_4_title">Cultural Dialogue</h3>
+      <p data-translate="obj_4_p">Create opportunities for meaningful conversations about literature, society and culture.</p>
     </article>
     <article class="objective-card">
-      <h3>05. Creative Expression</h3>
-      <p>Encourage artistic creativity, innovation and independent intellectual thinking.</p>
+      <h3 data-translate="obj_5_title">Creative Expression</h3>
+      <p data-translate="obj_5_p">Encourage artistic creativity, innovation and independent intellectual thinking.</p>
     </article>
     <article class="objective-card">
-      <h3>06. Literary Networking</h3>
-      <p>Connect writers, poets, researchers, students and literary organizations.</p>
+      <h3 data-translate="obj_6_title">Literary Networking</h3>
+      <p data-translate="obj_6_p">Connect writers, poets, researchers, students and literary organizations.</p>
     </article>
   </div>
 </div>
@@ -379,14 +382,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 <section class="section young">
 <div class="container young-grid">
   <div class="young-left">
-    <span class="eyebrow-dark">◆ The Next Generation</span>
-    <h2 class="section-title">Every Young Voice <em>Deserves to Be Heard.</em></h2>
+    <span class="eyebrow-dark" data-translate="about_nextgen_eyebrow">◆ The Next Generation</span>
+    <h2 class="section-title" data-translate="about_nextgen_title">Every Young Voice Deserves to Be Heard.</h2>
   </div>
   <div class="young-right">
-    <p>The future of literature depends on the voices we encourage today.</p>
-    <p>SYLF is committed to creating opportunities for young poets, writers, students and emerging intellectuals to share their creativity, exchange ideas and become part of Sindh's evolving literary landscape.</p>
-    <p>We believe that young people should have opportunities to learn from literary experience while developing their own voices, ideas and creative abilities.</p>
-    <a href="talent.html" class="btn btn-primary">Discover Young Voices →</a>
+    <p data-translate="about_nextgen_p1">The future of literature depends on the voices we encourage today.</p>
+    <p data-translate="about_nextgen_p2">SYLF is committed to creating opportunities for young poets, writers, students and emerging intellectuals to share their creativity, exchange ideas and become part of Sindh's evolving literary landscape.</p>
+    <p data-translate="about_nextgen_p3">We believe that young people should have opportunities to learn from literary experience while developing their own voices, ideas and creative abilities.</p>
+    <a href="talent.html" class="btn btn-primary" data-translate="about_nextgen_btn">Discover Young Voices →</a>
   </div>
 </div>
 </section>
@@ -395,35 +398,35 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 <section class="section activities">
 <div class="container">
   <div class="section-head">
-    <span class="eyebrow-dark">◆ Our Engagement</span>
-    <h2 class="section-title">What We <em>Do</em></h2>
-    <p class="section-sub">A range of literary, intellectual and creative activities that bring people and ideas together.</p>
+    <span class="eyebrow-dark" data-translate="about_activities_eyebrow">◆ Our Engagement</span>
+    <h2 class="section-title" data-translate="about_activities_title">What We Do</h2>
+    <p class="section-sub" data-translate="about_activities_sub">A range of literary, intellectual and creative activities that bring people and ideas together.</p>
   </div>
 
   <div class="activities-grid">
     <div class="activity-card">
-      <h3>Literary Sessions</h3>
-      <p>Discussions, dialogues and conversations on literature and ideas.</p>
+      <h3 data-translate="act_1_title">Literary Sessions</h3>
+      <p data-translate="act_1_p">Discussions, dialogues and conversations on literature and ideas.</p>
     </div>
     <div class="activity-card">
-      <h3>Poetry &amp; Mushaira</h3>
-      <p>Celebrating poetry and providing platforms for poetic expression.</p>
+      <h3 data-translate="act_2_title">Poetry &amp; Mushaira</h3>
+      <p data-translate="act_2_p">Celebrating poetry and providing platforms for poetic expression.</p>
     </div>
     <div class="activity-card">
-      <h3>Young Writers' Platform</h3>
-      <p>Encouraging emerging writers and introducing new literary talent.</p>
+      <h3 data-translate="act_3_title">Young Writers' Platform</h3>
+      <p data-translate="act_3_p">Encouraging emerging writers and introducing new literary talent.</p>
     </div>
     <div class="activity-card">
-      <h3>Book &amp; Literary Culture</h3>
-      <p>Promoting books, reading habits and literary engagement.</p>
+      <h3 data-translate="act_4_title">Book &amp; Literary Culture</h3>
+      <p data-translate="act_4_p">Promoting books, reading habits and literary engagement.</p>
     </div>
     <div class="activity-card">
-      <h3>Art &amp; Cultural Activities</h3>
-      <p>Connecting literature with art, culture and creative expression.</p>
+      <h3 data-translate="act_5_title">Art &amp; Cultural Activities</h3>
+      <p data-translate="act_5_p">Connecting literature with art, culture and creative expression.</p>
     </div>
     <div class="activity-card">
-      <h3>Educational Engagement</h3>
-      <p>Connecting students and educational communities with literature.</p>
+      <h3 data-translate="act_6_title">Educational Engagement</h3>
+      <p data-translate="act_6_p">Connecting students and educational communities with literature.</p>
     </div>
   </div>
 </div>
@@ -432,10 +435,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 <!-- CLOSING -->
 <section class="closing">
 <div class="container">
-  <span class="eyebrow">Our Belief</span>
-  <h2>Keep Literature Alive.<br><em>Keep Young Voices Rising.</em></h2>
-  <p>Because every generation deserves its own space to think, write, create and inspire.</p>
-  <a href="festival.html" class="btn btn-cream">Explore the Festival →</a>
+  <span class="eyebrow" data-translate="closing_eyebrow">Our Belief</span>
+  <h2 data-translate="closing_title">Keep Literature Alive. Keep Young Voices Rising.</h2>
+  <p data-translate="closing_sub">Because every generation deserves its own space to think, write, create and inspire.</p>
+  <a href="festival.html" class="btn btn-cream" data-translate="closing_btn">Explore the Festival →</a>
 </div>
 </section>
 
@@ -451,44 +454,45 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
           <small>Sindh Youth Literature Festival</small>
         </span>
       </a>
-      <p>Youth First, Literature Always — نوجوان پہلے، ادب ہمیشہ۔ Empowering young voices, celebrating literary heritage.</p>
+      <p data-translate="footer_about">Youth First, Literature Always — empowering young voices, celebrating literary heritage.</p>
     </div>
 
     <div class="footer-col">
-      <h4>Explore</h4>
-      <a href="about.html">About Us</a>
-      <a href="festival.html">The Festival</a>
-      <a href="programs.html">Programs</a>
-      <a href="speakers.html">Sindh Literature</a>
-      <a href="talent.html">Young Voices</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="archive.html">Archive</a>
+      <h4 data-translate="footer_explore">Explore</h4>
+      <a href="about.html" data-translate="nav_about">About Us</a>
+      <a href="festival.html" data-translate="nav_festival">The Festival</a>
+      <a href="programs.html" data-translate="nav_programs">Programs</a>
+      <a href="speakers.html" data-translate="nav_speakers">Sindh Literature</a>
+      <a href="talent.html" data-translate="nav_talent">Young Voices</a>
+      <a href="gallery.html" data-translate="nav_gallery">Gallery</a>
+      <a href="archive.html" data-translate="nav_archive">Archive</a>
     </div>
 
     <div class="footer-col">
-      <h4>Get Involved</h4>
-      <a href="visitor-registration.html">Registration</a>
-      <a href="volunteer.html">Volunteer</a>
-      <a href="network.html">Network</a>
-      <a href="join-network.html">Join Network</a>
-      <a href="sponsors.html">Sponsors</a>
+      <h4 data-translate="footer_get_involved">Get Involved</h4>
+      <a href="visitor-registration.html" data-translate="nav_register">Registration</a>
+      <a href="volunteer.html" data-translate="nav_volunteer">Volunteer</a>
+      <a href="network.html" data-translate="nav_network">Network</a>
+      <a href="join-network.html" data-translate="nav_join">Join Network</a>
+      <a href="sponsors.html" data-translate="nav_sponsors">Sponsors</a>
     </div>
 
     <div class="footer-col">
-      <h4>Information</h4>
-      <a href="contact.html">Contact Us</a>
-      <a href="about.html">Our Mission</a>
-      <a href="festival.html">Festival Info</a>
+      <h4 data-translate="footer_information">Information</h4>
+      <a href="contact.html" data-translate="nav_contact">Contact Us</a>
+      <a href="about.html" data-translate="nav_mission">Our Mission</a>
+      <a href="festival.html" data-translate="nav_festival_info">Festival Info</a>
     </div>
   </div>
 
   <div class="footer-bottom">
-    <p>© <span id="year"></span> Sindh Youth Literature Festival. All rights reserved.</p>
-    <p>Crafted with ◆ for the youth of Sindh</p>
+    <p>© <span id="year"></span> <span data-translate="footer_copyright">Sindh Youth Literature Festival. All rights reserved.</span></p>
+    <p data-translate="footer_credit">Crafted with ◆ for the youth of Sindh</p>
   </div>
 </div>
 </footer>
 
+<script src="language.js"></script>
 <script>
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
