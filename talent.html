@@ -3,526 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Young Voices | Sindh Youth Literature Festival</title>
-
-  <meta name="description" content="SYLF Young Voices recognises and promotes emerging Sindhi poets, writers, student authors, researchers and creative contributors.">
-
-  <meta name="theme-color" content="#941f2b">
-
-  <link rel="stylesheet" href="styles.css">
-
+  <meta name="description" content="Young Voices — Sindh Youth Literature Festival literary directory.">
+  <title>Young Voices | SYLF</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
-<body>
-
+<body data-directory="young">
 <header class="site-header">
   <div class="container nav-wrapper">
-
-    <a href="index.html" class="logo">SYLF<span>.</span></a>
-
-    <nav class="main-nav" aria-label="Main navigation">
+    <a class="logo" href="index.html">SYLF<span>.</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+    <nav class="main-nav">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="festival.html">Festival</a>
-      <a href="programs.html">Programs</a>
-      <a href="speakers.html">Literature</a>
+      <a href="speakers.html" class="">Sindh Literature</a>
       <a href="talent.html" class="active">Young Voices</a>
       <a href="contact.html">Contact</a>
     </nav>
-
   </div>
 </header>
-
-
-<main>
-
-  <!-- HERO -->
-
-  <section class="voices-hero">
-    <div class="container">
-
-      <span class="eyebrow">YOUTH • CREATIVITY • LITERATURE</span>
-
-      <h1>
-        Young Voices.<br>
-        <span>Ideas That Shape Tomorrow.</span>
-      </h1>
-
-      <p>
-        A platform dedicated to discovering, recognising and
-        supporting the next generation of poets, writers,
-        researchers and creative contributors.
-      </p>
-
-      <a href="#discover" class="voices-button">
-        Explore Young Voices
-      </a>
-
-    </div>
-  </section>
-
-
-  <!-- INTRODUCTION -->
-
-  <section class="section-padding voices-intro">
-    <div class="container voices-grid">
-
-      <div>
-        <span class="section-label">ABOUT THE PLATFORM</span>
-
-        <h2>Making Space for the Next Generation.</h2>
-      </div>
-
-      <div>
-
-        <p>
-          Young Voices is a youth-focused literary initiative
-          of the Sindh Youth Literature Festival (SYLF).
-          It aims to identify and promote emerging literary
-          talent and provide young contributors with greater
-          visibility within the literary community.
-        </p>
-
-        <p>
-          The platform recognises that young people are not
-          merely the future audience of literature. They are
-          also its present-day creators, researchers,
-          interpreters and contributors.
-        </p>
-
-        <p>
-          Through documentation, recognition and opportunities
-          for engagement, Young Voices seeks to strengthen
-          connections between emerging talent and the wider
-          literary and cultural landscape of Sindh.
-        </p>
-
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- CREATIVE FIELDS -->
-
-  <section class="section-padding voices-categories">
-    <div class="container">
-
-      <div class="section-heading">
-
-        <span class="section-label">FIELDS OF CONTRIBUTION</span>
-
-        <h2>Many Forms of Expression. One Generation.</h2>
-
-        <p>
-          Young Voices welcomes different forms of literary,
-          academic and creative contribution.
-        </p>
-
-      </div>
-
-      <div class="voices-category-grid">
-
-        <article class="voices-category-card">
-          <span>01</span>
-          <h3>Young Poets</h3>
-          <p>
-            Emerging poets exploring language, identity,
-            society, emotions and contemporary experiences
-            through poetry.
-          </p>
-        </article>
-
-        <article class="voices-category-card">
-          <span>02</span>
-          <h3>Short Story Writers</h3>
-          <p>
-            Young fiction writers developing original
-            narratives, characters and stories rooted
-            in imagination and lived experience.
-          </p>
-        </article>
-
-        <article class="voices-category-card">
-          <span>03</span>
-          <h3>Emerging Writers</h3>
-          <p>
-            Contributors working in essays, prose,
-            columns, creative non-fiction and other
-            forms of literary writing.
-          </p>
-        </article>
-
-        <article class="voices-category-card">
-          <span>04</span>
-          <h3>Researchers and Scholars</h3>
-          <p>
-            Young researchers exploring Sindhi language,
-            literature, history, culture and related
-            academic subjects.
-          </p>
-        </article>
-
-        <article class="voices-category-card">
-          <span>05</span>
-          <h3>Student Authors</h3>
-          <p>
-            School, college and university students
-            contributing to reading, writing, research
-            and literary activities.
-          </p>
-        </article>
-
-        <article class="voices-category-card">
-          <span>06</span>
-          <h3>Translators and Literary Contributors</h3>
-          <p>
-            Young contributors working in translation,
-            literary criticism, editing and the promotion
-            of language and literature.
-          </p>
-        </article>
-
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- LITERARY DIRECTORY -->
-
-  <section class="section-padding talent-directory" id="discover">
-
-    <div class="container">
-
-      <div class="section-heading">
-
-        <span class="section-label">SYLF YOUNG VOICES DIRECTORY</span>
-
-        <h2>Discover Emerging Talent</h2>
-
-        <p>
-          A developing directory of young literary and
-          creative contributors from different regions.
-        </p>
-
-      </div>
-
-
-      <!-- DIRECTORY FILTERS -->
-
-      <div class="talent-search">
-
-        <input
-          type="search"
-          id="talentSearch"
-          placeholder="Search by name, city or field..."
-          aria-label="Search directory"
-        >
-
-        <select id="talentCategory" aria-label="Filter by literary field">
-
-          <option value="all">All Fields</option>
-          <option value="poet">Young Poets</option>
-          <option value="writer">Emerging Writers</option>
-          <option value="fiction">Short Story Writers</option>
-          <option value="student">Student Authors</option>
-          <option value="researcher">Researchers and Scholars</option>
-          <option value="translator">Translators</option>
-          <option value="columnist">Columnists and Essayists</option>
-          <option value="creative">Other Literary Contributors</option>
-
-        </select>
-
-        <select id="talentRegion" aria-label="Filter by region">
-
-          <option value="all">All Regions</option>
-          <option value="sindh">Sindh</option>
-          <option value="punjab">Punjab</option>
-          <option value="kpk">Khyber Pakhtunkhwa</option>
-          <option value="balochistan">Balochistan</option>
-          <option value="other">Other Regions</option>
-
-        </select>
-
-      </div>
-
-
-      <!-- DIRECTORY RESULTS -->
-
-      <div id="talentResults" class="talent-results">
-
-        <div class="talent-empty">
-
-          <span class="section-label">DIRECTORY DEVELOPMENT</span>
-
-          <h3>Building a Record of Emerging Voices</h3>
-
-          <p>
-            The SYLF Young Voices Directory is being developed
-            to document emerging poets, writers, researchers
-            and other literary contributors.
-          </p>
-
-          <p>
-            Individual profiles will be published after
-            verification of contributor information and
-            literary credentials.
-          </p>
-
-        </div>
-
-      </div>
-
-      <p class="directory-note">
-        SYLF is committed to responsible documentation.
-        Profiles and achievements will not be published
-        without appropriate verification.
-      </p>
-
-    </div>
-
-  </section>
-
-
-  <!-- YOUTH DEVELOPMENT -->
-
-  <section class="section-padding youth-impact">
-
-    <div class="container">
-
-      <div class="section-heading">
-
-        <span class="section-label">OUR COMMITMENT TO YOUTH</span>
-
-        <h2>Beyond Recognition. Towards Development.</h2>
-
-        <p>
-          Young Voices aims to create meaningful pathways
-          for participation, learning and literary growth.
-        </p>
-
-      </div>
-
-      <div class="impact-grid">
-
-        <article>
-          <h3>Visibility</h3>
-          <p>
-            Documenting emerging contributors and
-            bringing their work to wider audiences.
-          </p>
-        </article>
-
-        <article>
-          <h3>Literary Engagement</h3>
-          <p>
-            Encouraging participation in literary
-            discussions, readings and cultural activities.
-          </p>
-        </article>
-
-        <article>
-          <h3>Learning and Development</h3>
-          <p>
-            Supporting reading, writing, research,
-            critical thinking and creative expression.
-          </p>
-        </article>
-
-        <article>
-          <h3>Regional Representation</h3>
-          <p>
-            Recognising young contributors from
-            different cities, districts and communities.
-          </p>
-        </article>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- PARTICIPATION -->
-
-  <section class="section-padding talent-submission">
-
-    <div class="container submission-grid">
-
-      <div>
-
-        <span class="section-label">BECOME PART OF YOUNG VOICES</span>
-
-        <h2>Your Work Deserves to Be Discovered.</h2>
-
-      </div>
-
-      <div>
-
-        <p>
-          Are you a young poet, writer, researcher,
-          student author or literary contributor?
-          SYLF seeks to connect emerging talent with
-          a wider community of readers, writers and
-          cultural practitioners.
-        </p>
-
-        <p>
-          For information about the Young Voices initiative
-          and its future opportunities, contact the SYLF team.
-        </p>
-
-        <a href="contact.html" class="voices-button">
-          Contact SYLF
-        </a>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- CLOSING -->
-
-  <section class="voices-closing">
-
-    <div class="container">
-
-      <span class="eyebrow">YOUTH FIRST. LITERATURE ALWAYS.</span>
-
-      <h2>
-        Let New Voices<br>
-        Shape the Future.
-      </h2>
-
-      <p>
-        Empowering young people to think, write,
-        create and contribute.
-      </p>
-
-      <a href="programs.html" class="voices-button light-voices-button">
-        Explore SYLF Programs
-      </a>
-
-    </div>
-
-  </section>
-
-</main>
-
-
-<!-- FOOTER -->
-
-<footer class="site-footer">
-
+<section class="directory-hero">
   <div class="container">
-
-    <a href="index.html" class="logo">SYLF<span>.</span></a>
-
-    <p>
-      Empowering Young Voices, Preserving Literary Heritage.
-    </p>
-
-    <p>
-      © 2026 Sindh Youth Literature Festival.
-      All Rights Reserved.
-    </p>
-
+    <div class="eyebrow">Sindh Youth Literature Festival</div>
+    <h1>Young Voices</h1>
+    <p>Discover emerging Sindhi poets, writers, storytellers, performers and student voices shaping the next chapter of literature.</p>
   </div>
-
-</footer>
-
-
+</section>
+<main class="directory-main container">
+  <div class="filter-tabs" aria-label="Directory sections">
+    <button class="filter-tab active" data-group-tab="young" type="button">Young Voices</button>
+    <button class="filter-tab " data-group-tab="senior" type="button">Sindh Literature</button>
+  </div>
+  <div class="toolbar">
+    <input id="profileSearch" class="field search-field" type="search" placeholder="Search by name, book, genre or keyword…" aria-label="Search profiles">
+    <select id="categoryFilter" class="field" aria-label="Filter by literary category">
+      <option value="">All categories</option>
+      <option>Poet</option><option>Writer</option><option>Short-story writer</option>
+      <option>Novelist</option><option>Playwright</option><option>Scholar</option>
+      <option>Researcher</option><option>Folk poet</option><option>Translator</option>
+    </select>
+    <select id="regionFilter" class="field" aria-label="Filter by region">
+      <option value="">All regions / districts</option>
+      <option>Sindh</option><option>Dadu</option><option>Hyderabad</option>
+      <option>Jamshoro</option><option>Karachi</option><option>Larkana</option>
+      <option>Khairpur</option><option>Tharparkar</option><option>Sukkur</option>
+      <option>Jacobabad</option><option>Sujawal</option><option>Shikarpur</option>
+    </select>
+  </div>
+  <div class="results-line"><span id="resultCount" aria-live="polite">Loading profiles…</span><span>Search and filters update automatically</span></div>
+  <section id="profileGrid" class="profile-grid" aria-label="Literary profiles"></section>
+  <p class="small-note">Biographical notes are editorial summaries. Please verify dates, awards, spellings, book editions and image permissions against primary sources before public release. Profiles without an approved portrait display initials instead.</p>
+</main>
+<footer class="site-footer"><div class="container footer-inner">
+  <div><a class="logo" href="index.html" style="color:#fff">SYLF<span>.</span></a><p>Youth First, Literature Always.</p></div>
+  <p>© <span id="year"></span> Sindh Youth Literature Festival. All rights reserved.</p>
+</div></footer>
 <script src="script.js"></script>
-
-<script>
-  /*
-    Young Voices Directory Filter
-
-    Profile cards can be added later using:
-    class="talent-card"
-    data-category="poet"
-    data-region="sindh"
-
-    The search will check the visible text inside each card.
-  */
-
-  document.addEventListener("DOMContentLoaded", function () {
-
-    const searchInput = document.getElementById("talentSearch");
-    const categoryFilter = document.getElementById("talentCategory");
-    const regionFilter = document.getElementById("talentRegion");
-    const resultsContainer = document.getElementById("talentResults");
-
-    if (!searchInput || !categoryFilter || !regionFilter || !resultsContainer) {
-      return;
-    }
-
-    function filterTalent() {
-
-      const searchTerm = searchInput.value.toLowerCase().trim();
-      const selectedCategory = categoryFilter.value;
-      const selectedRegion = regionFilter.value;
-
-      const profiles = resultsContainer.querySelectorAll(".talent-card");
-
-      let visibleCount = 0;
-
-      profiles.forEach(function (profile) {
-
-        const searchableText = profile.textContent.toLowerCase();
-
-        const profileCategory = profile.dataset.category || "";
-        const profileRegion = profile.dataset.region || "";
-
-        const matchesSearch =
-          searchableText.includes(searchTerm);
-
-        const matchesCategory =
-          selectedCategory === "all" ||
-          profileCategory === selectedCategory;
-
-        const matchesRegion =
-          selectedRegion === "all" ||
-          profileRegion === selectedRegion;
-
-        const isVisible =
-          matchesSearch && matchesCategory && matchesRegion;
-
-        profile.hidden = !isVisible;
-
-        if (isVisible) {
-          visibleCount++;
-        }
-
-      });
-
-      const emptyMessage = document.getElementById("talentNoResults");
-
-      if (profiles.length > 0) {
-
-        if (emptyMessage) {
-          emptyMessage.hidden = visibleCount > 0;
-        }
-
-      }
-
-    }
-
-    searchInput.addEventListener("input", filterTalent);
-    categoryFilter.addEventListener("change", filterTalent);
-    regionFilter.addEventListener("change", filterTalent);
-
-  });
-</script>
-
-</body>
-</html>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
