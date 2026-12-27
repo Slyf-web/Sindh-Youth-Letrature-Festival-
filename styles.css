@@ -1863,3 +1863,98 @@ p {
   }
 
 }
+/* ==========================
+   YOUNG VOICES PROFILE CARDS
+========================== */
+
+.talent-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #eee3d8;
+  border-bottom: 4px solid #941f2b;
+  transition: all 0.3s ease;
+  overflow-wrap: anywhere;
+}
+
+.talent-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(84, 19, 28, 0.10);
+}
+
+.talent-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: #941f2b;
+  margin-bottom: 12px;
+}
+
+.talent-card p {
+  color: #655b55;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.talent-card span {
+  display: inline-block;
+  background: #f7f0e8;
+  color: #941f2b;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* PROFILE GRID */
+
+.talent-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* EMPTY DIRECTORY */
+
+.talent-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: #faf7f3;
+  padding: 55px 25px;
+  border-radius: 12px;
+  border: 1px dashed #d8b98d;
+}
+
+.talent-empty h3 {
+  font-family: 'Playfair Display', serif;
+  color: #941f2b;
+  font-size: 25px;
+  margin: 15px 0;
+}
+
+.talent-empty p {
+  max-width: 600px;
+  margin: auto;
+  color: #655b55;
+  line-height: 1.8;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .talent-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .talent-results {
+    grid-template-columns: 1fr;
+  }
+
+  .talent-card {
+    padding: 24px;
+  }
+}
