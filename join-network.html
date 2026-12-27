@@ -3,574 +3,708 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#8e2428">
 
-<title>Join SYLF | Sindh Provincial Network</title>
+<meta name="theme-color" content="#941f2b">
+
+<meta name="description" content="Explore membership, institutional collaboration and provincial network opportunities with Sindh Youth Literature Festival.">
+
+<title>Network Membership | SYLF</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
 
 <style>
+
 :root {
-  --red:#8e2428;
-  --dark:#64191d;
-  --gold:#c49a45;
-  --cream:#fbf7ed;
-  --ink:#292522;
+  --network-red:#941f2b;
+  --network-dark:#641820;
+  --network-gold:#c49a45;
+  --network-cream:#fbf7ed;
+  --network-ink:#292522;
 }
 
-* {box-sizing:border-box}
-
-body {
-  margin:0;
-  background:var(--cream);
-  color:var(--ink);
-  font-family:Arial,sans-serif;
-}
-
-header {
-  background:var(--dark);
-  color:white;
-  padding:18px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
-.brand {
-  font-size:19px;
-  font-weight:bold;
-}
-
-header a {
-  color:white;
-  text-decoration:none;
-}
-
-.hero {
-  background:linear-gradient(135deg,#64191d,#a33335);
-  color:white;
+.network-hero {
+  background:linear-gradient(120deg,#641820,#941f2b);
+  color:#fff;
+  padding:100px 20px;
   text-align:center;
-  padding:65px 20px 85px;
-  border-bottom:5px solid var(--gold);
+  border-bottom:4px solid var(--network-gold);
 }
 
-.hero small {
-  color:#f1d99f;
+.network-hero .eyebrow {
+  color:#ead09a;
   letter-spacing:3px;
-  font-weight:bold;
-}
-
-.hero h1 {
-  font-family:Georgia,serif;
-  font-size:clamp(32px,6vw,52px);
-  margin:18px 0;
-}
-
-.hero p {
-  max-width:720px;
-  margin:auto;
-  line-height:1.8;
-  color:#f4e9dc;
-}
-
-.container {
-  max-width:900px;
-  width:92%;
-  margin:-30px auto 60px;
-  position:relative;
-}
-
-.notice {
-  background:#fff1d5;
-  border-left:4px solid var(--gold);
-  padding:17px;
-  border-radius:7px;
-  margin-bottom:20px;
-  line-height:1.7;
-  font-size:14px;
-}
-
-form {
-  background:white;
-  border:1px solid #eadfc9;
-  border-radius:12px;
-  padding:clamp(20px,4vw,40px);
-  box-shadow:0 10px 35px #0000000c;
-}
-
-.section-title {
-  color:var(--red);
-  font-family:Georgia,serif;
-  font-size:24px;
-  border-bottom:1px solid #eadfc9;
-  padding-bottom:10px;
-  margin:32px 0 20px;
-}
-
-.section-title:first-child {
-  margin-top:0;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
-}
-
-.field {
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-}
-
-.full {
-  grid-column:1/-1;
-}
-
-label {
-  font-size:14px;
-  font-weight:bold;
-}
-
-.required {
-  color:red;
-}
-
-input,select,textarea {
-  width:100%;
-  padding:13px;
-  border:1px solid #d9cdbb;
-  border-radius:6px;
-  background:#fffefa;
-  font:inherit;
-  font-size:14px;
-}
-
-input:focus,select:focus,textarea:focus {
-  outline:2px solid #e9d6ad;
-  border-color:var(--gold);
-}
-
-textarea {
-  min-height:110px;
-  resize:vertical;
-}
-
-.hint {
-  color:#777;
   font-size:12px;
+  font-weight:700;
 }
 
-.consent {
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-  margin:25px 0;
-  line-height:1.7;
+.network-hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,6vw,64px);
+  margin:22px 0;
+}
+
+.network-hero p {
+  max-width:760px;
+  margin:auto;
+  color:#f4e8e2;
+  line-height:1.9;
+  font-size:17px;
+}
+
+.network-section {
+  padding:85px 0;
+}
+
+.network-heading {
+  max-width:750px;
+  margin:0 auto 45px;
+  text-align:center;
+}
+
+.network-heading h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--network-dark);
+  font-size:36px;
+  margin:12px 0;
+}
+
+.network-heading p {
+  color:#716b63;
+  line-height:1.9;
+}
+
+.network-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.network-card {
+  background:#fff;
+  padding:32px 27px;
+  border:1px solid #eadfc9;
+  border-bottom:3px solid var(--network-gold);
+  transition:.25s;
+}
+
+.network-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px #00000010;
+}
+
+.network-card h3 {
+  font-family:'Playfair Display',serif;
+  color:var(--network-red);
+  font-size:22px;
+}
+
+.network-card p {
+  color:#716b63;
+  line-height:1.8;
   font-size:14px;
 }
 
-.consent input {
-  width:18px;
-  margin-top:4px;
+.network-card .level {
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:var(--network-gold);
 }
 
-button {
-  width:100%;
-  background:var(--red);
-  color:white;
-  padding:16px;
-  border:0;
-  border-radius:7px;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
+.network-highlight {
+  background:#f1e8d9;
 }
 
-button:hover {
-  background:var(--dark);
+.network-columns {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
 }
 
-button:disabled {
-  opacity:.6;
-  cursor:not-allowed;
+.network-columns h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--network-dark);
+  font-size:35px;
 }
 
-#networkMessage {
-  display:none;
-  margin-top:20px;
-  padding:17px;
-  border-radius:7px;
+.network-columns p {
+  color:#716b63;
+  line-height:1.9;
+}
+
+.network-list {
+  background:#fff;
+  padding:30px;
+  border-left:4px solid var(--network-gold);
+}
+
+.network-list p {
+  padding:10px 0;
+  border-bottom:1px solid #eee5d8;
+  margin:0;
+}
+
+.membership-process {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.process-card {
+  background:#fff;
+  padding:30px;
+  border:1px solid #eadfc9;
+}
+
+.process-card h3 {
+  color:var(--network-red);
+  font-family:'Playfair Display',serif;
+}
+
+.process-card p {
+  color:#716b63;
   line-height:1.8;
-  overflow-wrap:anywhere;
+  font-size:14px;
 }
 
-footer {
-  background:#291c1b;
-  color:#e9d9c3;
+.network-notice {
+  background:#fff;
+  border:1px solid #e8d9bd;
+  padding:28px;
+  margin-top:40px;
+  line-height:1.9;
+  color:#625a50;
+}
+
+.network-cta {
+  background:linear-gradient(120deg,#641820,#941f2b);
+  color:#fff;
+  padding:75px 20px;
   text-align:center;
-  padding:30px 15px;
-  line-height:1.8;
 }
 
-footer a {
-  color:#e9c77e;
+.network-cta h2 {
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+}
+
+.network-cta p {
+  max-width:700px;
+  margin:15px auto 30px;
+  line-height:1.9;
+  color:#f4e8e2;
+}
+
+.network-button {
+  display:inline-block;
+  background:var(--network-gold);
+  color:#241b10;
+  padding:15px 30px;
   text-decoration:none;
+  font-weight:700;
+  border-radius:3px;
 }
 
-@media(max-width:600px) {
-  .grid {
+.network-button:hover {
+  background:#dfbd78;
+}
+
+@media(max-width:800px) {
+  .network-grid,
+  .membership-process {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .network-columns {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:550px) {
+  .network-grid,
+  .membership-process {
     grid-template-columns:1fr;
   }
 
-  .full {
-    grid-column:auto;
+  .network-hero {
+    padding:75px 20px;
+  }
+
+  .network-heading h2,
+  .network-columns h2 {
+    font-size:29px;
   }
 }
+
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="brand">SYLF | Sindh Youth Literature Festival</div>
-  <a href="network.html">← Provincial Network</a>
+<header class="site-header">
+  <div class="container nav-container">
+
+    <a href="index.html" class="logo">
+      <span class="logo-mark">S</span>
+      <span class="logo-text">
+        <strong>SYLF</strong>
+        <small>Sindh Youth Literature Festival</small>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="festival.html">Festival</a>
+      <a href="programs.html">Programs</a>
+      <a href="speakers.html">Literature</a>
+      <a href="talent.html">Young Voices</a>
+      <a href="network.html">Provincial Network</a>
+      <a href="contact.html">Contact</a>
+
+    </nav>
+
+  </div>
 </header>
 
-<section class="hero">
-  <small>TEAM B · SINDH PROVINCIAL NETWORK</small>
 
-  <h1>Become Part of Our Network</h1>
+<main>
 
-  <p>
-    Connecting young writers, poets, students, researchers
-    and literary communities across Sindh.
-    Be part of a growing movement for literature,
-    culture and knowledge.
-  </p>
+<!-- HERO -->
+
+<section class="network-hero">
+
+  <div class="container">
+
+    <span class="eyebrow">
+      ORGANISATIONAL DEVELOPMENT & PROVINCIAL ENGAGEMENT
+    </span>
+
+    <h1>Network Membership</h1>
+
+    <p>
+      Building meaningful connections between literary communities,
+      educational institutions, emerging writers and cultural
+      contributors across Sindh through an organised provincial network.
+    </p>
+
+  </div>
+
 </section>
 
-<main class="container">
 
-<div class="notice">
-  <strong>Important Information</strong><br>
-  This application is for joining the SYLF Provincial Network
-  (Team B). It is separate from Festival Volunteer Registration.
-  Submission does not guarantee selection or appointment.
-  All applications will be reviewed by the organizing team.
-</div>
+<!-- INTRODUCTION -->
 
-<form id="networkForm">
+<section class="network-section">
 
-<h2 class="section-title">01 — Personal Information</h2>
+  <div class="container">
 
-<div class="grid">
+    <div class="network-heading">
 
-<div class="field">
-<label>Full Name <span class="required">*</span></label>
-<input name="full_name" required maxlength="120">
-</div>
+      <span class="section-label">OUR ORGANISATIONAL NETWORK</span>
 
-<div class="field">
-<label>Father's Name <span class="required">*</span></label>
-<input name="father_name" required maxlength="120">
-</div>
+      <h2>A Connected Literary Community</h2>
 
-<div class="field">
-<label>Date of Birth</label>
-<input name="date_of_birth" type="date">
-</div>
+      <p>
+        The Sindh Youth Literature Festival Provincial Network
+        provides an organisational framework for regional
+        representation, institutional collaboration and
+        community engagement.
+      </p>
 
-<div class="field">
-<label>Gender <span class="required">*</span></label>
-<select name="gender" required>
-<option value="">Select Gender</option>
-<option>Male</option>
-<option>Female</option>
-<option>Prefer not to say</option>
-</select>
-</div>
+    </div>
 
-<div class="field">
-<label>Qualification <span class="required">*</span></label>
-<input name="qualification" required maxlength="150">
-</div>
+    <div class="network-grid">
 
-<div class="field">
-<label>Profession</label>
-<input name="profession" maxlength="150">
-</div>
+      <article class="network-card">
 
-</div>
+        <span class="level">PROVINCIAL LEVEL</span>
 
-<h2 class="section-title">02 — Contact Information</h2>
+        <h3>Provincial Coordination</h3>
 
-<div class="grid">
+        <p>
+          Strategic coordination, organisational development,
+          provincial communication and supervision of
+          network activities.
+        </p>
 
-<div class="field">
-<label>Mobile Number <span class="required">*</span></label>
-<input name="phone" type="tel" required maxlength="20"
-placeholder="03XXXXXXXXX">
-</div>
+      </article>
 
-<div class="field">
-<label>Email Address</label>
-<input name="email" type="email" maxlength="150">
-</div>
+      <article class="network-card">
 
-<div class="field">
-<label>Division <span class="required">*</span></label>
-<select name="division" required>
-<option value="">Select Division</option>
-<option>Karachi</option>
-<option>Hyderabad</option>
-<option>Mirpurkhas</option>
-<option>Shaheed Benazirabad</option>
-<option>Sukkur</option>
-<option>Larkana</option>
-</select>
-</div>
+        <span class="level">DIVISIONAL LEVEL</span>
 
-<div class="field">
-<label>District <span class="required">*</span></label>
-<input name="district" required maxlength="100">
-</div>
+        <h3>Divisional Representation</h3>
 
-<div class="field full">
-<label>City / Town / Taluka <span class="required">*</span></label>
-<input name="city" required maxlength="120">
-</div>
+        <p>
+          Regional coordination, district engagement and
+          implementation of provincial initiatives
+          within respective divisions.
+        </p>
 
-<div class="field full">
-<label>Current Address</label>
-<textarea name="address" maxlength="500"></textarea>
-</div>
+      </article>
 
-</div>
+      <article class="network-card">
 
-<h2 class="section-title">03 — Education & Institution</h2>
+        <span class="level">DISTRICT LEVEL</span>
 
-<div class="grid">
+        <h3>District Representation</h3>
 
-<div class="field">
-<label>University / College / Organization</label>
-<input name="institution" maxlength="180">
-</div>
+        <p>
+          Connecting local literary communities,
+          educational institutions, students and
+          emerging creative contributors.
+        </p>
 
-<div class="field">
-<label>Department / Field</label>
-<input name="department" maxlength="150">
-</div>
+      </article>
 
-<div class="field full">
-<label>Area of Interest <span class="required">*</span></label>
-<select name="area_of_interest" required>
-<option value="">Select Interest</option>
-<option>Literature & Writing</option>
-<option>Poetry & Creative Arts</option>
-<option>Research & Documentation</option>
-<option>Youth Engagement</option>
-<option>University & Campus Activities</option>
-<option>Media & Communication</option>
-<option>Community Outreach</option>
-<option>Event Organization</option>
-<option>Other</option>
-</select>
-</div>
+      <article class="network-card">
 
-</div>
+        <span class="level">INSTITUTIONAL LEVEL</span>
 
-<h2 class="section-title">04 — Preferred Network Role</h2>
+        <h3>University & College Network</h3>
 
-<div class="grid">
+        <p>
+          Developing institutional relationships and
+          encouraging student participation in literary,
+          educational and cultural activities.
+        </p>
 
-<div class="field full">
-<label>First Preference <span class="required">*</span></label>
-<select name="preferred_role" required>
-<option value="">Select First Preference</option>
-<option>Provincial Network</option>
-<option>Divisional Network</option>
-<option>District Network</option>
-<option>University Representative</option>
-<option>Literary & Community Member</option>
-<option>Open to Any Suitable Role</option>
-</select>
-</div>
+      </article>
 
-<div class="field full">
-<label>Previous Experience</label>
-<textarea name="experience" maxlength="1500"
-placeholder="Describe your literary, educational or organizational experience."></textarea>
-</div>
+      <article class="network-card">
 
-<div class="field full">
-<label>Why do you want to join SYLF? <span class="required">*</span></label>
-<textarea name="motivation" required maxlength="1500"
-placeholder="Tell us how you can contribute to literature and youth development across Sindh."></textarea>
-</div>
+        <span class="level">COMMUNITY LEVEL</span>
 
-</div>
+        <h3>Literary Contributors</h3>
 
-<label class="consent">
-<input type="checkbox" name="consent" required>
-<span>
-I confirm that the information provided is accurate.
-I understand that this application does not guarantee
-membership or appointment.
-</span>
-</label>
+        <p>
+          Engaging writers, poets, researchers, readers
+          and individuals contributing to literature
+          and intellectual development.
+        </p>
 
-<button type="submit" id="submitButton">
-Submit Application
-</button>
+      </article>
 
-<div id="networkMessage" role="status" aria-live="polite"></div>
+      <article class="network-card">
 
-</form>
+        <span class="level">COLLABORATION</span>
+
+        <h3>Institutional Partnerships</h3>
+
+        <p>
+          Encouraging collaboration with educational,
+          literary, cultural and community-based
+          organisations.
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- REGIONAL NETWORK -->
+
+<section class="network-section network-highlight">
+
+  <div class="container">
+
+    <div class="network-heading">
+
+      <span class="section-label">REGIONAL REPRESENTATION</span>
+
+      <h2>Provincial Coverage</h2>
+
+      <p>
+        The proposed network structure aims to establish
+        regional coordination throughout the six
+        administrative divisions of Sindh.
+      </p>
+
+    </div>
+
+    <div class="network-grid">
+
+      <article class="network-card">
+        <h3>Karachi Division</h3>
+        <p>Regional literary and institutional engagement.</p>
+      </article>
+
+      <article class="network-card">
+        <h3>Hyderabad Division</h3>
+        <p>Connecting literary communities and educational institutions.</p>
+      </article>
+
+      <article class="network-card">
+        <h3>Mirpurkhas Division</h3>
+        <p>Encouraging regional participation and youth development.</p>
+      </article>
+
+      <article class="network-card">
+        <h3>Shaheed Benazirabad Division</h3>
+        <p>Developing district-level literary connections.</p>
+      </article>
+
+      <article class="network-card">
+        <h3>Sukkur Division</h3>
+        <p>Promoting institutional and community collaboration.</p>
+      </article>
+
+      <article class="network-card">
+        <h3>Larkana Division</h3>
+        <p>Supporting regional literary representation.</p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CONTRIBUTION -->
+
+<section class="network-section">
+
+  <div class="container network-columns">
+
+    <div>
+
+      <span class="section-label">PURPOSE & CONTRIBUTION</span>
+
+      <h2>Building a Stronger Literary Ecosystem</h2>
+
+      <p>
+        The provincial network is intended to create
+        sustainable connections between young people,
+        literary personalities, educational institutions
+        and cultural organisations.
+      </p>
+
+      <p>
+        Its purpose extends beyond event participation.
+        It aims to encourage continuous engagement,
+        knowledge sharing and the development of
+        regional literary communities.
+      </p>
+
+    </div>
+
+    <div class="network-list">
+
+      <p>Literary activities and reading initiatives</p>
+
+      <p>Creative writing and poetry development</p>
+
+      <p>Research and literary documentation</p>
+
+      <p>University and college engagement</p>
+
+      <p>Regional literary gatherings</p>
+
+      <p>Youth leadership and intellectual development</p>
+
+      <p>Institutional and cultural collaboration</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- MEMBERSHIP PROCESS -->
+
+<section class="network-section network-highlight">
+
+  <div class="container">
+
+    <div class="network-heading">
+
+      <span class="section-label">ORGANISATIONAL GOVERNANCE</span>
+
+      <h2>Membership & Appointment Framework</h2>
+
+      <p>
+        Membership and organisational representation
+        will follow an internal review and approval process.
+      </p>
+
+    </div>
+
+    <div class="membership-process">
+
+      <article class="process-card">
+
+        <h3>Expression of Interest</h3>
+
+        <p>
+          Interested individuals and institutions may
+          communicate their interest through official
+          SYLF communication channels.
+        </p>
+
+      </article>
+
+      <article class="process-card">
+
+        <h3>Review & Assessment</h3>
+
+        <p>
+          Relevant qualifications, experience,
+          geographical representation and potential
+          contributions may be assessed.
+        </p>
+
+      </article>
+
+      <article class="process-card">
+
+        <h3>Official Approval</h3>
+
+        <p>
+          Membership confirmation and organisational
+          appointments will be subject to approval
+          by the authorised SYLF administration.
+        </p>
+
+      </article>
+
+    </div>
+
+    <div class="network-notice">
+
+      <strong>Organisational Notice</strong>
+
+      <p>
+        The provincial network structure is a proposed
+        organisational framework. Representation,
+        membership status and appointments are not
+        automatically granted through an expression
+        of interest.
+      </p>
+
+      <p>
+        All official appointments and membership
+        confirmations remain subject to the
+        organisation's internal approval process.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="network-cta">
+
+  <div class="container">
+
+    <span class="eyebrow">SINDH YOUTH LITERATURE FESTIVAL</span>
+
+    <h2>Connect With Our Network</h2>
+
+    <p>
+      For institutional collaboration, organisational
+      enquiries and information regarding provincial
+      network membership, contact the SYLF administration.
+    </p>
+
+    <a href="contact.html" class="network-button">
+      Contact SYLF Administration
+    </a>
+
+  </div>
+
+</section>
+
 </main>
 
-<footer>
-  <strong>Sindh Youth Literature Festival</strong>
-  <br>
-  Literature · Youth · Culture · Creativity
-  <br>
-  <a href="index.html">Home</a> |
-  <a href="network.html">Provincial Network</a>
+
+<footer class="site-footer">
+
+  <div class="container footer-grid">
+
+    <div class="footer-about">
+
+      <a href="index.html" class="logo footer-logo">
+
+        <span class="logo-mark">S</span>
+
+        <span class="logo-text">
+          <strong>SYLF</strong>
+          <small>Sindh Youth Literature Festival</small>
+        </span>
+
+      </a>
+
+      <p>
+        Empowering Young Voices, Preserving Literary Heritage.
+      </p>
+
+    </div>
+
+    <div class="footer-column">
+
+      <h3>Explore</h3>
+
+      <a href="about.html">About SYLF</a>
+      <a href="festival.html">The Festival</a>
+      <a href="programs.html">Programs</a>
+      <a href="talent.html">Young Voices</a>
+
+    </div>
+
+    <div class="footer-column">
+
+      <h3>Network</h3>
+
+      <a href="network.html">Provincial Network</a>
+      <a href="join-network.html">Network Membership</a>
+
+    </div>
+
+    <div class="footer-column">
+
+      <h3>Information</h3>
+
+      <a href="contact.html">Contact</a>
+      <a href="speakers.html">Literature</a>
+
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+    <div class="container">
+
+      <p>
+        © 2026 Sindh Youth Literature Festival.
+        All Rights Reserved.
+      </p>
+
+    </div>
+
+  </div>
+
 </footer>
 
-<script>
-const SUPABASE_URL =
-"https://ixebadhefgraosxamure.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_-VqtiLQQuMvcc3qzbsSWig_AT2yRmav";
-
-const form = document.getElementById("networkForm");
-const message = document.getElementById("networkMessage");
-const button = document.getElementById("submitButton");
-
-function showMessage(text, success = false) {
-  message.style.display = "block";
-  message.style.background = success ? "#d4edda" : "#f8d7da";
-  message.style.color = success ? "#155724" : "#721c24";
-  message.textContent = text;
-}
-
-form.addEventListener("submit", async function(event) {
-
-  event.preventDefault();
-
-  if (!form.reportValidity()) return;
-
-  const formData = new FormData(form);
-  const application = {};
-
-  formData.forEach((value, key) => {
-    application[key] =
-      typeof value === "string" ? value.trim() : value;
-  });
-
-  delete application.consent;
-
-  const requiredFields = [
-    "full_name",
-    "father_name",
-    "gender",
-    "qualification",
-    "phone",
-    "division",
-    "district",
-    "city",
-    "area_of_interest",
-    "preferred_role",
-    "motivation"
-  ];
-
-  for (const field of requiredFields) {
-    if (!application[field]) {
-      showMessage("Please complete all required fields.");
-      return;
-    }
-  }
-
-  if (application.email &&
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(application.email)) {
-    showMessage("Please enter a valid email address.");
-    return;
-  }
-
-  if (!/^[0-9+\-\s]{10,20}$/.test(application.phone)) {
-    showMessage("Please enter a valid phone number.");
-    return;
-  }
-
-  if (application.date_of_birth) {
-    const dob = new Date(application.date_of_birth);
-    const today = new Date();
-
-    if (Number.isNaN(dob.getTime()) || dob > today) {
-      showMessage("Please enter a valid date of birth.");
-      return;
-    }
-  }
-
-  button.disabled = true;
-  button.textContent = "Submitting Application...";
-
-  showMessage("Please wait. Your application is being submitted.", true);
-
-  try {
-
-    const response = await fetch(
-      SUPABASE_URL + "/functions/v1/network-submit",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_KEY
-        },
-        body: JSON.stringify(application)
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok || !result.success) {
-      throw new Error(
-        result.message || "Application submission failed."
-      );
-    }
-
-    showMessage(
-      "Congratulations! Your application has been submitted successfully. Application Code: " +
-      result.application_code,
-      true
-    );
-
-    form.reset();
-
-    message.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-
-  } catch (error) {
-
-    console.error(error);
-
-    showMessage(
-      error.message || "Unable to submit application. Please try again."
-    );
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "Submit Application";
-
-  }
-
-});
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
