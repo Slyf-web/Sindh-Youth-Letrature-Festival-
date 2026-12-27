@@ -1,349 +1,382 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#8f2028">
-  <title>Join Sindh Provincial Network | SYLF</title>  <style>
-    :root {
-      --red: #8f2028;
-      --dark-red: #68171e;
-      --gold: #c49a45;
-      --cream: #fff9ed;
-      --ink: #302725;
-      --muted: #746b65;
-      --white: #fff;
-      --border: #e8dcc8;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8e2428">
 
-    * { box-sizing: border-box; }
+<title>Join SYLF | Sindh Provincial Network</title>
 
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--cream);
-      color: var(--ink);
-      line-height: 1.6;
-    }
+<style>
+:root {
+  --red:#8e2428;
+  --dark:#64191d;
+  --gold:#c49a45;
+  --cream:#fbf7ed;
+  --ink:#292522;
+}
 
-    header {
-      background: var(--red);
-      color: var(--white);
-      padding: 18px 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+* {box-sizing:border-box}
 
-    .brand {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: .4px;
-    }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+}
 
-    header a {
-      color: var(--white);
-      text-decoration: none;
-      border: 1px solid rgba(255,255,255,.6);
-      padding: 8px 15px;
-      border-radius: 6px;
-      font-size: 14px;
-    }
+header {
+  background:var(--dark);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
 
-    .hero {
-      background: linear-gradient(130deg, var(--dark-red), var(--red));
-      color: var(--white);
-      text-align: center;
-      padding: 65px 20px 75px;
-      border-bottom: 5px solid var(--gold);
-    }
+.brand {
+  font-size:19px;
+  font-weight:bold;
+}
 
-    .hero .eyebrow {
-      color: #f3d99f;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 12px;
-      font-weight: bold;
-    }
+header a {
+  color:white;
+  text-decoration:none;
+}
 
-    .hero h1 {
-      font-family: Georgia, serif;
-      font-size: clamp(30px, 5vw, 48px);
-      margin: 12px 0;
-    }
+.hero {
+  background:linear-gradient(135deg,#64191d,#a33335);
+  color:white;
+  text-align:center;
+  padding:65px 20px 85px;
+  border-bottom:5px solid var(--gold);
+}
 
-    .hero p {
-      max-width: 720px;
-      margin: auto;
-      color: #f7e9df;
-      font-size: 16px;
-    }
+.hero small {
+  color:#f1d99f;
+  letter-spacing:3px;
+  font-weight:bold;
+}
 
-    .container {
-      width: min(920px, 92%);
-      margin: -28px auto 60px;
-      position: relative;
-    }
+.hero h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(32px,6vw,52px);
+  margin:18px 0;
+}
 
-    .notice {
-      background: #fff1d5;
-      border-left: 4px solid var(--gold);
-      padding: 15px 18px;
-      border-radius: 7px;
-      margin-bottom: 22px;
-      font-size: 14px;
-    }
+.hero p {
+  max-width:720px;
+  margin:auto;
+  line-height:1.8;
+  color:#f4e9dc;
+}
 
-    form {
-      background: var(--white);
-      padding: clamp(20px, 4vw, 42px);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 12px 35px rgba(60, 35, 20, .08);
-    }
+.container {
+  max-width:900px;
+  width:92%;
+  margin:-30px auto 60px;
+  position:relative;
+}
 
-    .section-title {
-      color: var(--red);
-      font-family: Georgia, serif;
-      font-size: 23px;
-      margin: 30px 0 18px;
-      padding-bottom: 9px;
-      border-bottom: 1px solid var(--border);
-    }
+.notice {
+  background:#fff1d5;
+  border-left:4px solid var(--gold);
+  padding:17px;
+  border-radius:7px;
+  margin-bottom:20px;
+  line-height:1.7;
+  font-size:14px;
+}
 
-    .section-title:first-child { margin-top: 0; }
+form {
+  background:white;
+  border:1px solid #eadfc9;
+  border-radius:12px;
+  padding:clamp(20px,4vw,40px);
+  box-shadow:0 10px 35px #0000000c;
+}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 17px;
-    }
+.section-title {
+  color:var(--red);
+  font-family:Georgia,serif;
+  font-size:24px;
+  border-bottom:1px solid #eadfc9;
+  padding-bottom:10px;
+  margin:32px 0 20px;
+}
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+.section-title:first-child {
+  margin-top:0;
+}
 
-    .full { grid-column: 1 / -1; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
 
-    label {
-      font-size: 14px;
-      font-weight: 700;
-    }
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
 
-    input, select, textarea {
-      width: 100%;
-      padding: 12px 13px;
-      border: 1px solid #d9cdbb;
-      border-radius: 6px;
-      background: #fffefa;
-      color: var(--ink);
-      font: inherit;
-      font-size: 14px;
-    }
+.full {
+  grid-column:1/-1;
+}
 
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(196,154,69,.35);
-      border-color: var(--gold);
-    }
+label {
+  font-size:14px;
+  font-weight:bold;
+}
 
-    textarea {
-      min-height: 115px;
-      resize: vertical;
-    }
+.required {
+  color:red;
+}
 
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-    }
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #d9cdbb;
+  border-radius:6px;
+  background:#fffefa;
+  font:inherit;
+  font-size:14px;
+}
 
-    .required { color: var(--red); }
+input:focus,select:focus,textarea:focus {
+  outline:2px solid #e9d6ad;
+  border-color:var(--gold);
+}
 
-    .consent {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin: 25px 0;
-      font-size: 14px;
-    }
+textarea {
+  min-height:110px;
+  resize:vertical;
+}
 
-    .consent input {
-      width: auto;
-      margin-top: 5px;
-    }
+.hint {
+  color:#777;
+  font-size:12px;
+}
 
-    button {
-      width: 100%;
-      padding: 15px;
-      border: 0;
-      border-radius: 7px;
-      background: var(--red);
-      color: var(--white);
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+.consent {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin:25px 0;
+  line-height:1.7;
+  font-size:14px;
+}
 
-    button:hover { background: var(--dark-red); }
+.consent input {
+  width:18px;
+  margin-top:4px;
+}
 
-    #formMessage {
-      display: none;
-      padding: 14px;
-      margin-top: 18px;
-      border-radius: 6px;
-      background: #fff1d5;
-      color: #634719;
-      font-size: 14px;
-    }
+button {
+  width:100%;
+  background:var(--red);
+  color:white;
+  padding:16px;
+  border:0;
+  border-radius:7px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
 
-    footer {
-      text-align: center;
-      background: #2e2523;
-      color: #e9d9c3;
-      padding: 25px 15px;
-      font-size: 13px;
-    }
+button:hover {
+  background:var(--dark);
+}
 
-    @media (max-width: 650px) {
-      .grid { grid-template-columns: 1fr; }
-      .full { grid-column: auto; }
-      header { padding: 15px 5%; }
-      .hero { padding: 48px 18px 65px; }
-    }
-  </style></head><body><header>
+button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+#networkMessage {
+  display:none;
+  margin-top:20px;
+  padding:17px;
+  border-radius:7px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+
+footer {
+  background:#291c1b;
+  color:#e9d9c3;
+  text-align:center;
+  padding:30px 15px;
+  line-height:1.8;
+}
+
+footer a {
+  color:#e9c77e;
+  text-decoration:none;
+}
+
+@media(max-width:600px) {
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .full {
+    grid-column:auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
   <div class="brand">SYLF | Sindh Youth Literature Festival</div>
-  <a href="network.html">Back to Provincial Network</a>
-</header><section class="hero">
-  <div class="eyebrow">Sindh Provincial Network · Team B</div>
-  <h1>Become Part of the Network</h1>
+  <a href="network.html">← Provincial Network</a>
+</header>
+
+<section class="hero">
+  <small>TEAM B · SINDH PROVINCIAL NETWORK</small>
+
+  <h1>Become Part of Our Network</h1>
+
   <p>
-    Join a province-wide community working to promote literature,
-    support young writers, connect universities and encourage cultural activities across Sindh.
+    Connecting young writers, poets, students, researchers
+    and literary communities across Sindh.
+    Be part of a growing movement for literature,
+    culture and knowledge.
   </p>
-</section><main class="container">  <div class="notice">
-    <strong>Important:</strong> This is an expression-of-interest application.
-    Submission does not guarantee membership, selection or appointment to any position.
-    Applications will be reviewed by the festival organizing team.
-  </div>  <form id="networkForm"><h2 class="section-title">01 — Personal Information</h2>
+</section>
+
+<main class="container">
+
+<div class="notice">
+  <strong>Important Information</strong><br>
+  This application is for joining the SYLF Provincial Network
+  (Team B). It is separate from Festival Volunteer Registration.
+  Submission does not guarantee selection or appointment.
+  All applications will be reviewed by the organizing team.
+</div>
+
+<form id="networkForm">
+
+<h2 class="section-title">01 — Personal Information</h2>
 
 <div class="grid">
 
-  <div class="field">
-    <label for="full_name">Full Name <span class="required">*</span></label>
-    <input id="full_name" name="full_name" required maxlength="120">
-  </div>
+<div class="field">
+<label>Full Name <span class="required">*</span></label>
+<input name="full_name" required maxlength="120">
+</div>
 
-  <div class="field">
-    <label for="father_name">Father's Name <span class="required">*</span></label>
-    <input id="father_name" name="father_name" required maxlength="120">
-  </div>
+<div class="field">
+<label>Father's Name <span class="required">*</span></label>
+<input name="father_name" required maxlength="120">
+</div>
 
-  <div class="field">
-    <label for="dob">Date of Birth</label>
-    <input id="dob" name="date_of_birth" type="date">
-  </div>
+<div class="field">
+<label>Date of Birth</label>
+<input name="date_of_birth" type="date">
+</div>
 
-  <div class="field">
-    <label for="gender">Gender <span class="required">*</span></label>
-    <select id="gender" name="gender" required>
-      <option value="">Select Gender</option>
-      <option value="Male">Male</option>
-      <option value="Female">Female</option>
-      <option value="Prefer not to say">Prefer not to say</option>
-    </select>
-  </div>
+<div class="field">
+<label>Gender <span class="required">*</span></label>
+<select name="gender" required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Prefer not to say</option>
+</select>
+</div>
 
-  <div class="field">
-    <label for="qualification">Education / Qualification <span class="required">*</span></label>
-    <input id="qualification" name="qualification" required maxlength="150"
-      placeholder="e.g. BA, MA, BS, MPhil">
-  </div>
+<div class="field">
+<label>Qualification <span class="required">*</span></label>
+<input name="qualification" required maxlength="150">
+</div>
 
-  <div class="field">
-    <label for="profession">Profession / Occupation</label>
-    <input id="profession" name="profession" maxlength="150"
-      placeholder="Student, Teacher, Writer, Advocate...">
-  </div>
+<div class="field">
+<label>Profession</label>
+<input name="profession" maxlength="150">
+</div>
 
 </div>
 
-<h2 class="section-title">02 — Contact & Location</h2>
+<h2 class="section-title">02 — Contact Information</h2>
 
 <div class="grid">
 
-  <div class="field">
-    <label for="phone">Mobile Number <span class="required">*</span></label>
-    <input id="phone" name="phone" type="tel" required
-      placeholder="03XXXXXXXXX" maxlength="20">
-  </div>
+<div class="field">
+<label>Mobile Number <span class="required">*</span></label>
+<input name="phone" type="tel" required maxlength="20"
+placeholder="03XXXXXXXXX">
+</div>
 
-  <div class="field">
-    <label for="email">Email Address</label>
-    <input id="email" name="email" type="email" maxlength="150">
-  </div>
+<div class="field">
+<label>Email Address</label>
+<input name="email" type="email" maxlength="150">
+</div>
 
-  <div class="field">
-    <label for="division">Division <span class="required">*</span></label>
-    <select id="division" name="division" required>
-      <option value="">Select Division</option>
-      <option>Karachi</option>
-      <option>Hyderabad</option>
-      <option>Mirpurkhas</option>
-      <option>Shaheed Benazirabad</option>
-      <option>Sukkur</option>
-      <option>Larkana</option>
-    </select>
-  </div>
+<div class="field">
+<label>Division <span class="required">*</span></label>
+<select name="division" required>
+<option value="">Select Division</option>
+<option>Karachi</option>
+<option>Hyderabad</option>
+<option>Mirpurkhas</option>
+<option>Shaheed Benazirabad</option>
+<option>Sukkur</option>
+<option>Larkana</option>
+</select>
+</div>
 
-  <div class="field">
-    <label for="district">District <span class="required">*</span></label>
-    <input id="district" name="district" required maxlength="100"
-      placeholder="Enter your district">
-  </div>
+<div class="field">
+<label>District <span class="required">*</span></label>
+<input name="district" required maxlength="100">
+</div>
 
-  <div class="field full">
-    <label for="city">City / Town / Taluka <span class="required">*</span></label>
-    <input id="city" name="city" required maxlength="120">
-  </div>
+<div class="field full">
+<label>City / Town / Taluka <span class="required">*</span></label>
+<input name="city" required maxlength="120">
+</div>
 
-  <div class="field full">
-    <label for="address">Current Address</label>
-    <textarea id="address" name="address" maxlength="500"></textarea>
-  </div>
+<div class="field full">
+<label>Current Address</label>
+<textarea name="address" maxlength="500"></textarea>
+</div>
 
 </div>
 
-<h2 class="section-title">03 — Education & Organization</h2>
+<h2 class="section-title">03 — Education & Institution</h2>
 
 <div class="grid">
 
-  <div class="field">
-    <label for="institution">University / College / Organization</label>
-    <input id="institution" name="institution" maxlength="180">
-  </div>
+<div class="field">
+<label>University / College / Organization</label>
+<input name="institution" maxlength="180">
+</div>
 
-  <div class="field">
-    <label for="department">Department / Field</label>
-    <input id="department" name="department" maxlength="150">
-  </div>
+<div class="field">
+<label>Department / Field</label>
+<input name="department" maxlength="150">
+</div>
 
-  <div class="field full">
-    <label for="interests">Area of Interest <span class="required">*</span></label>
-    <select id="interests" name="area_of_interest" required>
-      <option value="">Select Area of Interest</option>
-      <option>Literature & Writing</option>
-      <option>Poetry & Creative Arts</option>
-      <option>Research & Documentation</option>
-      <option>Youth Engagement</option>
-      <option>University & Campus Activities</option>
-      <option>Media & Communication</option>
-      <option>Community Outreach</option>
-      <option>Event Organization</option>
-      <option>Other</option>
-    </select>
-  </div>
+<div class="field full">
+<label>Area of Interest <span class="required">*</span></label>
+<select name="area_of_interest" required>
+<option value="">Select Interest</option>
+<option>Literature & Writing</option>
+<option>Poetry & Creative Arts</option>
+<option>Research & Documentation</option>
+<option>Youth Engagement</option>
+<option>University & Campus Activities</option>
+<option>Media & Communication</option>
+<option>Community Outreach</option>
+<option>Event Organization</option>
+<option>Other</option>
+</select>
+</div>
 
 </div>
 
@@ -351,65 +384,193 @@
 
 <div class="grid">
 
-  <div class="field full">
-    <label for="preferred_role">Preferred Level / Role <span class="required">*</span></label>
-    <select id="preferred_role" name="preferred_role" required>
-      <option value="">Select Preference</option>
-      <option>Provincial Network</option>
-      <option>Divisional Network</option>
-      <option>District Network</option>
-      <option>University Representative</option>
-      <option>Literary & Community Member</option>
-      <option>Open to Any Suitable Role</option>
-    </select>
-    <span class="hint">
-      Final responsibilities and positions, if any, will be decided by the organizing team.
-    </span>
-  </div>
+<div class="field full">
+<label>First Preference <span class="required">*</span></label>
+<select name="preferred_role" required>
+<option value="">Select First Preference</option>
+<option>Provincial Network</option>
+<option>Divisional Network</option>
+<option>District Network</option>
+<option>University Representative</option>
+<option>Literary & Community Member</option>
+<option>Open to Any Suitable Role</option>
+</select>
+</div>
 
-  <div class="field full">
-    <label for="experience">Previous Experience</label>
-    <textarea id="experience" name="experience" maxlength="1500"
-      placeholder="Mention literary, educational, cultural, social or organizational experience."></textarea>
-  </div>
+<div class="field full">
+<label>Previous Experience</label>
+<textarea name="experience" maxlength="1500"
+placeholder="Describe your literary, educational or organizational experience."></textarea>
+</div>
 
-  <div class="field full">
-    <label for="motivation">Why do you want to join the Sindh Provincial Network? <span class="required">*</span></label>
-    <textarea id="motivation" name="motivation" required maxlength="1500"
-      placeholder="Tell us about your interest and how you can contribute."></textarea>
-  </div>
+<div class="field full">
+<label>Why do you want to join SYLF? <span class="required">*</span></label>
+<textarea name="motivation" required maxlength="1500"
+placeholder="Tell us how you can contribute to literature and youth development across Sindh."></textarea>
+</div>
 
 </div>
 
 <label class="consent">
-  <input type="checkbox" name="consent" value="yes" required>
-  <span>
-    I confirm that the information provided is accurate. I understand that this
-    application is an expression of interest and does not guarantee selection
-    or appointment.
-  </span>
+<input type="checkbox" name="consent" required>
+<span>
+I confirm that the information provided is accurate.
+I understand that this application does not guarantee
+membership or appointment.
+</span>
 </label>
 
-<button type="submit">Submit Expression of Interest</button>
+<button type="submit" id="submitButton">
+Submit Application
+</button>
 
-<div id="formMessage" role="status"></div>
+<div id="networkMessage" role="status" aria-live="polite"></div>
 
-  </form>
-</main><footer>
-  <p>Sindh Youth Literature Festival (SYLF)</p>
-  <p>Promoting Literature · Connecting Youth · Celebrating Culture</p>
-</footer><script>
-  const form = document.getElementById("networkForm");
-  const message = document.getElementById("formMessage");
+</form>
+</main>
 
-  form.addEventListener("submit", function(event) {
-    event.preventDefault();
+<footer>
+  <strong>Sindh Youth Literature Festival</strong>
+  <br>
+  Literature · Youth · Culture · Creativity
+  <br>
+  <a href="index.html">Home</a> |
+  <a href="network.html">Provincial Network</a>
+</footer>
 
-    if (!form.reportValidity()) return;
+<script>
+const SUPABASE_URL =
+"https://ixebadhefgraosxamure.supabase.co";
 
-    message.style.display = "block";
-    message.textContent =
-      "The application form design is ready. Online submission is not connected yet. Please wait for the secure database connection before accepting applications.";
+const SUPABASE_KEY =
+"sb_publishable_-VqtiLQQuMvcc3qzbsSWig_AT2yRmav";
+
+const form = document.getElementById("networkForm");
+const message = document.getElementById("networkMessage");
+const button = document.getElementById("submitButton");
+
+function showMessage(text, success = false) {
+  message.style.display = "block";
+  message.style.background = success ? "#d4edda" : "#f8d7da";
+  message.style.color = success ? "#155724" : "#721c24";
+  message.textContent = text;
+}
+
+form.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  const formData = new FormData(form);
+  const application = {};
+
+  formData.forEach((value, key) => {
+    application[key] =
+      typeof value === "string" ? value.trim() : value;
   });
-</script></body>
+
+  delete application.consent;
+
+  const requiredFields = [
+    "full_name",
+    "father_name",
+    "gender",
+    "qualification",
+    "phone",
+    "division",
+    "district",
+    "city",
+    "area_of_interest",
+    "preferred_role",
+    "motivation"
+  ];
+
+  for (const field of requiredFields) {
+    if (!application[field]) {
+      showMessage("Please complete all required fields.");
+      return;
+    }
+  }
+
+  if (application.email &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(application.email)) {
+    showMessage("Please enter a valid email address.");
+    return;
+  }
+
+  if (!/^[0-9+\-\s]{10,20}$/.test(application.phone)) {
+    showMessage("Please enter a valid phone number.");
+    return;
+  }
+
+  if (application.date_of_birth) {
+    const dob = new Date(application.date_of_birth);
+    const today = new Date();
+
+    if (Number.isNaN(dob.getTime()) || dob > today) {
+      showMessage("Please enter a valid date of birth.");
+      return;
+    }
+  }
+
+  button.disabled = true;
+  button.textContent = "Submitting Application...";
+
+  showMessage("Please wait. Your application is being submitted.", true);
+
+  try {
+
+    const response = await fetch(
+      SUPABASE_URL + "/functions/v1/network-submit",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify(application)
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || "Application submission failed."
+      );
+    }
+
+    showMessage(
+      "Congratulations! Your application has been submitted successfully. Application Code: " +
+      result.application_code,
+      true
+    );
+
+    form.reset();
+
+    message.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  } catch (error) {
+
+    console.error(error);
+
+    showMessage(
+      error.message || "Unable to submit application. Please try again."
+    );
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Submit Application";
+
+  }
+
+});
+</script>
+
+</body>
 </html>
