@@ -3,194 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Literary Directory | SYLF</title>
-  <meta name="description" content="Discover emerging young voices and established literary personalities of Sindh through the Sindh Youth Literature Festival.">
+
+  <title>Literary Talent | SYLF</title>
+
+  <meta name="description" content="Explore emerging and established Sindhi poets, writers, authors and literary personalities through the Sindh Youth Literature Festival.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--maroon:#941f2b;--deep:#54131d;--cream:#fbf7ef;--gold:#c79b45;--ink:#2b2220;--muted:#776d68;--white:#fff;--line:#eadfd2}
-    *{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
-    a{color:inherit}.hero{padding:76px 20px 58px;text-align:center;color:white;background:linear-gradient(130deg,rgba(84,19,29,.97),rgba(148,31,43,.94)),radial-gradient(circle at 20% 20%,#c79b45,transparent 35%)}
-    .eyebrow{text-transform:uppercase;letter-spacing:3px;color:#f0d69d;font-size:.75rem;font-weight:700}.hero h1{font:800 clamp(2.3rem,6vw,4.4rem)/1.08 "Playfair Display",serif;margin:16px 0}.hero p{max-width:720px;margin:0 auto;color:#f7e9df;line-height:1.8}
-    .wrap{width:min(1180px,92%);margin:auto}.toolbar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:28px 0 18px}
-    .search{flex:1;min-width:230px;padding:14px 17px;border:1px solid var(--line);border-radius:12px;background:white;font:inherit;outline:none}.search:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c79b4522}
-    .filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;color:var(--deep);padding:11px 15px;border-radius:999px;font:600 .88rem "DM Sans";cursor:pointer}.filter.active,.filter:hover{background:var(--maroon);border-color:var(--maroon);color:white}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:42px 0 20px;border-bottom:1px solid var(--line);padding-bottom:14px}.section-head h2{font:700 clamp(1.65rem,4vw,2.4rem) "Playfair Display",serif;color:var(--deep);margin:0}.section-head p{color:var(--muted);margin:6px 0 0}.count{color:var(--maroon);font-weight:700;white-space:nowrap}
-    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s;box-shadow:0 5px 18px #34151a08}.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #34151a12}
-    .portrait{height:190px;background:linear-gradient(145deg,#f3e8d8,#e6d2b8);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.portrait img{width:100%;height:100%;object-fit:cover;display:block}.initial{font:700 3rem "Playfair Display";color:var(--maroon);opacity:.8}.tag{position:absolute;left:12px;top:12px;background:#fffdf8eF;color:var(--maroon);padding:6px 9px;border-radius:30px;font-size:.68rem;font-weight:700}
-    .card-body{padding:16px}.card h3{font:700 1.12rem "Playfair Display",serif;color:var(--deep);margin:0 0 7px}.card p{font-size:.86rem;line-height:1.55;color:var(--muted);margin:0;min-height:40px}.card-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.btn{display:inline-block;text-decoration:none;border-radius:8px;padding:8px 11px;font-size:.77rem;font-weight:700}.btn-profile{background:var(--maroon);color:white}.btn-photo{border:1px solid var(--line);color:var(--deep);background:#fff}
-    .empty{display:none;text-align:center;padding:35px;color:var(--muted);grid-column:1/-1}.note{margin:38px 0 55px;background:#f3eadc;border-left:4px solid var(--gold);padding:17px 20px;border-radius:8px;color:#66574d;font-size:.88rem;line-height:1.7}
-    footer{text-align:center;background:var(--deep);color:#f6e9dc;padding:25px 15px;font-size:.85rem}footer strong{color:#e7c47e}
-    @media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.portrait{height:155px}.card-body{padding:12px}.card h3{font-size:1rem}.section-head{align-items:start;flex-direction:column}.hero{padding:60px 18px 45px}}@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.portrait{height:130px}}
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="talent.css">
 </head>
+
 <body>
-  <header class="hero">
-    <div class="eyebrow">Sindh Youth Literature Festival</div>
-    <h1>Literary Directory</h1>
-    <p>Celebrating the voices shaping Sindh’s literary future and honouring the writers, poets and thinkers whose work continues to inspire generations.</p>
-  </header>
 
-  <main class="wrap">
-    <div class="toolbar">
-      <input id="searchInput" class="search" type="search" placeholder="Search by name..." aria-label="Search literary personalities">
-      <div class="filters" aria-label="Directory filters">
-        <button class="filter active" data-filter="all">All Personalities</button>
-        <button class="filter" data-filter="young">Young Voices</button>
-        <button class="filter" data-filter="established">Established & Senior</button>
-      </div>
-    </div>
+  <main>
 
-    <section id="youngSection">
-      <div class="section-head">
-        <div><h2>Young Voices</h2><p>The emerging generation of writers, poets and creative voices.</p></div>
-        <span class="count" id="youngCount"></span>
+    <!-- PAGE HERO -->
+    <section class="talent-hero">
+      <div class="talent-hero-content">
+        <span class="eyebrow">SYLF Literary Directory</span>
+        <h1>Discover Literary Voices</h1>
+        <p>
+          Celebrating Sindhi literature through the voices of emerging
+          talents and established literary personalities.
+        </p>
       </div>
-      <div class="grid" id="youngGrid"></div>
     </section>
 
-    <section id="establishedSection">
-      <div class="section-head">
-        <div><h2>Established & Senior Personalities</h2><p>Literary figures whose work has enriched Sindhi language, thought and culture.</p></div>
-        <span class="count" id="establishedCount"></span>
+    <!-- TALENT DIRECTORY -->
+    <section class="talent-directory">
+
+      <div class="directory-heading">
+        <span class="eyebrow">Explore Our Community</span>
+        <h2>Literary Personalities</h2>
+        <p>
+          Discover poets, writers, authors, researchers and creative
+          voices contributing to Sindhi literature.
+        </p>
       </div>
-      <div class="grid" id="establishedGrid"></div>
+
+      <!-- SEARCH -->
+      <div class="talent-controls">
+
+        <input
+          type="search"
+          id="talent-search"
+          placeholder="Search by name, location or keyword..."
+          aria-label="Search literary personalities"
+        >
+
+        <!-- GENERATION FILTER -->
+        <div class="generation-filters">
+          <button class="active" data-filter="all">All Voices</button>
+          <button data-filter="young">Young & Emerging</button>
+          <button data-filter="senior">Senior & Established</button>
+        </div>
+
+        <!-- CATEGORY FILTER -->
+        <select id="talent-category" aria-label="Filter by literary category">
+          <option value="all">All Categories</option>
+          <option value="Poet">Poets</option>
+          <option value="Writer">Writers</option>
+          <option value="Author">Authors</option>
+          <option value="Researcher">Researchers</option>
+          <option value="Artist">Artists</option>
+          <option value="Performer">Performers</option>
+        </select>
+
+      </div>
+
+      <!-- RESULTS COUNT -->
+      <div class="talent-results-info">
+        <span id="talent-count">Loading personalities...</span>
+      </div>
+
+      <!-- PROFILE CARDS -->
+      <div id="talent-container" class="talent-grid">
+        <p>Loading literary personalities...</p>
+      </div>
+
     </section>
 
-    <div class="note"><strong>Editorial note:</strong> Profiles and photographs should be added only after identity and source verification. Until an approved portrait is added, each card displays a name-based placeholder. Use “Find photo” to locate public image references; do not publish an image without checking its identity, permission and source.</div>
   </main>
 
-  <footer><strong>SYLF</strong> — Youth First, Literature Always<br>Empowering Young Voices, Preserving Literary Heritage</footer>
+  <!-- JAVASCRIPT FILES -->
+  <script src="talent-card.js"></script>
+  <script src="talent-data.js"></script>
+  <script src="talent-filter.js"></script>
 
-  <script>
-    // Add verified portrait URLs in the photo field after checking the image source.
-    // Keep one record per person to avoid duplicate directory entries.
-    const people = [
-      // YOUNG VOICES
-      {name:"Waheed Ghahi",group:"young",role:"Young literary voice"},
-      {name:"Fayaz Jatoi",group:"young",role:"Poet and writer"},
-      {name:"Zamin Ali Qais",group:"young",role:"Young poet"},
-      {name:"Amjad Mirani",group:"young",role:"Lyricist and vocalist"},
-      {name:"Masum Sahil",group:"young",role:"Poet, translator and font developer"},
-      {name:"Sham Bai",group:"young",role:"Folk poet and musician"},
-      {name:"Lareb Soomro",group:"young",role:"Novelist"},
-      {name:"Sohail Ahmed Chandio",group:"young",role:"Young author"},
-      {name:"Urooj Fatima",group:"young",role:"Rapper and activist"},
-      {name:"Musawar Mangi",group:"young",role:"Emerging literary voice"},
-      {name:"Babar Mangi",group:"young",role:"Sindhi hip-hop artist"},
-      {name:"Dua Batool",group:"young",role:"Young literary voice"},
-      {name:"Hadia Ali",group:"young",role:"Young literary voice"},
-      {name:"Syeda Ariba Batool",group:"young",role:"Young literary voice"},
-      {name:"Ume Laila Jaffri",group:"young",role:"Young literary voice"},
-      {name:"Syeda Farhuj Fatima",group:"young",role:"Young literary voice"},
-      {name:"Khusboo Baloch",group:"young",role:"Young literary voice"},
-      {name:"Pirah Rasheed",group:"young",role:"Young literary voice"},
-      {name:"Azhar Noonari",group:"young",role:"Poet and writer"},
-      {name:"Erum Zehra",group:"young",role:"Writer and poet"},
-      {name:"Mujeeb Sindhi",group:"young",role:"Young literary voice"},
-      {name:"Asghar Mehrani",group:"young",role:"Young literary voice"},
-      {name:"Sikandar Sarwan",group:"young",role:"Young literary voice"},
-      {name:"Syed Ghafoor Shah Taqvi",group:"young",role:"Young literary voice"},
-      {name:"Mir Muhammad Adil",group:"young",role:"Young literary voice"},
-      {name:"Owais Sagar Soomro",group:"young",role:"Poet and writer"},
-      {name:"Dadan Saqlain Lashari",group:"young",role:"Poet"},
-      {name:"Ayaz Ammar",group:"young",role:"Poet and writer"},
-      {name:"Ahmed Ali Soomro",group:"young",role:"Young literary voice"},
-      {name:"Yaqoob Kalhoro",group:"young",role:"Young literary voice"},
-      {name:"Mahesh Khilwani",group:"young",role:"Writer and poet"},
-      {name:"Ahmed Shakir Gaincho",group:"young",role:"Young poet and writer"},
-      {name:"Abrar Abro",group:"young",role:"Poet and writer"},
-      {name:"Sughar Juman Bhatti",group:"young",role:"Folk literary voice"},
-      {name:"Haleema Chandio",group:"young",role:"Young literary voice"},
-      {name:"Mehr-un-Nisa Munglo",group:"young",role:"Young literary voice"},
-      {name:"Ali Abbas Munglo",group:"young",role:"Young literary voice"},
-      {name:"Kausar Buriro",group:"young",role:"Young literary voice"},
-      {name:"Murtaza Phal",group:"young",role:"Young literary voice"},
-      {name:"Sajid Jamali",group:"young",role:"Young literary voice"},
-
-      // ESTABLISHED / SENIOR / CLASSICAL
-      {name:"Shah Abdul Latif Bhittai",group:"established",role:"Classical Sufi poet"},
-      {name:"Sachal Sarmast",group:"established",role:"Classical Sufi poet"},
-      {name:"Shaikh Ayaz",group:"established",role:"Modern Sindhi poet and writer"},
-      {name:"Hassan Dars",group:"established",role:"Poet"},
-      {name:"Ayaz Gul",group:"established",role:"Poet and writer"},
-      {name:"Ghulam Rabbani Agro",group:"established",role:"Writer and scholar"},
-      {name:"Siraj ul Haq Memon",group:"established",role:"Writer and linguist"},
-      {name:"Abdul Qadir Junejo",group:"established",role:"Writer and dramatist"},
-      {name:"Najam Abbasi",group:"established",role:"Writer and novelist"},
-      {name:"Mahtab Mehboob",group:"established",role:"Writer"},
-      {name:"Noor-ul-Huda Shah",group:"established",role:"Writer and playwright"},
-      {name:"Naseer Mirza",group:"established",role:"Poet and broadcaster"},
-      {name:"Dr. Fehmida Hussain",group:"established",role:"Scholar and linguist"},
-      {name:"Dr. Tehmina Mufti",group:"established",role:"Writer and academic"},
-      {name:"Adal Soomro",group:"established",role:"Poet, writer and researcher"},
-      {name:"Masroor Pirzado",group:"established",role:"Poet and writer"},
-      {name:"Ahmed Ali Sabir Chandio",group:"established",role:"Poet and writer"},
-      {name:"Dr. Akash Ansari",group:"established",role:"Poet and writer"},
-      {name:"Jawad Jaffri",group:"established",role:"Poet"},
-      {name:"Madhosh Bhutto",group:"established",role:"Poet and writer"},
-      {name:"Siddique Soomro",group:"established",role:"Literary personality"},
-      {name:"Naveed Naz Bhatti",group:"established",role:"Poet and writer"},
-      {name:"Tariq Alam Abro",group:"established",role:"Writer and novelist"},
-      {name:"Mazhar Abro",group:"established",role:"Writer"},
-      {name:"Khaleel Khumbar",group:"established",role:"Poet and writer"},
-      {name:"Akhtar Hafeez",group:"established",role:"Writer and poet"},
-      {name:"Yasir Qazi",group:"established",role:"Writer and researcher"},
-      {name:"Mushtaque Kamlani",group:"established",role:"Literary personality"},
-      {name:"Apa Mariyam Majeedi",group:"established",role:"Writer and educationist"},
-      {name:"Dr. Muhammad Ishaq Samejo",group:"established",role:"Poet, critic and academic",source:"https://sl.sindhila.org/page/prof-dr-muhammad-ishaq-samejo?lang=en"},
-      {name:"Muhammad Khan Abro",group:"established",role:"Writer and poet"},
-      {name:"Azhar Nazeer Malkani",group:"established",role:"Writer and poet"},
-      {name:"Shabnum Gul",group:"established",role:"Poet and writer"},
-      {name:"Zubaida Birwani",group:"established",role:"Writer and poet"},
-      {name:"Rubina Abro",group:"established",role:"Poet and writer"},
-      {name:"Saabhiyan Sangi",group:"established",role:"Poet, writer and academic",source:"https://www.karachiliteraturefestival.com/speakers/"},
-      {name:"Dr. Naveeda Katper",group:"established",role:"Poet and academic"},
-      {name:"Nasir Aijaz",group:"established",role:"Writer and journalist"},
-      {name:"Abbas Korejo",group:"established",role:"Writer and researcher"}
-    ];
-
-    const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    const initials = name => name.split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
-    const card = p => {
-      const photoSearch = "https://www.google.com/search?tbm=isch&q="+encodeURIComponent(p.name+" Sindhi poet writer");
-      const profileSearch = "https://www.google.com/search?q="+encodeURIComponent('"'+p.name+'" Sindhi poet writer');
-      const portrait = p.photo
-        ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove();this.parentElement.innerHTML='<span class=&quot;initial&quot;>${esc(initials(p.name))}</span>'">`
-        : `<span class="initial">${esc(initials(p.name))}</span>`;
-      return `<article class="card" data-name="${esc(p.name.toLowerCase())}">
-        <div class="portrait">${portrait}<span class="tag">${p.group==="young"?"YOUNG VOICE":"ESTABLISHED"}</span></div>
-        <div class="card-body"><h3>${esc(p.name)}</h3><p>${esc(p.role||"Literary personality of Sindh")}</p>
-        <div class="card-actions"><a class="btn btn-profile" href="${p.source?esc(p.source):profileSearch}" target="_blank" rel="noopener">Profile / Source</a>
-        <a class="btn btn-photo" href="${photoSearch}" target="_blank" rel="noopener">Find photo ↗</a></div></div></article>`;
-    };
-
-    const youngGrid=document.getElementById("youngGrid"), establishedGrid=document.getElementById("establishedGrid");
-    const young=people.filter(p=>p.group==="young"), established=people.filter(p=>p.group==="established");
-    youngGrid.innerHTML=young.map(card).join("");
-    establishedGrid.innerHTML=established.map(card).join("");
-    document.getElementById("youngCount").textContent=young.length+" profiles";
-    document.getElementById("establishedCount").textContent=established.length+" profiles";
-
-    let activeFilter="all";
-    function applyFilters(){
-      const q=document.getElementById("searchInput").value.trim().toLowerCase();
-      document.querySelectorAll(".card").forEach(el=>{
-        const p=people.find(x=>x.name.toLowerCase()===el.dataset.name);
-        el.style.display=(p.name.toLowerCase().includes(q) && (activeFilter==="all"||p.group===activeFilter))?"":"none";
-      });
-      ["young","established"].forEach(group=>{
-        const section=document.getElementById(group+"Section");
-        const visible=[...section.querySelectorAll(".card")].some(c=>c.style.display!=="none");
-        section.style.display=(activeFilter==="all"||activeFilter===group) && visible?"":"none";
-      });
-    }
-    document.getElementById("searchInput").addEventListener("input",applyFilters);
-    document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{
-      document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
-      btn.classList.add("active");activeFilter=btn.dataset.filter;applyFilters();
-    }));
-  </script>
 </body>
 </html>
