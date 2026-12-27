@@ -1,6 +1,17 @@
-const supabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
+const config = window.SYLF_CONFIG || {};
+
+const supabaseReady =
+    config.SUPABASE_URL &&
+    config.SUPABASE_ANON_KEY &&
+    window.supabase;
+
+if (!supabaseReady) {
+    throw new Error("Supabase configuration is missing.");
+}
+
+const db = window.supabase.createClient(
+    config.SUPABASE_URL,
+    config.SUPABASE_ANON_KEY
 );
 
 const resultBox = document.getElementById("scanResult");
@@ -14,10 +25,11 @@ function showResult(message, type = "info") {
     resultBox.className = type;
 }
 
-async function verifyQR(decodedText) {
+async function processQRCode(decodedText) {
     if (isProcessing) return;
 
     isProcessing = true;
+    showResult("Checking registration...", "info");
 
     try {
         let qrData;
@@ -25,92 +37,89 @@ async function verifyQR(decodedText) {
         try {
             qrData = JSON.parse(decodedText);
         } catch {
-            showResult("Invalid QR Code!", "error");
-            return;
+            throw new Error("Invalid QR code.");
         }
 
         if (
             qrData.festival !== "SYLF" ||
             !qrData.registration_code
         ) {
-            showResult("Invalid SLYF QR Code!", "error");
-            return;
+            throw new Error("This QR code is not valid for SYLF.");
         }
 
         const code = qrData.registration_code;
 
-        const { data: registration, error } =
-            await supabase
+        const { data: registration, error: registrationError } =
+            await db
                 .from("registrations")
-                .select("*")
+                .select("id, registration_code, full_name, status")
                 .eq("registration_code", code)
                 .maybeSingle();
 
-        if (error) throw error;
+        if (registrationError) throw registrationError;
 
         if (!registration) {
-            showResult("Registration Not Found!", "error");
-            return;
+            throw new Error("Registration not found.");
         }
 
-        const { data: previousEntry, error: checkError } =
-            await supabase
+        const { data: existingCheckin, error: checkError } =
+            await db
                 .from("gate_checkins")
                 .select("id")
-                .eq("registration_code", code)
+                .eq("registration_id", registration.id)
                 .maybeSingle();
 
         if (checkError) throw checkError;
 
-        if (previousEntry) {
-            showResult("ALREADY CHECKED IN!", "error");
+        if (existingCheckin) {
+            showResult(
+                "ALREADY CHECKED IN: " + registration.full_name,
+                "error"
+            );
             return;
         }
 
-        const { error: insertError } =
-            await supabase
-                .from("gate_checkins")
-                .insert({
-                    registration_code: code,
-                    registration_id: registration.id,
-                    checked_in_at: new Date().toISOString()
-                });
+        const { error: insertError } = await db
+            .from("gate_checkins")
+            .insert({
+                registration_id: registration.id,
+                registration_code: registration.registration_code,
+                checked_in_at: new Date().toISOString(),
+                gate_name: "MAIN GATE"
+            });
 
         if (insertError) throw insertError;
 
         showResult(
-            "ENTRY SUCCESSFUL!\n" +
-            "Name: " + registration.full_name +
-            "\nRegistration: " + code,
+            "SUCCESS! ENTRY RECORDED: " + registration.full_name,
             "success"
         );
 
     } catch (error) {
-        console.error(error);
         showResult("ERROR: " + error.message, "error");
-
     } finally {
         setTimeout(() => {
             isProcessing = false;
-        }, 2500);
+        }, 2000);
     }
 }
 
 startButton.addEventListener("click", async () => {
-    try {
-        if (!scanner) {
-            scanner = new Html5Qrcode("reader");
-        }
+    if (scanner) return;
 
+    scanner = new Html5Qrcode("reader");
+
+    try {
         await scanner.start(
             { facingMode: "environment" },
             { fps: 10, qrbox: 250 },
-            verifyQR
+            processQRCode
         );
 
-        showResult("SCANNER STARTED. SCAN QR CODE.", "info");
+        showResult("Scanner is running. Scan a SYLF QR code.", "info");
 
     } catch (error) {
-        showResult("CAMERA ERROR: " + error, "error");
+        scanner = null;
+        showResult("Camera error: " + error.message, "error");
     }
 });
