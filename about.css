@@ -1,0 +1,228 @@
+/* ==========================
+   ABOUT PAGE
+========================== */
+
+.about-hero {
+  background: var(--red, #941f2b);
+  color: #fff;
+  padding: 110px 7%;
+  text-align: center;
+}
+
+.about-hero .eyebrow,
+.about-closing .eyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: 800;
+}
+
+.about-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.2;
+  margin: 25px 0;
+}
+
+.about-hero h1 span {
+  color: #e9c99a;
+}
+
+.about-hero p {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.section-padding {
+  padding: 90px 7%;
+}
+
+.section-label {
+  color: #941f2b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-heading h2,
+.about-grid h2,
+.young-grid h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 45px);
+  color: #292321;
+  margin-top: 18px;
+  line-height: 1.25;
+}
+
+.about-grid,
+.young-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.about-grid p,
+.young-grid p {
+  color: #655b55;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.mission-section {
+  background: #f7f0e8;
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.mission-card {
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  border-bottom: 4px solid #941f2b;
+}
+
+.card-number {
+  font-size: 35px;
+  font-weight: 800;
+  color: #d8b98d;
+}
+
+.mission-card h3,
+.objective-card h3,
+.activity-item h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin: 18px 0;
+  color: #941f2b;
+}
+
+.mission-card p,
+.objective-card p,
+.activity-item p {
+  color: #655b55;
+  line-height: 1.8;
+}
+
+.objectives-grid,
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.objective-card,
+.activity-item {
+  padding: 30px;
+  background: #faf7f3;
+  border-radius: 10px;
+  transition: 0.3s ease;
+}
+
+.objective-card:hover,
+.activity-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.objective-card h3,
+.activity-item h3 {
+  font-size: 20px;
+}
+
+.young-voices {
+  background: #f7f0e8;
+}
+
+.about-button {
+  display: inline-block;
+  background: #941f2b;
+  color: #fff;
+  padding: 14px 27px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 700;
+  margin-top: 12px;
+  transition: 0.3s;
+}
+
+.about-button:hover {
+  background: #67131d;
+  transform: translateY(-3px);
+}
+
+.about-closing {
+  background: #941f2b;
+  color: #fff;
+  padding: 95px 7%;
+  text-align: center;
+}
+
+.about-closing h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 55px);
+  line-height: 1.3;
+  margin: 25px 0;
+}
+
+.about-closing p {
+  color: #f2dfca;
+  line-height: 1.8;
+}
+
+.site-footer {
+  background: #211b19;
+  color: #fff;
+  text-align: center;
+  padding: 45px 7%;
+}
+
+.site-footer p {
+  color: #c5b8ae;
+  margin-top: 15px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .about-hero {
+    padding: 80px 6%;
+  }
+
+  .section-padding {
+    padding: 65px 6%;
+  }
+
+  .about-grid,
+  .young-grid,
+  .mission-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .objectives-grid,
+  .activities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-card {
+    padding: 28px;
+  }
+
+  .about-closing {
+    padding: 70px 6%;
+  }
+
+}
