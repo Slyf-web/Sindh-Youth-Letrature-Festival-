@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet the proposed Senior Literary Board of Sindh Youth Literature Festival.">
+  <title>Senior Literary Board | SYLF</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --red: #8e2428;
+      --dark-red: #64191d;
+      --gold: #c49a45;
+      --cream: #fbf7ed;
+      --ink: #292522;
+      --muted: #746d64;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+    }
+
+    .leadership-hero {
+      padding: 85px 20px 75px;
+      text-align: center;
+      color: white;
+      background: linear-gradient(135deg, var(--dark-red), var(--red));
+    }
+
+    .leadership-hero .eyebrow {
+      color: #f1d99f;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .leadership-hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(35px, 6vw, 58px);
+      margin: 18px 0;
+    }
+
+    .leadership-hero p {
+      max-width: 720px;
+      margin: auto;
+      line-height: 1.8;
+      color: #f4e9dc;
+      font-size: 16px;
+    }
+
+    .gold-line {
+      width: 75px;
+      height: 3px;
+      background: var(--gold);
+      margin: 25px auto;
+    }
+
+    .board-section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 65px 22px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+      color: var(--red);
+      font-family: Georgia, serif;
+      font-size: clamp(28px, 4vw, 38px);
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .person-card {
+      background: white;
+      border: 1px solid #eadfc9;
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+      padding: 30px 22px;
+      box-shadow: 0 8px 25px rgba(60, 35, 20, 0.06);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .person-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 32px rgba(60, 35, 20, 0.12);
+    }
+
+    .person-image {
+      width: 125px;
+      height: 125px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      border: 3px solid var(--gold);
+      background: #f3ead9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--red);
+      font-family: Georgia, serif;
+      font-size: 38px;
+      font-weight: bold;
+    }
+
+    .person-card h3 {
+      font-family: Georgia, serif;
+      color: var(--red);
+      font-size: 21px;
+      margin: 10px 0;
+    }
+
+    .person-type {
+      display: inline-block;
+      color: #806126;
+      background: #f8f0df;
+      padding: 6px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .person-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 5px 0;
+    }
+
+    .profile-note {
+      font-size: 12px !important;
+      color: #9a8c79 !important;
+      margin-top: 14px !important;
+    }
+
+    .board-note {
+      background: #f3ead9;
+      border-left: 4px solid var(--gold);
+      border-radius: 5px;
+      padding: 22px;
+      margin-top: 45px;
+      line-height: 1.8;
+      color: #5f5142;
+      font-size: 14px;
+    }
+
+    .back-home {
+      text-align: center;
+      padding: 0 20px 65px;
+    }
+
+    .back-home a {
+      display: inline-block;
+      padding: 13px 28px;
+      border-radius: 5px;
+      background: var(--red);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back-home a:hover {
+      background: var(--dark-red);
+    }
+
+    @media (max-width: 850px) {
+      .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .board-grid { grid-template-columns: 1fr; }
+      .leadership-hero { padding: 65px 18px; }
+      .board-section { padding: 45px 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="leadership-hero">
+    <div class="eyebrow">Sindh Youth Literature Festival</div>
+    <h1>Senior Literary Board</h1>
+    <div class="gold-line"></div>
+    <p>
+      A proposed circle of distinguished literary voices, scholars,
+      writers and cultural contributors of Sindh.
+    </p>
+  </header>
+
+  <main class="board-section">
+
+    <div class="section-heading">
+      <h2>Proposed Board Members</h2>
+      <p>
+        Celebrating the people who contribute to Sindhi literature,
+        knowledge, language and cultural heritage.
+      </p>
+    </div>
+
+    <div class="board-grid">
+
+      <!-- Women Members -->
+
+      <article class="person-card">
+        <div class="person-image">SS</div>
+        <span class="person-type">Proposed Member</span>
+        <h3>Soorath Sindhu</h3>
+        <p>Writer and literary personality.</p>
+        <p class="profile-note">Detailed biography and photograph to be verified.</p>
+      </article>
+
+      <article class="person-card">
+        <div class="person-image">AS</div>
+        <span class="person-type">Proposed Member</span>
+        <h3>Amar Sindhu</h3>
+        <p>Poet, writer, academic and social activist associated with Sindhi literature and cultural dialogue.</p>
+        <p class="profile-note">Biography subject to final verification.</p>
+      </article>
+
+      <article class="person-card">
+        <div class="person-image">HM</div>
+        <span class="person-type">Proposed Member</span>
+        <h3>Haseen Musarat</h3>
+        <p>Literary and cultural personality.</p>
+        <p class="profile-note">Full name, biography and photograph to be verified.</p>
+      </article>
+
+      <article class="person-card">
+        <div class="person-image">FH</div>
+        <span class="person-type">Proposed Member</span>
+        <h3>Dr. Fahmida Hussain</h3>
+        <p>Renowned scholar, linguist, author and researcher of Sindhi language and literature.</p>
+        <p class="profile-note">Biography subject to final verification.</p>
+      </article>
+
+      <article class="person-card">
+        <div class="person-image">AD</div>
+        <span class="person-type">Proposed Member</span>
+        <h3>Atiya Dawood</h3>
+        <p>Sindhi poet, writer and feminist voice known for her literary work on women's experiences and rights.</p>
+        <p class="profile-note">Biography subject to final verification.</p>
+      </article>
+
+      <!-- Men Members -->
+
+      <article class="person-card">
+        <div class="person-image">SS</div>
+        <span class="person-type">Proposed Member</span>
+        <h3>Sardar Shah</h3>
+        <p>Literary and cultural personality.</p>
+        <p class="profile-note">Full identity and biography to be confirmed.</p>
+      </article>
+
+      <article class="person-card">
+        <div class="person-image">AL</div>
+        <span class="person-type">Proposed Member</span>
+        <h3>Akbar Laghari</h3>
+        <p>Proposed member of the Senior Literary Board.</p>
+        <p class="profile-note">Biography and photograph to be verified.</p>
+      </article>
+
+      <article class="person-card">
+        <div class="person-image">MC</div>
+        <span class="person-type">Proposed Member</span>
+        <h3>Dr. Majeed Chandio</h3>
+        <p>Proposed member of the Senior Literary Board.</p>
+        <p class="profile-note">Full identity and biography to be confirmed.</p>
+      </article>
+
+      <article class="person-card">
+        <div class="person-image">JC</div>
+        <span class="person-type">Proposed Member</span>
+        <h3>Jami Chandio</h3>
+        <p>Writer and intellectual associated with literary and cultural discussions in Sindh.</p>
+        <p class="profile-note">Biography subject to final verification.</p>
+      </article>
+
+      <article class="person-card">
+        <div class="person-image">IS</div>
+        <span class="person-type">Proposed Member</span>
+        <h3>Dr. Ishaq Samejo</h3>
+        <p>Sindhi poet, literary critic and academic associated with Sindhi language and literature.</p>
+        <p class="profile-note">Biography subject to final verification.</p>
+      </article>
+
+      <article class="person-card">
+        <div class="person-image">AS</div>
+        <span class="person-type">Proposed Member</span>
+        <h3>Dr. Adal Soomro</h3>
+        <p>Sindhi poet, writer and academic whose work contributes to Sindhi literature.</p>
+        <p class="profile-note">Biography subject to final verification.</p>
+      </article>
+
+    </div>
+
+    <div class="board-note">
+      <strong>Important Note:</strong>
+      The names displayed on this page represent a proposed Senior Literary
+      Board. Membership, designations and official association with the
+      Sindh Youth Literature Festival will be announced only after
+      consultation and confirmation. Photographs and detailed biographies
+      will be added after verification and permission where required.
+    </div>
+
+  </main>
+
+  <div class="back-home">
+    <a href="index.html">Back to Home</a>
+  </div>
+
+</body>
+</html>
