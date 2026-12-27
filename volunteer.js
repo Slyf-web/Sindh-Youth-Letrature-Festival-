@@ -40,80 +40,60 @@ document.addEventListener("DOMContentLoaded", () => {
         "Stall Management Committee"
     ];
 
-    // COMMITTEE OPTIONS
-
+    /* COMMITTEE OPTIONS */
     const committeeSelects =
         document.querySelectorAll(".committee-choice");
 
     committeeSelects.forEach(select => {
-
         committees.forEach(name => {
-
             const option = document.createElement("option");
-
             option.value = name;
             option.textContent = name;
-
             select.appendChild(option);
-
         });
-
     });
 
-    // UNIVERSITY FIELDS
-
+    /* UNIVERSITY FIELDS */
     function updateUniversityFields() {
-
         const isUniversity =
             qualification.value === "University Student";
-
         universityFields.hidden = !isUniversity;
-
         universityFields.querySelectorAll("input").forEach(input => {
             input.required = isUniversity;
         });
-
     }
 
-    qualification.addEventListener(
-        "change",
-        updateUniversityFields
-    );
+    if (qualification) {
+        qualification.addEventListener(
+            "change",
+            updateUniversityFields
+        );
+        updateUniversityFields();
+    }
 
-    updateUniversityFields();
-
-    // CNIC FORMAT
-
+    /* CNIC FORMAT */
     const cnic = form.querySelector('[name="cnic"]');
 
-    cnic.addEventListener("input", function () {
-
-        let value = this.value.replace(/\D/g, "").slice(0, 13);
-
-        if (value.length > 5) {
-            value = value.slice(0, 5) + "-" + value.slice(5);
-        }
-
-        if (value.length > 13) {
-            value = value.slice(0, 13) + "-" + value.slice(13);
-        }
-
-        this.value = value;
-
-    });
-
-    // MESSAGE
-
-    function showMessage(text, success = false) {
-
-        message.textContent = text;
-
-        message.style.color = success ? "green" : "red";
-
+    if (cnic) {
+        cnic.addEventListener("input", function () {
+            let value = this.value.replace(/\D/g, "").slice(0, 13);
+            if (value.length > 5) {
+                value = value.slice(0, 5) + "-" + value.slice(5);
+            }
+            if (value.length > 13) {
+                value = value.slice(0, 13) + "-" + value.slice(13);
+            }
+            this.value = value;
+        });
     }
 
-    // SUBMIT FORM
+    /* MESSAGE */
+    function showMessage(text, success = false) {
+        message.textContent = text;
+        message.style.color = success ? "green" : "red";
+    }
 
+    /* SUBMIT FORM */
     form.addEventListener("submit", async function(event) {
 
         event.preventDefault();
@@ -130,11 +110,9 @@ document.addEventListener("DOMContentLoaded", () => {
             form.querySelector('[name="third_choice"]').value;
 
         if (new Set([first, second, third]).size !== 3) {
-
             showMessage(
                 "Please select three different committees."
             );
-
             return;
         }
 
@@ -142,18 +120,14 @@ document.addEventListener("DOMContentLoaded", () => {
             form.querySelector('[name="consent"]');
 
         if (!consent.checked) {
-
             showMessage("Please accept the declaration.");
-
             return;
         }
 
         const cnicValue = cnic.value;
 
         if (!/^\d{5}-\d{7}-\d{1}$/.test(cnicValue)) {
-
             showMessage("Please enter a valid CNIC number.");
-
             return;
         }
 
@@ -161,11 +135,9 @@ document.addEventListener("DOMContentLoaded", () => {
             form.querySelector('[name="phone"]').value;
 
         if (!/^03\d{9}$/.test(phone)) {
-
             showMessage(
                 "Please enter a valid Pakistani mobile number."
             );
-
             return;
         }
 
@@ -173,61 +145,40 @@ document.addEventListener("DOMContentLoaded", () => {
             qualification.value === "University Student";
 
         if (universityStudent) {
-
             const universityCard =
                 form.querySelector('[name="university_card"]');
-
             if (!universityCard.files.length) {
-
                 showMessage("Upload your University ID Card.");
-
                 return;
             }
-
         }
 
-        // FILE VALIDATION
-
+        /* FILE VALIDATION */
         const files = form.querySelectorAll('input[type="file"]');
 
         for (const input of files) {
-
             if (!input.files.length && input.required) {
-
                 showMessage("Please upload all required documents.");
-
                 return;
             }
-
             if (input.files.length) {
-
                 const file = input.files[0];
-
                 if (file.size > 5 * 1024 * 1024) {
-
                     showMessage("Maximum image size is 5 MB.");
-
                     return;
                 }
-
                 if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-
                     showMessage("Only JPG, PNG and WEBP images are allowed.");
-
                     return;
                 }
-
             }
-
         }
 
         const submitButton =
             form.querySelector('button[type="submit"]');
 
         try {
-
             submitButton.disabled = true;
-
             submitButton.textContent = "Submitting...";
 
             showMessage(
@@ -237,27 +188,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const formData = new FormData(form);
 
+            /* ✅ Authorization header HATA DIYA - sirf apikey */
             const response = await fetch(FUNCTION_URL, {
-
                 method: "POST",
-
                 headers: {
-                    "apikey": SUPABASE_KEY,
-                    "Authorization": `Bearer ${SUPABASE_KEY}`
+                    "apikey": SUPABASE_KEY
                 },
-
                 body: formData
-
             });
 
             const result = await response.json();
 
             if (!response.ok || !result.success) {
-
                 throw new Error(
                     result.message || "Submission failed."
                 );
-
             }
 
             showMessage(
@@ -266,29 +211,17 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             form.reset();
-
             updateUniversityFields();
 
-        }
-
-        catch(error) {
-
+        } catch (error) {
             console.error("SYLF Volunteer Error:", error);
-
             showMessage(
                 error.message || "Something went wrong. Please try again."
             );
-
-        }
-
-        finally {
-
+        } finally {
             submitButton.disabled = false;
-
             submitButton.textContent = "Submit Application";
-
         }
-
     });
 
 });
