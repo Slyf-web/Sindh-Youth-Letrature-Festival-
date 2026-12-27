@@ -1,286 +1,503 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>About Us | SYLF</title>
+<title>About Us | SYLF — Celebrating Youth, Inspiring Literature</title>
+<meta name="description" content="Discover the mission, vision and purpose of Sindh Youth Literature Festival (SYLF) — celebrating Sindhi language, literature and emerging young voices.">
+<meta name="theme-color" content="#1a1a4e">
 
-  <meta name="description" content="Discover the mission, vision and purpose of Sindh Youth Literature Festival (SYLF), celebrating Sindhi language, literature and emerging voices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css">
+<style>
+:root{
+  --indigo:#1a1a4e;
+  --indigo-deep:#0e0e2c;
+  --crimson:#b8243c;
+  --crimson-bright:#d92e4a;
+  --cream:#faf3e8;
+  --cream-warm:#f4e9d4;
+  --gold:#d4a04c;
+  --gold-light:#e8c176;
+  --white:#ffffff;
+  --ink:#151520;
+  --muted:#6b6b7e;
+  --line:rgba(26,26,78,.12);
+  --serif:'Playfair Display',serif;
+  --sans:'DM Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.container{width:min(1240px,90%);margin:auto}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+/* HEADER */
+.site-header{
+  position:absolute;top:0;left:0;right:0;z-index:1000;
+  padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(to bottom,rgba(14,14,44,.65),transparent);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--cream)}
+.logo-mark{
+  width:44px;height:44px;display:grid;place-items:center;
+  background:var(--crimson);color:var(--cream);
+  font-family:var(--serif);font-size:23px;font-weight:800;position:relative;
+}
+.logo-mark::before,.logo-mark::after{content:"";position:absolute;width:6px;height:6px;background:var(--gold)}
+.logo-mark::before{top:4px;right:4px}
+.logo-mark::after{bottom:4px;left:4px}
+.logo-text strong{display:block;font-family:var(--serif);font-size:21px;font-weight:800;line-height:1}
+.logo-text small{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-light)}
+.main-nav{display:flex;align-items:center;gap:20px}
+.main-nav a{font-size:13px;font-weight:600;color:rgba(250,243,232,.88);transition:.25s}
+.main-nav a:hover,.main-nav a.active{color:var(--gold-light)}
+.nav-cta{padding:10px 20px;background:var(--crimson);color:var(--cream) !important;font-weight:700 !important;border-radius:2px}
+.nav-cta:hover{background:var(--crimson-bright)}
+.menu-toggle{display:none;color:var(--cream);font-size:26px;padding:6px 10px}
+
+/* HERO */
+.about-hero{
+  padding:170px 0 100px;color:var(--cream);position:relative;overflow:hidden;
+  background-color:var(--indigo-deep);
+  background-image:
+    radial-gradient(circle at 15% 20%,rgba(184,36,60,.35),transparent 40%),
+    radial-gradient(circle at 85% 80%,rgba(212,160,76,.25),transparent 45%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 30px);
+}
+.about-hero h1{
+  font-family:var(--serif);
+  font-size:clamp(42px,6.5vw,84px);
+  font-weight:800;line-height:1.02;letter-spacing:-2px;
+  margin-bottom:22px;max-width:900px;
+}
+.about-hero h1 em{font-style:italic;color:var(--gold-light);font-weight:600;position:relative}
+.about-hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;background:var(--crimson-bright)}
+.about-hero p{max-width:620px;font-size:16px;line-height:1.8;color:rgba(250,243,232,.8)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--gold-light);font-size:11px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:18px;
+}
+.eyebrow::before{content:"◆";color:var(--crimson-bright);font-size:9px}
+
+/* SECTIONS */
+.section{padding:100px 0;position:relative}
+.section-head{text-align:center;max-width:760px;margin:0 auto 55px}
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(32px,4.6vw,54px);
+  font-weight:700;color:var(--indigo);
+  line-height:1.12;margin-bottom:18px;letter-spacing:-1px;
+}
+.section-title em{font-style:italic;color:var(--crimson)}
+.section-sub{color:var(--muted);font-size:15px;line-height:1.85;max-width:600px;margin:0 auto}
+.eyebrow-dark{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--crimson);font-size:11px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;
+}
+.eyebrow-dark::before{content:"◆";color:var(--gold);font-size:9px}
+
+/* INTRO */
+.about-intro{background:var(--cream)}
+.intro-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:start}
+.intro-left .section-title{font-size:clamp(30px,4vw,48px);line-height:1.15;margin-bottom:0}
+.intro-right p{font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:18px}
+
+/* MISSION & VISION */
+.mission{background:var(--cream-warm)}
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.mission-card{
+  background:var(--white);border:1px solid var(--line);
+  border-top:4px solid var(--gold);
+  padding:42px 36px;transition:.35s;position:relative;
+}
+.mission-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 25px 55px rgba(26,26,78,.12);
+  border-top-color:var(--crimson);
+}
+.card-number{
+  font-family:var(--serif);font-size:48px;font-weight:800;
+  color:var(--gold);line-height:1;margin-bottom:16px;
+}
+.mission-card h3{
+  font-family:var(--serif);font-size:26px;font-weight:700;
+  color:var(--indigo);line-height:1.25;margin-bottom:14px;
+}
+.mission-card p{color:var(--muted);font-size:14.5px;line-height:1.85}
+
+/* OBJECTIVES */
+.objectives{background:var(--cream)}
+.objectives-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.objective-card{
+  background:var(--white);border:1px solid var(--line);
+  padding:32px 26px;transition:.3s;
+  display:flex;flex-direction:column;
+  border-left:3px solid var(--crimson);
+}
+.objective-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 45px rgba(26,26,78,.12);
+  border-left-color:var(--gold);
+}
+.objective-card h3{
+  font-family:var(--serif);font-size:20px;font-weight:700;
+  color:var(--indigo);line-height:1.3;margin-bottom:10px;
+}
+.objective-card p{color:var(--muted);font-size:13.5px;line-height:1.8;flex:1}
+
+/* YOUNG VOICES */
+.young{background:var(--indigo);color:var(--cream);position:relative;overflow:hidden}
+.young::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 15% 20%,rgba(184,36,60,.25),transparent 45%),
+    radial-gradient(circle at 85% 80%,rgba(212,160,76,.2),transparent 45%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 30px);
+}
+.young .container{position:relative;z-index:1}
+.young-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:start}
+.young-left .section-title{color:var(--cream);font-size:clamp(30px,4vw,48px);line-height:1.15}
+.young-left .section-title em{color:var(--gold-light)}
+.young-left .eyebrow-dark{color:var(--gold-light)}
+.young-right p{font-size:15px;line-height:1.9;color:rgba(250,243,232,.75);margin-bottom:18px}
+.young-right .btn{margin-top:8px}
+
+/* ACTIVITIES */
+.activities{background:var(--cream-warm)}
+.activities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.activity-card{
+  background:var(--white);border:1px solid var(--line);
+  padding:34px 28px;transition:.3s;
+}
+.activity-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 20px 45px rgba(26,26,78,.12);
+  border-color:var(--gold);
+}
+.activity-card h3{
+  font-family:var(--serif);font-size:22px;font-weight:700;
+  color:var(--indigo);line-height:1.25;margin-bottom:12px;
+}
+.activity-card p{color:var(--muted);font-size:13.5px;line-height:1.8}
+
+/* CLOSING */
+.closing{
+  background:var(--crimson);color:var(--cream);
+  padding:100px 0;text-align:center;position:relative;overflow:hidden;
+}
+.closing::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0,rgba(255,255,255,.05) 1px,transparent 1px,transparent 25px),
+    radial-gradient(circle at 20% 50%,rgba(212,160,76,.25),transparent 40%),
+    radial-gradient(circle at 80% 50%,rgba(26,26,78,.35),transparent 45%);
+}
+.closing .container{position:relative;z-index:1}
+.closing .eyebrow{color:var(--gold-light)}
+.closing h2{
+  font-family:var(--serif);
+  font-size:clamp(34px,5vw,60px);
+  font-weight:800;line-height:1.1;
+  margin-bottom:20px;letter-spacing:-1px;
+}
+.closing h2 em{font-style:italic;color:var(--gold-light)}
+.closing p{
+  max-width:600px;margin:0 auto 32px;
+  color:rgba(250,243,232,.88);font-size:15.5px;line-height:1.8;
+}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;font-size:13px;font-weight:700;letter-spacing:.5px;
+  transition:.3s;border-radius:2px;
+}
+.btn-primary{background:var(--crimson);color:var(--cream)}
+.btn-primary:hover{background:var(--crimson-bright);transform:translateY(-3px);box-shadow:0 12px 30px rgba(184,36,60,.4)}
+.btn-cream{background:var(--cream);color:var(--crimson)}
+.btn-cream:hover{background:var(--white);transform:translateY(-3px)}
+
+/* FOOTER */
+.site-footer{background:var(--indigo-deep);color:var(--cream);padding:70px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;padding-bottom:42px;border-bottom:1px solid rgba(250,243,232,.1)}
+.footer-about p{color:rgba(250,243,232,.55);font-size:13px;line-height:1.8;max-width:280px;margin-top:20px}
+.footer-col h4{font-family:var(--serif);font-size:16px;color:var(--gold-light);margin-bottom:18px}
+.footer-col a{display:block;font-size:13px;color:rgba(250,243,232,.6);margin-bottom:11px;transition:.25s}
+.footer-col a:hover{color:var(--gold-light)}
+.footer-bottom{padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:12px;color:rgba(250,243,232,.45)}
+
+/* RESPONSIVE */
+@media(max-width:1050px){
+  .menu-toggle{display:block}
+  .main-nav{display:none;position:absolute;top:82px;left:0;right:0;background:var(--indigo-deep);padding:22px 5%;flex-direction:column;align-items:flex-start;gap:16px;border-top:1px solid rgba(250,243,232,.1)}
+  .main-nav.show{display:flex}
+  .main-nav a{font-size:15px}
+}
+@media(max-width:900px){
+  .intro-grid,.young-grid{grid-template-columns:1fr;gap:35px}
+  .mission-grid{grid-template-columns:1fr}
+  .objectives-grid,.activities-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .about-hero{padding:140px 0 70px}
+  .about-hero h1{font-size:40px;letter-spacing:-1px}
+  .section{padding:70px 0}
+  .objectives-grid,.activities-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:30px}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+</style>
 </head>
-
 <body>
 
+<!-- HEADER -->
 <header class="site-header">
-  <div class="container nav-wrapper">
-    <a href="index.html" class="logo">SYLF<span>.</span></a>
-
-    <nav class="main-nav">
-      <a href="index.html">Home</a>
-      <a href="about.html" class="active">About</a>
-      <a href="literature.html">Literature</a>
-      <a href="talent.html">Young Voices</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </div>
+<div class="container nav-wrap">
+  <a href="index.html" class="logo">
+    <span class="logo-mark">S</span>
+    <span class="logo-text">
+      <strong>SYLF</strong>
+      <small>Sindh Youth Literature Festival</small>
+    </span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About</a>
+    <a href="festival.html">Festival</a>
+    <a href="programs.html">Programs</a>
+    <a href="speakers.html">Sindh Literature</a>
+    <a href="talent.html">Young Voices</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="archive.html">Archive</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="contact.html">Contact</a>
+    <a href="visitor-registration.html" class="nav-cta">Register</a>
+  </nav>
+</div>
 </header>
 
-<main>
+<!-- HERO -->
+<section class="about-hero">
+<div class="container">
+  <span class="eyebrow">Our Story · Our Purpose</span>
+  <h1>Literature is Our Heritage.<br><em>Young Voices Are Our Future.</em></h1>
+  <p>Celebrating Sindhi language, literature, culture and the creative spirit of a new generation.</p>
+</div>
+</section>
 
-  <!-- HERO SECTION -->
-  <section class="about-hero">
-    <div class="container">
-      <span class="eyebrow">OUR STORY · OUR PURPOSE</span>
-
-      <h1>
-        Literature is Our Heritage.<br>
-        <span>Young Voices Are Our Future.</span>
-      </h1>
-
-      <p>
-        Celebrating Sindhi language, literature, culture and the
-        creative spirit of a new generation.
-      </p>
-    </div>
-  </section>
-
-  <!-- INTRODUCTION -->
-  <section class="about-intro section-padding">
-    <div class="container about-grid">
-
-      <div>
-        <span class="section-label">WHO WE ARE</span>
-        <h2>A Platform for Literature, Culture & Ideas.</h2>
-      </div>
-
-      <div>
-        <p>
-          Sindh Youth Literature Festival (SYLF) is a literary and
-          cultural initiative dedicated to promoting Sindhi
-          language, literature, intellectual dialogue and creative
-          expression among young people.
-        </p>
-
-        <p>
-          We believe that literature is not merely a reflection of
-          society; it is a powerful force that shapes thought,
-          preserves identity and inspires positive change.
-        </p>
-
-        <p>
-          SYLF aims to connect established literary voices with
-          emerging writers, poets, students and readers through
-          meaningful cultural and intellectual engagement.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- MISSION & VISION -->
-  <section class="mission-section section-padding">
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="section-label">OUR FOUNDATION</span>
-        <h2>Mission & Vision</h2>
-      </div>
-
-      <div class="mission-grid">
-
-        <article class="mission-card">
-          <span class="card-number">01</span>
-          <h3>Our Mission</h3>
-          <p>
-            To promote Sindhi language and literature, encourage
-            reading and writing, support emerging literary talent
-            and create inclusive spaces for intellectual and
-            cultural exchange.
-          </p>
-        </article>
-
-        <article class="mission-card">
-          <span class="card-number">02</span>
-          <h3>Our Vision</h3>
-          <p>
-            To build a vibrant literary future where young
-            generations actively participate in preserving,
-            developing and celebrating Sindh's rich cultural
-            and literary heritage.
-          </p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- OBJECTIVES -->
-  <section class="objectives-section section-padding">
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="section-label">WHAT WE STAND FOR</span>
-        <h2>Our Objectives</h2>
-      </div>
-
-      <div class="objectives-grid">
-
-        <article class="objective-card">
-          <h3>01. Literary Promotion</h3>
-          <p>
-            Encourage Sindhi poetry, prose, fiction, research
-            and literary criticism.
-          </p>
-        </article>
-
-        <article class="objective-card">
-          <h3>02. Youth Empowerment</h3>
-          <p>
-            Provide young poets and emerging writers with
-            opportunities to present their work.
-          </p>
-        </article>
-
-        <article class="objective-card">
-          <h3>03. Language Preservation</h3>
-          <p>
-            Strengthen the use and appreciation of Sindhi
-            language among new generations.
-          </p>
-        </article>
-
-        <article class="objective-card">
-          <h3>04. Cultural Dialogue</h3>
-          <p>
-            Create opportunities for meaningful conversations
-            about literature, society and culture.
-          </p>
-        </article>
-
-        <article class="objective-card">
-          <h3>05. Creative Expression</h3>
-          <p>
-            Encourage artistic creativity, innovation and
-            independent intellectual thinking.
-          </p>
-        </article>
-
-        <article class="objective-card">
-          <h3>06. Literary Networking</h3>
-          <p>
-            Connect writers, poets, researchers, students
-            and literary organizations.
-          </p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- YOUNG VOICES -->
-  <section class="young-voices section-padding">
-    <div class="container young-grid">
-
-      <div>
-        <span class="section-label">THE NEXT GENERATION</span>
-        <h2>Every Young Voice Deserves to Be Heard.</h2>
-      </div>
-
-      <div>
-        <p>
-          The future of literature depends on the voices we
-          encourage today.
-        </p>
-
-        <p>
-          SYLF is committed to creating opportunities for young
-          poets, writers, students and emerging intellectuals
-          to share their creativity, exchange ideas and become
-          part of Sindh's evolving literary landscape.
-        </p>
-
-        <a href="talent.html" class="about-button">
-          Discover Young Voices →
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ACTIVITIES -->
-  <section class="activities-section section-padding">
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="section-label">OUR ENGAGEMENT</span>
-        <h2>What We Do</h2>
-      </div>
-
-      <div class="activities-grid">
-
-        <div class="activity-item">
-          <h3>Literary Sessions</h3>
-          <p>Discussions, dialogues and conversations on literature and ideas.</p>
-        </div>
-
-        <div class="activity-item">
-          <h3>Poetry & Mushaira</h3>
-          <p>Celebrating poetry and providing platforms for poetic expression.</p>
-        </div>
-
-        <div class="activity-item">
-          <h3>Young Writers' Platform</h3>
-          <p>Encouraging emerging writers and introducing new literary talent.</p>
-        </div>
-
-        <div class="activity-item">
-          <h3>Book & Literary Culture</h3>
-          <p>Promoting books, reading habits and literary engagement.</p>
-        </div>
-
-        <div class="activity-item">
-          <h3>Art & Cultural Activities</h3>
-          <p>Connecting literature with art, culture and creative expression.</p>
-        </div>
-
-        <div class="activity-item">
-          <h3>Educational Engagement</h3>
-          <p>Connecting students and educational communities with literature.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CLOSING -->
-  <section class="about-closing">
-    <div class="container">
-      <span class="eyebrow">OUR BELIEF</span>
-      <h2>Keep Literature Alive.<br>Keep Young Voices Rising.</h2>
-      <p>
-        Because every generation deserves its own space to
-        think, write, create and inspire.
-      </p>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-    <a href="index.html" class="logo">SYLF<span>.</span></a>
-    <p>Celebrating Sindhi Language, Literature & Youth.</p>
-    <p>© 2026 SYLF. All Rights Reserved.</p>
+<!-- INTRO -->
+<section class="section about-intro">
+<div class="container intro-grid">
+  <div class="intro-left">
+    <span class="eyebrow-dark">◆ Who We Are</span>
+    <h2 class="section-title">A Platform for <em>Literature, Culture</em> &amp; Ideas.</h2>
   </div>
+  <div class="intro-right">
+    <p>Sindh Youth Literature Festival (SYLF) is a literary and cultural initiative dedicated to promoting Sindhi language, literature, intellectual dialogue and creative expression among young people.</p>
+    <p>We believe that literature is not merely a reflection of society; it is a powerful force that shapes thought, preserves identity and inspires positive change.</p>
+    <p>SYLF aims to connect established literary voices with emerging writers, poets, students and readers through meaningful cultural and intellectual engagement.</p>
+    <p>Founded on the principle of <strong>Youth First, Literature Always</strong>, the festival is led by young people, guided by experienced mentors, and rooted in the rich literary and cultural heritage of Sindh.</p>
+  </div>
+</div>
+</section>
+
+<!-- MISSION & VISION -->
+<section class="section mission">
+<div class="container">
+  <div class="section-head">
+    <span class="eyebrow-dark">◆ Our Foundation</span>
+    <h2 class="section-title">Mission &amp; <em>Vision</em></h2>
+    <p class="section-sub">Building a vibrant literary future where young generations actively participate in preserving, developing and celebrating Sindh's rich cultural and literary heritage.</p>
+  </div>
+
+  <div class="mission-grid">
+    <article class="mission-card">
+      <div class="card-number">01</div>
+      <h3>Our Mission</h3>
+      <p>To promote Sindhi language and literature, encourage reading and writing, support emerging literary talent and create inclusive spaces for intellectual and cultural exchange.</p>
+    </article>
+
+    <article class="mission-card">
+      <div class="card-number">02</div>
+      <h3>Our Vision</h3>
+      <p>To build a vibrant literary future where young generations actively participate in preserving, developing and celebrating Sindh's rich cultural and literary heritage.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- OBJECTIVES -->
+<section class="section objectives">
+<div class="container">
+  <div class="section-head">
+    <span class="eyebrow-dark">◆ What We Stand For</span>
+    <h2 class="section-title">Our <em>Objectives</em></h2>
+    <p class="section-sub">The festival aims to create lasting opportunities for youth development through intellectual, literary and cultural engagement.</p>
+  </div>
+
+  <div class="objectives-grid">
+    <article class="objective-card">
+      <h3>01. Literary Promotion</h3>
+      <p>Encourage Sindhi poetry, prose, fiction, research and literary criticism.</p>
+    </article>
+    <article class="objective-card">
+      <h3>02. Youth Empowerment</h3>
+      <p>Provide young poets and emerging writers with opportunities to present their work.</p>
+    </article>
+    <article class="objective-card">
+      <h3>03. Language Preservation</h3>
+      <p>Strengthen the use and appreciation of Sindhi language among new generations.</p>
+    </article>
+    <article class="objective-card">
+      <h3>04. Cultural Dialogue</h3>
+      <p>Create opportunities for meaningful conversations about literature, society and culture.</p>
+    </article>
+    <article class="objective-card">
+      <h3>05. Creative Expression</h3>
+      <p>Encourage artistic creativity, innovation and independent intellectual thinking.</p>
+    </article>
+    <article class="objective-card">
+      <h3>06. Literary Networking</h3>
+      <p>Connect writers, poets, researchers, students and literary organizations.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- YOUNG VOICES -->
+<section class="section young">
+<div class="container young-grid">
+  <div class="young-left">
+    <span class="eyebrow-dark">◆ The Next Generation</span>
+    <h2 class="section-title">Every Young Voice <em>Deserves to Be Heard.</em></h2>
+  </div>
+  <div class="young-right">
+    <p>The future of literature depends on the voices we encourage today.</p>
+    <p>SYLF is committed to creating opportunities for young poets, writers, students and emerging intellectuals to share their creativity, exchange ideas and become part of Sindh's evolving literary landscape.</p>
+    <p>We believe that young people should have opportunities to learn from literary experience while developing their own voices, ideas and creative abilities.</p>
+    <a href="talent.html" class="btn btn-primary">Discover Young Voices →</a>
+  </div>
+</div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="section activities">
+<div class="container">
+  <div class="section-head">
+    <span class="eyebrow-dark">◆ Our Engagement</span>
+    <h2 class="section-title">What We <em>Do</em></h2>
+    <p class="section-sub">A range of literary, intellectual and creative activities that bring people and ideas together.</p>
+  </div>
+
+  <div class="activities-grid">
+    <div class="activity-card">
+      <h3>Literary Sessions</h3>
+      <p>Discussions, dialogues and conversations on literature and ideas.</p>
+    </div>
+    <div class="activity-card">
+      <h3>Poetry &amp; Mushaira</h3>
+      <p>Celebrating poetry and providing platforms for poetic expression.</p>
+    </div>
+    <div class="activity-card">
+      <h3>Young Writers' Platform</h3>
+      <p>Encouraging emerging writers and introducing new literary talent.</p>
+    </div>
+    <div class="activity-card">
+      <h3>Book &amp; Literary Culture</h3>
+      <p>Promoting books, reading habits and literary engagement.</p>
+    </div>
+    <div class="activity-card">
+      <h3>Art &amp; Cultural Activities</h3>
+      <p>Connecting literature with art, culture and creative expression.</p>
+    </div>
+    <div class="activity-card">
+      <h3>Educational Engagement</h3>
+      <p>Connecting students and educational communities with literature.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+<div class="container">
+  <span class="eyebrow">Our Belief</span>
+  <h2>Keep Literature Alive.<br><em>Keep Young Voices Rising.</em></h2>
+  <p>Because every generation deserves its own space to think, write, create and inspire.</p>
+  <a href="festival.html" class="btn btn-cream">Explore the Festival →</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+<div class="container">
+  <div class="footer-grid">
+    <div class="footer-about">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">S</span>
+        <span class="logo-text">
+          <strong>SYLF</strong>
+          <small>Sindh Youth Literature Festival</small>
+        </span>
+      </a>
+      <p>Youth First, Literature Always — نوجوان پہلے، ادب ہمیشہ۔ Empowering young voices, celebrating literary heritage.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="about.html">About Us</a>
+      <a href="festival.html">The Festival</a>
+      <a href="programs.html">Programs</a>
+      <a href="speakers.html">Sindh Literature</a>
+      <a href="talent.html">Young Voices</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="archive.html">Archive</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <a href="visitor-registration.html">Registration</a>
+      <a href="volunteer.html">Volunteer</a>
+      <a href="network.html">Network</a>
+      <a href="join-network.html">Join Network</a>
+      <a href="sponsors.html">Sponsors</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html">Our Mission</a>
+      <a href="festival.html">Festival Info</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> Sindh Youth Literature Festival. All rights reserved.</p>
+    <p>Crafted with ◆ for the youth of Sindh</p>
+  </div>
+</div>
 </footer>
 
-<script src="script.js"></script>
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+menuToggle.addEventListener('click', () => mainNav.classList.toggle('show'));
+document.querySelectorAll('.main-nav a').forEach(a => {
+  a.addEventListener('click', () => mainNav.classList.remove('show'));
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
