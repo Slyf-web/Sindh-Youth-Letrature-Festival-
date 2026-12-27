@@ -283,3 +283,74 @@ document.addEventListener("DOMContentLoaded", function () {
   console.log("SYLF Website Initialized Successfully");
 
 });
+
+// ==========================================
+// SYLF — Young Voices Search & Filters
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+const searchInput = document.getElementById("talentSearch");
+const categoryFilter = document.getElementById("talentCategory");
+const regionFilter = document.getElementById("talentRegion");
+const resultsContainer = document.getElementById("talentResults");
+
+// Run only on the Young Voices page
+if (!searchInput || !categoryFilter || !regionFilter || !resultsContainer) {
+return;
+}
+
+// No fictional profiles: connect verified records here.
+const talentProfiles = [];
+
+function renderTalents() {
+const searchTerm = searchInput.value.trim().toLowerCase();
+const selectedCategory = categoryFilter.value;
+const selectedRegion = regionFilter.value;
+
+const filteredTalents = talentProfiles.filter((person) => {
+  const searchableText = [
+    person.name,
+    person.city,
+    person.category,
+    person.description
+  ].join(" ").toLowerCase();
+
+  const matchesSearch = searchableText.includes(searchTerm);
+  const matchesCategory =
+    !selectedCategory || person.category === selectedCategory;
+  const matchesRegion =
+    !selectedRegion || person.region === selectedRegion;
+
+  return matchesSearch && matchesCategory && matchesRegion;
+});
+
+if (filteredTalents.length === 0) {
+  resultsContainer.innerHTML = `
+    <div class="talent-empty">
+      <h3>Young Voices Directory</h3>
+      <p>
+        No verified profiles found yet. Young literary voices
+        will be featured here as verified records become available.
+      </p>
+    </div>
+  `;
+  return;
+}
+
+resultsContainer.innerHTML = filteredTalents.map((person) => `
+  <article class="talent-card">
+    <h3>${person.name}</h3>
+    <p>${person.categoryLabel || person.category}</p>
+    <span>${person.city || ""}</span>
+    <p>${person.description || ""}</p>
+  </article>
+`).join("");
+
+}
+
+searchInput.addEventListener("input", renderTalents);
+categoryFilter.addEventListener("change", renderTalents);
+regionFilter.addEventListener("change", renderTalents);
+
+renderTalents();
+});
