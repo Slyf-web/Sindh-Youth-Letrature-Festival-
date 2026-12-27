@@ -1,86 +1,53 @@
 /* =========================================
-   SYLF — SPEAKERS & LITERARY PERSONALITIES
-   Images: FB_IMG_179748... (Aap ki nayi upload)
-   Sirf Naam + Introduction — koi Speaker/Moderator label nahi
+   SYLF — LITERARY PERSONALITIES DATABASE
+   No images (CSS pattern fallback)
 ========================================= */
 
-const ayazMeloSpeakers = [
-  {name:"Adal Soomro", tags:["Poet","Scholar"], generation:"senior", image:"FB_IMG_1797483044452.jpg", bio:"A prominent Sindhi poet and academic known for poetry, prose and children's literature.", location:"Khairpur, Sindh"},
-  {name:"Arfana Mallah", tags:["Writer","Scholar"], generation:"senior", image:"FB_IMG_1797483027580.jpg", bio:"A Sindhi writer, academic and human rights activist.", location:"Sindh, Pakistan"},
-  {name:"Kaleem Butt", tags:["Poet"], generation:"senior", image:"FB_IMG_1797483041418.jpg", bio:"A Sindhi poet and literary voice.", location:"Sindh, Pakistan"},
-  {name:"Attiya Dawood", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797483031007.jpg", bio:"A celebrated Sindhi feminist poet and writer.", location:"Sindh, Pakistan"},
-  {name:"Ashfaq Laghari", tags:["Poet"], generation:"senior", image:"FB_IMG_1797483035894.jpg", bio:"A Sindhi poet contributing to contemporary Sindhi letters.", location:"Sindh, Pakistan"},
-  {name:"Shahzeb Jilani", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797483025535.jpg", bio:"A Sindhi poet and writer.", location:"Sindh, Pakistan"},
-  {name:"Dr Fayaz Latif", tags:["Scholar","Poet"], generation:"senior", image:"FB_IMG_1797483020325.jpg", bio:"A Sindhi scholar and poet.", location:"Sindh, Pakistan"},
-  {name:"Amna Abro", tags:["Writer","Poet"], generation:"senior", image:"FB_IMG_1797483023501.jpg", bio:"A Sindhi writer and poet.", location:"Sindh, Pakistan"},
-  {name:"Syed Kashif Razo", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797483038812.jpg", bio:"A Sindhi poet and writer.", location:"Sindh, Pakistan"},
-  {name:"Munwar Mahesar", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797483014692.jpg", bio:"A Sindhi poet and literary speaker.", location:"Sindh, Pakistan"},
-  {name:"Nafeesa Hoodbhoy", tags:["Writer","Scholar"], generation:"senior", image:"FB_IMG_1797483009590.jpg", bio:"A writer and women's rights activist.", location:"Sindh, Pakistan"},
-  {name:"Naz Sahito", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797483012264.jpg", bio:"A Sindhi poet and literary figure.", location:"Sindh, Pakistan"},
-  {name:"Gobind Meghwar", tags:["Writer","Scholar"], generation:"senior", image:"FB_IMG_1797483005145.jpg", bio:"A Sindhi writer and scholar.", location:"Sindh, Pakistan"},
-  {name:"Dr Nukhbah Taj Langah", tags:["Scholar","Writer"], generation:"senior", image:"FB_IMG_1797483002778.jpg", bio:"An academic, researcher and literary scholar.", location:"Sindh, Pakistan"},
-  {name:"Rehana Mallah", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797482997638.jpg", bio:"A Sindhi poet and writer.", location:"Sindh, Pakistan"},
-  {name:"Baqar Haji", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797483000263.jpg", bio:"A Sindhi poet and cultural figure.", location:"Sindh, Pakistan"},
-  {name:"Bakhshan Mehravi", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797483007158.jpg", bio:"A Sindhi poet and literary figure.", location:"Sindh, Pakistan"},
-  {name:"Junaid Ansari", tags:["Writer","Scholar"], generation:"senior", image:"FB_IMG_1797482988857.jpg", bio:"A Sindhi writer and scholar.", location:"Sindh, Pakistan"},
-  {name:"Imdad Soomro", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797482990983.jpg", bio:"A Sindhi poet and writer.", location:"Sindh, Pakistan"},
-
-  {name:"Prof Abdul Majeed Chandio", tags:["Scholar","Writer"], generation:"senior", image:"FB_IMG_1797482993323.jpg", bio:"A professor, scholar and Sindhi literary figure.", location:"Sindh, Pakistan"},
-  {name:"Jami Chandio", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797482995673.jpg", bio:"A Sindhi poet and writer.", location:"Sindh, Pakistan"},
-  {name:"Naseer Memon", tags:["Writer","Scholar"], generation:"senior", image:"FB_IMG_1797482986812.jpg", bio:"A Sindhi writer and columnist.", location:"Sindh, Pakistan"},
-  {name:"Taj Joyo", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797482984023.jpg", bio:"A Sindhi poet and writer.", location:"Sindh, Pakistan"},
-  {name:"Mumtaz Bukhari", tags:["Poet"], generation:"senior", image:"FB_IMG_1797482981284.jpg", bio:"A Sindhi poet and literary figure.", location:"Sindh, Pakistan"},
-  {name:"Lala Rehman", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797482977606.jpg", bio:"A Sindhi poet and writer.", location:"Sindh, Pakistan"},
-  {name:"Fazil Jamili", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797482974396.jpg", bio:"A Sindhi poet and journalist.", location:"Sindh, Pakistan"},
-  {name:"Altaf Hussain Shah", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797482972128.jpg", bio:"A Sindhi poet and writer.", location:"Sindh, Pakistan"},
-  {name:"Riazat Buriro", tags:["Poet","Scholar"], generation:"senior", image:"FB_IMG_1797482970079.jpg", bio:"A Sindhi poet and scholar.", location:"Sindh, Pakistan"},
-  {name:"Akbar Zaidi", tags:["Scholar","Writer"], generation:"senior", image:"FB_IMG_1797482957951.jpg", bio:"A renowned scholar, political economist and columnist.", location:"Karachi, Sindh"},
-
-  {name:"Mumtaz Mangi", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797482949050.jpg", bio:"A Sindhi poet and writer.", location:"Sindh, Pakistan"},
-  {name:"Ali Zahid", tags:["Folk Poet"], generation:"senior", image:"FB_IMG_1797482951020.jpg", bio:"A Sindhi folk performer and artist.", location:"Sindh, Pakistan"},
-  {name:"Dr Parveen Moosa", tags:["Scholar","Writer"], generation:"senior", image:"FB_IMG_1797482953779.jpg", bio:"A scholar and literary figure.", location:"Sindh, Pakistan"},
-  {name:"Madad Ali Sindhi", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797482955647.jpg", bio:"A Sindhi poet and writer.", location:"Sindh, Pakistan"},
-  {name:"Sanam Jagirani", tags:["Writer","Poet"], generation:"senior", image:"FB_IMG_1797482945754.jpg", bio:"A Sindhi writer and poet.", location:"Sindh, Pakistan"},
-  {name:"Mahesh Kumar", tags:["Folk Poet"], generation:"senior", image:"FB_IMG_1797482943377.jpg", bio:"A Sindhi folk performer and artist.", location:"Sindh, Pakistan"},
-  {name:"Shireen Asad", tags:["Folk Poet"], generation:"senior", image:"FB_IMG_1797482941082.jpg", bio:"A Sindhi performer and artist.", location:"Sindh, Pakistan"},
-  {name:"Iqbal Mallah", tags:["Folk Poet"], generation:"senior", image:"FB_IMG_1797482939160.jpg", bio:"A Sindhi performer and artist.", location:"Sindh, Pakistan"},
-  {name:"Naveed Sandeelo", tags:["Folk Poet"], generation:"senior", image:"FB_IMG_1797482912241.jpg", bio:"A Sindhi performer and artist.", location:"Sindh, Pakistan"},
-  {name:"Javed Soomro", tags:["Poet","Writer"], generation:"senior", image:"FB_IMG_1797482914620.jpg", bio:"A Sindhi poet and writer.", location:"Sindh, Pakistan"}
-];
-
 const youngLiteraryFigures = [
-  {name:"Waheed Ghahi", tags:["Poet"], generation:"young", image:"", bio:"Author of Khamareel Khuwab, bringing a fresh sensibility to contemporary Sindhi ghazal.", location:"Asan Region, Sindh"},
+  {name:"Waheed Ghahi", tags:["Poet"], generation:"young", image:"", bio:"Author of Khamareel Khuwab — a fresh voice in contemporary Sindhi ghazal.", location:"Asan Region, Sindh"},
   {name:"Fayaz Jatoi", tags:["Poet","Writer"], generation:"young", image:"", bio:"A contemporary Sindhi poet and prose writer representing the new generation.", location:"Sindh, Pakistan"},
-  {name:"Zamin Ali Qais", tags:["Poet","Writer"], generation:"young", image:"", bio:"A young Sindhi poet, writer and actor.", location:"Nawabshah, Sindh"},
+  {name:"Zamin Ali Qais", tags:["Poet","Writer"], generation:"young", image:"", bio:"A young Sindhi poet, writer and actor. Founder of Creative Youth Community.", location:"Nawabshah, Sindh"},
   {name:"Amjad Mirani", tags:["Folk Poet"], generation:"young", image:"", bio:"A young Sindhi lyricist and vocalist bringing Sindhi poetry into contemporary music.", location:"Larkana, Sindh"},
-  {name:"Masum Sahil", tags:["Poet","Translator"], generation:"young", image:"", bio:"A Sindhi poet, translator and font developer.", location:"Chachro, Tharparkar"},
+  {name:"Masum Sahil", tags:["Poet","Translator"], generation:"young", image:"", bio:"A Sindhi poet, translator and font developer — Pakistan's youngest Sindhi font maker.", location:"Chachro, Tharparkar"},
   {name:"Sham Bai", tags:["Folk Poet"], generation:"young", image:"", bio:"An 18-year-old folk poet and musician turning climate grief into song.", location:"Rural Sindh"},
-  {name:"Lareb Soomro", tags:["Novelist"], generation:"young", image:"", bio:"The youngest published author from Sindh.", location:"Larkana, Sindh"},
-  {name:"Azhar Noonari", tags:["Writer","Translator"], generation:"young", image:"", bio:"A Sindhi fiction writer and translator.", location:"Sindh, Pakistan"},
-  {name:"Khusboo Baloch", tags:["Short Story Writer"], generation:"young", image:"", bio:"A young Sindhi fiction writer.", location:"Johi, Dadu"},
-  {name:"Owais Sagar Soomro", tags:["Poet","Translator"], generation:"young", image:"", bio:"A multilingual Sindhi writer experimenting with ghazal and waee.", location:"Khairpur Mirs, Sindh"}
+  {name:"Lareb Soomro", tags:["Novelist"], generation:"young", image:"", bio:"The youngest published author from Sindh — wrote her first novel at 15.", location:"Larkana, Sindh"},
+  {name:"Azhar Noonari", tags:["Writer","Translator"], generation:"young", image:"", bio:"A Sindhi fiction writer and translator known for Black Bird in a White Cage.", location:"Sindh, Pakistan"},
+  {name:"Khusboo Baloch", tags:["Short Story Writer"], generation:"young", image:"", bio:"A young Sindhi fiction writer whose stories explore social realities.", location:"Johi, Dadu"},
+  {name:"Owais Sagar Soomro", tags:["Poet","Translator"], generation:"young", image:"", bio:"A multilingual Sindhi writer experimenting with ghazal, waee and haiku.", location:"Khairpur Mirs, Sindh"}
 ];
 
-const seniorClassics = [
+const seniorLiteraryFigures = [
   {name:"Shah Abdul Latif Bhittai", tags:["Poet"], generation:"senior", image:"", bio:"The greatest classical poet of Sindhi literature and author of Shah Jo Risalo.", location:"Bhit Shah, Sindh"},
-  {name:"Sachal Sarmast", tags:["Poet"], generation:"senior", image:"", bio:"One of Sindh's greatest mystical poets.", location:"Daraza, Sindh"},
+  {name:"Sachal Sarmast", tags:["Poet"], generation:"senior", image:"", bio:"One of Sindh's greatest mystical poets, celebrated for his poetry of divine love.", location:"Daraza, Sindh"},
   {name:"Shaikh Ayaz", tags:["Poet","Writer"], generation:"senior", image:"", bio:"A revolutionary figure in modern Sindhi poetry.", location:"Shikarpur, Sindh"},
-  {name:"Jamal Abro", tags:["Short Story Writer","Writer"], generation:"senior", image:"", bio:"A pioneering Sindhi short-story writer.", location:"Sindh, Pakistan"},
-  {name:"Imdad Hussaini", tags:["Poet","Scholar"], generation:"senior", image:"", bio:"A distinguished Sindhi poet.", location:"Sindh, Pakistan"},
-  {name:"Amar Jaleel", tags:["Writer"], generation:"senior", image:"", bio:"A Sindhi fiction writer and columnist.", location:"Rohri, Sindh"},
-  {name:"Amar Sindhu", tags:["Poet","Scholar"], generation:"senior", image:"", bio:"A prominent feminist voice and poet.", location:"Jamshoro, Sindh"},
-  {name:"Noor-ul-Huda Shah", tags:["Writer","Playwright"], generation:"senior", image:"", bio:"A leading Sindhi short-story and drama writer.", location:"Sindh, Pakistan"}
+  {name:"Jamal Abro", tags:["Short Story Writer","Writer"], generation:"senior", image:"", bio:"A pioneering Sindhi short-story writer whose Pishoo Pasha is a landmark.", location:"Sindh, Pakistan"},
+  {name:"Imdad Hussaini", tags:["Poet","Scholar"], generation:"senior", image:"", bio:"A distinguished Sindhi poet who reimagined the haiku for Sindhi literature.", location:"Sindh, Pakistan"},
+  {name:"Amar Jaleel", tags:["Writer"], generation:"senior", image:"", bio:"A Sindhi fiction writer and columnist influenced by Sufi philosophy.", location:"Rohri, Sindh"},
+  {name:"Amar Sindhu", tags:["Poet","Scholar"], generation:"senior", image:"", bio:"A prominent feminist voice, poet and academic in Sindh.", location:"Jamshoro, Sindh"},
+  {name:"Noor-ul-Huda Shah", tags:["Writer","Playwright"], generation:"senior", image:"", bio:"A leading Sindhi short-story and drama writer.", location:"Sindh, Pakistan"},
+  {name:"Attiya Dawood", tags:["Poet","Writer"], generation:"senior", image:"", bio:"A celebrated Sindhi feminist poet and writer.", location:"Sindh, Pakistan"},
+  {name:"Adal Soomro", tags:["Poet","Scholar"], generation:"senior", image:"", bio:"A prominent Sindhi poet and academic known for poetry, prose and children's literature.", location:"Khairpur, Sindh"},
+  {name:"Arfana Mallah", tags:["Writer","Scholar"], generation:"senior", image:"", bio:"A Sindhi writer, academic and human rights activist.", location:"Sindh, Pakistan"},
+  {name:"Nafeesa Hoodbhoy", tags:["Writer","Scholar"], generation:"senior", image:"", bio:"A writer and women's rights activist.", location:"Sindh, Pakistan"},
+  {name:"Dr Nukhbah Taj Langah", tags:["Scholar","Writer"], generation:"senior", image:"", bio:"An academic, researcher and literary scholar.", location:"Sindh, Pakistan"},
+  {name:"Akbar Zaidi", tags:["Scholar","Writer"], generation:"senior", image:"", bio:"A renowned scholar, political economist and columnist.", location:"Karachi, Sindh"},
+  {name:"Dr Fayaz Latif", tags:["Scholar","Poet"], generation:"senior", image:"", bio:"A Sindhi scholar and poet.", location:"Sindh, Pakistan"},
+  {name:"Prof Abdul Majeed Chandio", tags:["Scholar","Writer"], generation:"senior", image:"", bio:"A professor, scholar and Sindhi literary figure.", location:"Sindh, Pakistan"},
+  {name:"Dr Parveen Moosa", tags:["Scholar","Writer"], generation:"senior", image:"", bio:"A scholar and literary figure.", location:"Sindh, Pakistan"},
+  {name:"Naseer Memon", tags:["Writer","Scholar"], generation:"senior", image:"", bio:"A Sindhi writer and columnist.", location:"Sindh, Pakistan"},
+  {name:"Fazil Jamili", tags:["Poet","Writer"], generation:"senior", image:"", bio:"A Sindhi poet and journalist.", location:"Sindh, Pakistan"},
+  {name:"Riazat Buriro", tags:["Poet","Scholar"], generation:"senior", image:"", bio:"A Sindhi poet and scholar.", location:"Sindh, Pakistan"},
+  {name:"Jami Chandio", tags:["Poet","Writer"], generation:"senior", image:"", bio:"A Sindhi poet and writer.", location:"Sindh, Pakistan"},
+  {name:"Dr Ishaq Samejo", tags:["Scholar","Poet"], generation:"senior", image:"", bio:"A Sindhi scholar, poet and academic.", location:"Jamshoro, Sindh"}
 ];
 
 const allLiteraryFigures = [
-  ...ayazMeloSpeakers,
   ...youngLiteraryFigures,
-  ...seniorClassics
+  ...seniorLiteraryFigures
 ];
 
 window.SYLF_DATA = {
-  speakers: ayazMeloSpeakers,
   young: youngLiteraryFigures,
-  senior: [...ayazMeloSpeakers, ...seniorClassics],
+  senior: seniorLiteraryFigures,
   all: allLiteraryFigures
 };
