@@ -1,487 +1,1271 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Sindh Youth Literature Festival | SYLF</title>
+<title>| SINDH YOUTH LITERATURE FESTIVALl</title>
 
-  <meta name="description" content="Sindh Youth Literature Festival — celebrating literature, culture, art, ideas and the creative voices of Sindh.">
+<meta name="description" content="Sindh Youth Literature Festival — empowering young voices, celebrating literature, culture, art and ideas.">
 
-  <meta name="theme-color" content="#17243a">
+<meta name="theme-color" content="#681b29">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css">
+<style>
+
+:root {
+  --maroon: #751f32;
+  --dark: #35131d;
+  --burgundy: #541725;
+  --gold: #c49a54;
+  --cream: #f8f4ed;
+  --white: #ffffff;
+  --text: #342b2b;
+  --muted: #777071;
+  --serif: 'Playfair Display', serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.container {
+  width: min(1180px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,.17);
+}
+
+.nav-container {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  width: 47px;
+  height: 47px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 27px;
+}
+
+.logo-text strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.logo-text small {
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  opacity: .8;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+
+.main-nav a {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,.87);
+  transition: .3s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: var(--gold);
+}
+
+.nav-cta {
+  padding: 11px 17px;
+  border: 1px solid var(--gold);
+  color: white !important;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 720px;
+  height: 95vh;
+  max-height: 850px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(35,9,18,.93), rgba(62,17,30,.76), rgba(35,9,18,.35)),
+    url("https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=2000&q=90")
+    center/cover;
+  color: white;
+}
+
+.hero-content {
+  position: relative;
+  padding-top: 100px;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(52px, 7vw, 91px);
+  line-height: 1.08;
+  font-weight: 600;
+  max-width: 850px;
+  margin-bottom: 26px;
+}
+
+.hero h1 span {
+  color: #d8b875;
+  font-style: italic;
+}
+
+.hero-content > p {
+  max-width: 560px;
+  color: rgba(255,255,255,.82);
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 35px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 25px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: #28151a;
+}
+
+.btn-primary:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255,255,255,.65);
+  color: white;
+}
+
+.btn-outline:hover {
+  background: white;
+  color: var(--dark);
+}
+
+.hero-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+  margin-top: 85px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.25);
+}
+
+.hero-bottom span {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,.8);
+}
+
+/* COMMON SECTIONS */
+
+.section {
+  padding: 105px 0;
+}
+
+.section-label {
+  color: var(--maroon);
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 55px;
+}
+
+.section-heading h2,
+.intro-content h2,
+.network-content h2 {
+  font-family: var(--serif);
+  font-size: clamp(34px, 4vw, 48px);
+  color: var(--dark);
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.section-heading p,
+.intro-content p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* INTRO */
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 75px;
+  align-items: center;
+}
+
+.intro-image {
+  position: relative;
+}
+
+.intro-image img {
+  height: 490px;
+  object-fit: cover;
+}
+
+.image-caption {
+  position: absolute;
+  bottom: -22px;
+  right: -20px;
+  background: var(--maroon);
+  color: white;
+  padding: 22px 30px;
+  font-family: var(--serif);
+  font-size: 17px;
+}
+
+.intro-content h2 {
+  margin-bottom: 25px;
+}
+
+.intro-content p {
+  margin-bottom: 18px;
+  line-height: 1.9;
+}
+
+.text-link {
+  display: inline-block;
+  color: var(--maroon);
+  font-weight: 800;
+  font-size: 13px;
+  margin-top: 15px;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 5px;
+}
+
+/* HIGHLIGHTS */
+
+.highlights-section {
+  background: #f0e9df;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.feature-card {
+  background: white;
+  padding: 35px 27px;
+  min-height: 280px;
+  border-bottom: 3px solid transparent;
+  transition: .3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 35px rgba(50,20,25,.08);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--maroon);
+  border: 1px solid #dfc9a5;
+  font-size: 24px;
+  margin-bottom: 25px;
+}
+
+.feature-card h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.card-link {
+  color: var(--maroon);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* UPCOMING */
+
+.upcoming-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  box-shadow: 0 15px 45px rgba(50,20,25,.07);
+}
+
+.upcoming-visual {
+  min-height: 350px;
+  background:
+    linear-gradient(rgba(60,15,29,.5), rgba(60,15,29,.8)),
+    url("https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1000&q=85")
+    center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.visual-symbol {
+  font-family: var(--serif);
+  font-size: 75px;
+  color: #e5c48c;
+}
+
+.visual-caption {
+  letter-spacing: 3px;
+  font-size: 10px;
+}
+
+.upcoming-content {
+  padding: 55px;
+  align-self: center;
+}
+
+.status-label {
+  color: var(--maroon);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.upcoming-content h3 {
+  font-family: var(--serif);
+  font-size: 34px;
+  color: var(--dark);
+  margin: 15px 0;
+}
+
+.upcoming-content p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+/* PERSONALITIES */
+
+.personalities-section {
+  background: var(--dark);
+  color: white;
+}
+
+.personalities-section .section-label {
+  color: var(--gold);
+}
+
+.personalities-section .section-heading h2 {
+  color: white;
+}
+
+.personalities-section .section-heading p {
+  color: rgba(255,255,255,.65);
+}
+
+.personality-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.personality-card {
+  text-align: center;
+  padding: 45px 25px;
+  border: 1px solid rgba(255,255,255,.15);
+  transition: .3s;
+}
+
+.personality-card:hover {
+  background: rgba(255,255,255,.06);
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.personality-placeholder {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 22px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 36px;
+}
+
+.personality-card h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.personality-card p {
+  color: rgba(255,255,255,.6);
+  font-size: 12px;
+}
+
+.center-button {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.btn-dark {
+  background: var(--maroon);
+  color: white;
+}
+
+.btn-dark:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+/* GALLERY */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 18px;
+}
+
+.gallery-item {
+  height: 320px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-item img {
+  height: 100%;
+  transition: .5s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, rgba(30,10,15,.8));
+}
+
+.gallery-item span {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  color: white;
+  font-family: var(--serif);
+  font-size: 23px;
+  z-index: 2;
+}
+
+/* VOLUNTEER */
+
+.volunteer-section {
+  background:
+    linear-gradient(rgba(91,22,39,.93), rgba(55,13,25,.95)),
+    url("https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1600&q=85")
+    center/cover;
+  text-align: center;
+  color: white;
+}
+
+.volunteer-section .section-label {
+  color: var(--gold);
+}
+
+.volunteer-content h2 {
+  max-width: 750px;
+  margin: 0 auto 20px;
+  font-family: var(--serif);
+  font-size: clamp(35px, 4vw, 51px);
+  line-height: 1.2;
+}
+
+.volunteer-content p {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  color: rgba(255,255,255,.75);
+  font-size: 14px;
+}
+
+.btn-light {
+  background: white;
+  color: var(--maroon);
+}
+
+/* NETWORK */
+
+.network-grid {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.network-grid p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 550px;
+  margin-bottom: 25px;
+}
+
+.network-box {
+  background: #eee5d9;
+  padding: 45px;
+  text-align: center;
+}
+
+.network-symbol {
+  color: var(--maroon);
+  font-size: 70px;
+  line-height: 1.3;
+}
+
+.network-box h3 {
+  font-family: var(--serif);
+  font-size: 27px;
+  color: var(--dark);
+}
+
+.network-box p {
+  margin: 10px auto;
+  font-size: 12px;
+}
+
+/* REGISTRATION */
+
+.registration-section {
+  background: var(--burgundy);
+  padding: 75px 0;
+  text-align: center;
+  color: white;
+}
+
+.registration-content h2 {
+  font-family: var(--serif);
+  font-size: 43px;
+  margin-bottom: 12px;
+}
+
+.registration-content p {
+  color: rgba(255,255,255,.7);
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+.site-footer {
+  background: #241016;
+  color: white;
+  padding-top: 75px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 60px;
+}
+
+.footer-about p {
+  max-width: 260px;
+  color: rgba(255,255,255,.55);
+  font-size: 12px;
+  margin-top: 22px;
+}
+
+.footer-column h3 {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 19px;
+  margin-bottom: 20px;
+}
+
+.footer-column a {
+  display: block;
+  font-size: 12px;
+  color: rgba(255,255,255,.65);
+  margin-bottom: 12px;
+  transition: .3s;
+}
+
+.footer-column a:hover {
+  color: var(--gold);
+  padding-left: 4px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding: 20px 0;
+  text-align: center;
+  color: rgba(255,255,255,.5);
+  font-size: 11px;
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 43px;
+  height: 43px;
+  border: 0;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 22px;
+  cursor: pointer;
+  display: none;
+  z-index: 90;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 88px;
+    left: 0;
+    width: 100%;
+    background: #35131d;
+    padding: 25px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+
+  .main-nav.show {
+    display: flex;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:700px) {
+
+  .hero {
+    min-height: 700px;
+    height: auto;
+  }
+
+  .hero h1 {
+    font-size: 51px;
+  }
+
+  .hero-content > p {
+    font-size: 14px;
+  }
+
+  .hero-bottom {
+    margin-top: 55px;
+    gap: 15px;
+  }
+
+  .section {
+    padding: 75px 0;
+  }
+
+  .intro-grid,
+  .upcoming-card,
+  .network-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .intro-image img {
+    height: 330px;
+  }
+
+  .image-caption {
+    right: 0;
+  }
+
+  .upcoming-content {
+    padding: 30px;
+  }
+
+  .personality-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item {
+    height: 280px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+  }
+
+  .registration-content h2 {
+    font-size: 34px;
+  }
+
+}
+
+@media(max-width:420px) {
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+}
+
+</style>
 </head>
 
 <body>
 
 <!-- HEADER -->
+
 <header class="site-header">
-  <div class="container nav-container">
+<div class="container nav-container">
 
-    <a href="index.html" class="logo">
-      <span class="logo-mark">S</span>
-      <span class="logo-text">
-        <strong>SYLF</strong>
-        <small>Sindh Youth Literature Festival</small>
-      </span>
-    </a>
+<a href="index.html" class="logo">
+<span class="logo-mark">S</span>
+<span class="logo-text">
+<strong>SYLF</strong>
+<small>Sindh Youth Literature Festival</small>
+</span>
+</a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-      ☰
-    </button>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
 
-    <nav class="main-nav" id="mainNav">
-      <a href="index.html" class="active">Home</a>
-      <a href="about.html">About</a>
-      <a href="festival.html">Festival</a>
-      <a href="programs.html">Programs</a>
-      <a href="upcoming-programs.html">Upcoming Programs</a>
-      <a href="speakers.html">Speakers</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="volunteer.html">Volunteer</a>
-      <a href="talent.html">Talent</a>
-      <a href="sponsors.html">Sponsors</a>
-      <a href="contact.html">Contact</a>
-      <a href="visitor-registration.html" class="nav-cta">Register Now</a>
-    </nav>
+<nav class="main-nav" id="mainNav">
+<a href="index.html" class="active">Home</a>
+<a href="about.html">About</a>
+<a href="festival.html">Festival</a>
+<a href="programs.html">Programs</a>
+<a href="upcoming-programs.html">Upcoming Programs</a>
+<a href="speakers.html">Speakers</a>
+<a href="gallery.html">Gallery</a>
+<a href="volunteer.html">Volunteer</a>
+<a href="talent.html">Talent</a>
+<a href="sponsors.html">Sponsors</a>
+<a href="contact.html">Contact</a>
+<a href="visitor-registration.html" class="nav-cta">Register Now</a>
+</nav>
 
-  </div>
+</div>
 </header>
 
 
-<!-- HERO SECTION -->
+<!-- HERO -->
+
 <section class="hero">
-  <div class="hero-overlay"></div>
+<div class="container hero-content">
 
-  <div class="container hero-content">
+<span class="eyebrow">LITERATURE • CULTURE • ART • IDEAS</span>
 
-    <span class="eyebrow">LITERATURE • CULTURE • ART • IDEAS</span>
+<h1>
+Where Stories<br>
+<span>Bring Us Together.</span>
+</h1>
 
-    <h1>
-      Where Stories<br>
-      <span>Bring Us Together</span>
-    </h1>
+<p>
+A celebration of imagination, knowledge and cultural identity.
+Discover the voices shaping Sindh's literary and creative future.
+</p>
 
-    <p>
-      Celebrating the voices, imagination and creative spirit
-      of Sindh through literature, culture, art and ideas.
-    </p>
+<div class="hero-buttons">
+<a href="visitor-registration.html" class="btn btn-primary">Register as Visitor →</a>
+<a href="about.html" class="btn btn-outline">Discover SYLF</a>
+</div>
 
-    <div class="hero-buttons">
-      <a href="visitor-registration.html" class="btn btn-primary">
-        Register as Visitor
-      </a>
+<div class="hero-bottom">
+<span>✦ Celebrating Literature</span>
+<span>✦ Empowering Young Voices</span>
+<span>✦ Connecting Communities</span>
+</div>
 
-      <a href="volunteer.html" class="btn btn-outline">
-        Become a Volunteer
-      </a>
-    </div>
-
-    <div class="hero-bottom">
-      <span>Celebrating Literature</span>
-      <span>Promoting Young Voices</span>
-      <span>Connecting Communities</span>
-    </div>
-
-  </div>
+</div>
 </section>
 
 
 <!-- INTRODUCTION -->
-<section class="section intro-section">
-  <div class="container intro-grid">
 
-    <div class="intro-image">
-      <img
-        src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85"
-        alt="Literature and writing"
-        loading="lazy"
-      >
-      <div class="image-caption">
-        <span>Words create possibilities</span>
-      </div>
-    </div>
+<section class="section">
+<div class="container intro-grid">
 
-    <div class="intro-content">
-      <span class="section-label">WELCOME TO SYLF</span>
+<div class="intro-image">
+<img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85" alt="Literary creativity">
+<div class="image-caption">A world shaped by words.</div>
+</div>
 
-      <h2>A Platform for Ideas & Expression</h2>
+<div class="intro-content">
 
-      <p>
-        Sindh Youth Literature Festival is a platform dedicated
-        to literature, intellectual dialogue, cultural expression
-        and creative exploration.
-      </p>
+<span class="section-label">WELCOME TO SYLF</span>
 
-      <p>
-        It brings together writers, poets, artists, students,
-        thinkers and young people to celebrate knowledge,
-        creativity and the cultural richness of Sindh.
-      </p>
+<h2>Where Literature Meets the Future.</h2>
 
-      <a href="about.html" class="text-link">
-        Discover Our Story →
-      </a>
-    </div>
+<p>
+Sindh Youth Literature Festival is a platform dedicated to youth development, literature, intellectual dialogue and cultural expression.
+</p>
 
-  </div>
+<p>
+We bring together emerging writers, established poets, artists, students and thinkers to create opportunities for learning, creativity and meaningful conversations.
+</p>
+
+<p>
+Our vision is to empower the next generation while preserving the literary and cultural heritage of Sindh.
+</p>
+
+<a href="about.html" class="text-link">Discover Our Story →</a>
+
+</div>
+</div>
 </section>
 
 
-<!-- FESTIVAL HIGHLIGHTS -->
+<!-- EXPLORE -->
+
 <section class="section highlights-section">
-  <div class="container">
+<div class="container">
 
-    <div class="section-heading">
-      <span class="section-label">EXPLORE SYLF</span>
-      <h2>Discover the Festival</h2>
-      <p>
-        Explore the different dimensions of literature,
-        learning, creativity and cultural expression.
-      </p>
-    </div>
+<div class="section-heading">
+<span class="section-label">EXPLORE SYLF</span>
+<h2>Discover Our World</h2>
+<p>Explore the many dimensions of creativity, knowledge and cultural expression.</p>
+</div>
 
-    <div class="card-grid">
+<div class="card-grid">
 
-      <a href="festival.html" class="feature-card">
-        <div class="feature-icon">✦</div>
-        <h3>The Festival</h3>
-        <p>
-          Discover the vision, purpose and spirit
-          of Sindh Youth Literature Festival.
-        </p>
-        <span class="card-link">Explore Festival →</span>
-      </a>
+<a href="festival.html" class="feature-card">
+<div class="feature-icon">✦</div>
+<h3>The Festival</h3>
+<p>Discover our vision, mission and the spirit behind SYLF.</p>
+<span class="card-link">Explore Festival →</span>
+</a>
 
-      <a href="programs.html" class="feature-card">
-        <div class="feature-icon">◈</div>
-        <h3>Programs & Sessions</h3>
-        <p>
-          Explore literary discussions, creative sessions,
-          cultural activities and conversations.
-        </p>
-        <span class="card-link">Explore Programs →</span>
-      </a>
+<a href="programs.html" class="feature-card">
+<div class="feature-icon">◈</div>
+<h3>Programs & Sessions</h3>
+<p>Literary discussions, workshops, cultural activities and ideas.</p>
+<span class="card-link">Explore Programs →</span>
+</a>
 
-      <a href="speakers.html" class="feature-card">
-        <div class="feature-icon">✍</div>
-        <h3>Writers & Speakers</h3>
-        <p>
-          Meet literary personalities, intellectuals,
-          poets and inspiring voices.
-        </p>
-        <span class="card-link">Meet Speakers →</span>
-      </a>
+<a href="speakers.html" class="feature-card">
+<div class="feature-icon">✍</div>
+<h3>Writers & Speakers</h3>
+<p>Meet distinguished literary personalities and inspiring voices.</p>
+<span class="card-link">Meet Personalities →</span>
+</a>
 
-      <a href="talent.html" class="feature-card">
-        <div class="feature-icon">✧</div>
-        <h3>Youth Talent</h3>
-        <p>
-          A space for young writers, artists,
-          performers and creative minds.
-        </p>
-        <span class="card-link">Explore Talent →</span>
-      </a>
+<a href="talent.html" class="feature-card">
+<div class="feature-icon">✧</div>
+<h3>Young Voices</h3>
+<p>Discover emerging writers, poets, artists and young creators.</p>
+<span class="card-link">Explore Young Talent →</span>
+</a>
 
-    </div>
-
-  </div>
+</div>
+</div>
 </section>
 
 
-<!-- UPCOMING PROGRAMS -->
-<section class="section upcoming-section">
-  <div class="container">
+<!-- UPCOMING -->
 
-    <div class="section-heading">
-      <span class="section-label">WHAT'S NEXT</span>
-      <h2>Upcoming Programs</h2>
-      <p>
-        Stay connected with upcoming literary,
-        educational and cultural activities.
-      </p>
-    </div>
+<section class="section">
+<div class="container">
 
-    <div class="upcoming-card">
+<div class="section-heading">
+<span class="section-label">WHAT'S HAPPENING</span>
+<h2>Programs & Opportunities</h2>
+<p>Stay connected with literary activities, educational opportunities and upcoming events.</p>
+</div>
 
-      <div class="upcoming-visual">
-        <span class="visual-symbol">SYLF</span>
-        <span class="visual-caption">Literature • Culture • Ideas</span>
-      </div>
+<div class="upcoming-card">
 
-      <div class="upcoming-content">
-        <span class="status-label">PROGRAMS & EVENTS</span>
+<div class="upcoming-visual">
+<span class="visual-symbol">SYLF</span>
+<span class="visual-caption">LITERATURE • CULTURE • IDEAS</span>
+</div>
 
-        <h3>Explore What's Coming Next</h3>
+<div class="upcoming-content">
+<span class="status-label">DISCOVER • PARTICIPATE • CONNECT</span>
+<h3>Ideas Deserve a Platform.</h3>
+<p>
+Explore upcoming programs, creative opportunities, literary gatherings and activities designed to connect people through knowledge and culture.
+</p>
+<a href="upcoming-programs.html" class="btn btn-primary">Explore Programs →</a>
+</div>
 
-        <p>
-          Discover upcoming sessions, festival activities,
-          literary gatherings and opportunities to participate.
-        </p>
-
-        <a href="upcoming-programs.html" class="btn btn-primary">
-          View Upcoming Programs
-        </a>
-      </div>
-
-    </div>
-
-  </div>
+</div>
+</div>
 </section>
 
 
-<!-- LITERARY PERSONALITIES -->
+<!-- PERSONALITIES -->
+
 <section class="section personalities-section">
-  <div class="container">
+<div class="container">
 
-    <div class="section-heading">
-      <span class="section-label">VOICES OF LITERATURE</span>
-      <h2>Literary Personalities</h2>
-      <p>
-        Discover the writers, poets, thinkers and cultural
-        personalities connected with the literary world of Sindh.
-      </p>
-    </div>
+<div class="section-heading">
+<span class="section-label">VOICES OF SINDH</span>
+<h2>Literary Personalities</h2>
+<p>Celebrating the people whose words, ideas and contributions shape our literary landscape.</p>
+</div>
 
-    <div class="personality-grid">
+<div class="personality-grid">
 
-      <div class="personality-card">
-        <div class="personality-placeholder">S</div>
-        <h3>Writers</h3>
-        <p>Voices that shape literature and thought.</p>
-      </div>
+<a href="speakers.html" class="personality-card">
+<div class="personality-placeholder">W</div>
+<h3>Writers</h3>
+<p>Stories, ideas and creative expressions.</p>
+</a>
 
-      <div class="personality-card">
-        <div class="personality-placeholder">P</div>
-        <h3>Poets</h3>
-        <p>Expressions of imagination and emotion.</p>
-      </div>
+<a href="speakers.html" class="personality-card">
+<div class="personality-placeholder">P</div>
+<h3>Poets</h3>
+<p>Voices of emotion, imagination and identity.</p>
+</a>
 
-      <div class="personality-card">
-        <div class="personality-placeholder">T</div>
-        <h3>Thinkers</h3>
-        <p>Ideas that inspire meaningful conversations.</p>
-      </div>
+<a href="speakers.html" class="personality-card">
+<div class="personality-placeholder">T</div>
+<h3>Thinkers</h3>
+<p>Ideas that inspire awareness and change.</p>
+</a>
 
-    </div>
+</div>
 
-    <div class="center-button">
-      <a href="speakers.html" class="btn btn-dark">
-        Explore Speakers & Personalities
-      </a>
-    </div>
+<div class="center-button">
+<a href="speakers.html" class="btn btn-primary">Explore All Personalities →</a>
+</div>
 
-  </div>
+</div>
 </section>
 
 
-<!-- GALLERY PREVIEW -->
-<section class="section gallery-section">
-  <div class="container">
+<!-- GALLERY -->
 
-    <div class="section-heading">
-      <span class="section-label">MOMENTS & MEMORIES</span>
-      <h2>Festival Gallery</h2>
-      <p>
-        Explore moments of literature, culture,
-        creativity and community.
-      </p>
-    </div>
+<section class="section">
+<div class="container">
 
-    <div class="gallery-grid">
+<div class="section-heading">
+<span class="section-label">MOMENTS & MEMORIES</span>
+<h2>Stories Beyond Words.</h2>
+<p>Explore the moments that bring literature, creativity and community together.</p>
+</div>
 
-      <a href="gallery.html" class="gallery-item gallery-one">
-        <img
-          src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=85"
-          alt="Literary discussion"
-          loading="lazy"
-        >
-        <span>Literature</span>
-      </a>
+<div class="gallery-grid">
 
-      <a href="gallery.html" class="gallery-item gallery-two">
-        <img
-          src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85"
-          alt="Cultural performance"
-          loading="lazy"
-        >
-        <span>Culture</span>
-      </a>
+<a href="gallery.html" class="gallery-item">
+<img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=85" alt="Literary gathering">
+<span>Literature</span>
+</a>
 
-      <a href="gallery.html" class="gallery-item gallery-three">
-        <img
-          src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85"
-          alt="Creative learning"
-          loading="lazy"
-        >
-        <span>Creativity</span>
-      </a>
+<a href="gallery.html" class="gallery-item">
+<img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85" alt="Cultural performance">
+<span>Culture</span>
+</a>
 
-    </div>
+<a href="gallery.html" class="gallery-item">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Creative learning">
+<span>Creativity</span>
+</a>
 
-    <div class="center-button">
-      <a href="gallery.html" class="btn btn-dark">
-        View Full Gallery
-      </a>
-    </div>
+</div>
 
-  </div>
+<div class="center-button">
+<a href="gallery.html" class="btn btn-dark">View Full Gallery →</a>
+</div>
+
+</div>
 </section>
 
 
-<!-- VOLUNTEER CTA -->
+<!-- VOLUNTEER -->
+
 <section class="section volunteer-section">
-  <div class="container volunteer-content">
+<div class="container volunteer-content">
 
-    <span class="section-label">BE PART OF THE MOVEMENT</span>
+<span class="section-label">BE PART OF SOMETHING MEANINGFUL</span>
 
-    <h2>Make a Difference Through Your Contribution</h2>
+<h2>Your Ideas. Your Energy. Your Contribution.</h2>
 
-    <p>
-      Become part of a creative community.
-      Contribute your time, skills and passion
-      to literature, culture and youth development.
-    </p>
+<p>
+Become part of a community that believes in creativity, knowledge, cultural identity and the power of young people.
+</p>
 
-    <div class="hero-buttons">
-      <a href="volunteer.html" class="btn btn-light">
-        Join as Volunteer
-      </a>
+<div class="hero-buttons" style="justify-content:center">
+<a href="volunteer.html" class="btn btn-primary">Become a Volunteer →</a>
+<a href="talent.html" class="btn btn-outline">Showcase Your Talent</a>
+</div>
 
-      <a href="talent.html" class="btn btn-outline">
-        Showcase Your Talent
-      </a>
-    </div>
-
-  </div>
+</div>
 </section>
 
 
-<!-- NETWORK CTA -->
-<section class="section network-section">
-  <div class="container network-grid">
+<!-- NETWORK -->
 
-    <div>
-      <span class="section-label">CONNECT WITH US</span>
-      <h2>Build a Stronger Literary Network</h2>
+<section class="section">
+<div class="container network-grid">
 
-      <p>
-        Connect with writers, readers, students,
-        artists and cultural contributors across Sindh.
-        Become part of a growing literary community.
-      </p>
+<div>
+<span class="section-label">CONNECT WITH SINDH</span>
+<h2 class="network-content h2">One Network. Thousands of Possibilities.</h2>
 
-      <a href="network.html" class="btn btn-primary">
-        Explore Our Network
-      </a>
-    </div>
+<p>
+Connect with writers, readers, students, artists and cultural contributors across Sindh. Build relationships, exchange ideas and become part of a growing literary community.
+</p>
 
-    <div class="network-box">
-      <div class="network-symbol">∞</div>
-      <h3>One Community</h3>
-      <p>Many voices. Shared ideas. A stronger future.</p>
-      <a href="join-network.html" class="text-link">
-        Join the Network →
-      </a>
-    </div>
+<a href="network.html" class="btn btn-primary">Explore Our Network →</a>
+</div>
 
-  </div>
+<div class="network-box">
+<div class="network-symbol">∞</div>
+<h3>One Community</h3>
+<p>Many voices. Shared ideas. A stronger future.</p>
+<a href="join-network.html" class="text-link">Join the Network →</a>
+</div>
+
+</div>
 </section>
 
 
-<!-- REGISTRATION CTA -->
+<!-- REGISTRATION -->
+
 <section class="registration-section">
-  <div class="container registration-content">
+<div class="container registration-content">
 
-    <h2>Your Voice Belongs Here.</h2>
+<h2>Your Voice Belongs Here.</h2>
 
-    <p>
-      Register and become part of a platform
-      that celebrates ideas, creativity and culture.
-    </p>
+<p>Be part of a movement that celebrates literature, creativity and the future of Sindh.</p>
 
-    <a href="visitor-registration.html" class="btn btn-primary">
-      Register as Visitor
-    </a>
+<a href="visitor-registration.html" class="btn btn-primary">Register as Visitor →</a>
 
-  </div>
+</div>
 </section>
 
 
 <!-- FOOTER -->
+
 <footer class="site-footer">
+<div class="container footer-grid">
 
-  <div class="container footer-grid">
+<div class="footer-about">
 
-    <div class="footer-about">
-      <a href="index.html" class="logo footer-logo">
-        <span class="logo-mark">S</span>
-        <span class="logo-text">
-          <strong>SYLF</strong>
-          <small>Sindh Youth Literature Festival</small>
-        </span>
-      </a>
+<a href="index.html" class="logo">
+<span class="logo-mark">S</span>
+<span class="logo-text">
+<strong>SYLF</strong>
+<small>Sindh Youth Literature Festival</small>
+</span>
+</a>
 
-      <p>
-        Celebrating literature, culture, art,
-        ideas and the creative voices of Sindh.
-      </p>
-    </div>
+<p>
+Empowering young voices, celebrating literary heritage and connecting communities through literature, culture, art and ideas.
+</p>
 
+</div>
 
-    <div class="footer-column">
-      <h3>Explore</h3>
-      <a href="about.html">About Us</a>
-      <a href="festival.html">The Festival</a>
-      <a href="programs.html">Programs</a>
-      <a href="upcoming-programs.html">Upcoming Programs</a>
-      <a href="speakers.html">Speakers</a>
-      <a href="gallery.html">Gallery</a>
-    </div>
+<div class="footer-column">
+<h3>Explore</h3>
+<a href="about.html">About Us</a>
+<a href="festival.html">The Festival</a>
+<a href="programs.html">Programs</a>
+<a href="upcoming-programs.html">Upcoming Programs</a>
+<a href="speakers.html">Speakers</a>
+<a href="gallery.html">Gallery</a>
+</div>
 
+<div class="footer-column">
+<h3>Get Involved</h3>
+<a href="visitor-registration.html">Visitor Registration</a>
+<a href="volunteer.html">Volunteer</a>
+<a href="talent.html">Youth Talent</a>
+<a href="network.html">Provincial Network</a>
+<a href="join-network.html">Join Network</a>
+<a href="sponsors.html">Sponsors</a>
+</div>
 
-    <div class="footer-column">
-      <h3>Get Involved</h3>
-      <a href="visitor-registration.html">Visitor Registration</a>
-      <a href="volunteer.html">Volunteer</a>
-      <a href="talent.html">Youth Talent</a>
-      <a href="network.html">Provincial Network</a>
-      <a href="join-network.html">Join Network</a>
-      <a href="sponsors.html">Sponsors</a>
-    </div>
+<div class="footer-column">
+<h3>Information</h3>
+<a href="contact.html">Contact Us</a>
+<a href="about.html">Our Mission</a>
+<a href="festival.html">Festival Information</a>
+</div>
 
+</div>
 
-    <div class="footer-column">
-      <h3>Information</h3>
-      <a href="contact.html">Contact Us</a>
-      <a href="about.html">Our Mission</a>
-      <a href="festival.html">Festival Information</a>
-    </div>
-
-  </div>
-
-
-  <div class="footer-bottom">
-    <div class="container">
-      <p>
-        © <span id="currentYear"></span>
-        Sindh Youth Literature Festival. All Rights Reserved.
-      </p>
-    </div>
-  </div>
+<div class="footer-bottom">
+<div class="container">
+<p>© <span id="currentYear"></span> Sindh Youth Literature Festival. All Rights Reserved.</p>
+</div>
+</div>
 
 </footer>
 
 
 <button id="backToTop" aria-label="Back to top">↑</button>
 
-<script src="script.js"></script>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", function() {
+  mainNav.classList.toggle("show");
+});
+
+document.querySelectorAll(".main-nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("show");
+  });
+});
+
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function() {
+  backToTop.style.display = window.scrollY > 400 ? "block" : "none";
+});
+
+backToTop.addEventListener("click", function() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+</script>
 
 </body>
 </html>
