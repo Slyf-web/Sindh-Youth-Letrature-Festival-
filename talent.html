@@ -1,478 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Young Literary Voices | SYLF</title>
+  <title>Young Voices | SYLF</title>
 
-<link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Discover emerging Sindhi poets, young writers, student authors and literary talent through SYLF Young Voices.">
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 
-<style>
-.young-hero {
-  background: linear-gradient(120deg,#210b10,#941f2b);
-  color:white;
-  text-align:center;
-  padding:100px 20px;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-.young-hero h1 {
-  font:800 clamp(40px,7vw,75px) 'Playfair Display';
-  margin:20px 0;
-}
-
-.young-hero h1 span {
-  color:#d6ad65;
-}
-
-.young-hero p {
-  max-width:700px;
-  margin:auto;
-  line-height:1.9;
-  color:#eee;
-}
-
-.young-section {
-  padding:75px 6%;
-}
-
-.young-heading {
-  text-align:center;
-  max-width:750px;
-  margin:0 auto 45px;
-}
-
-.young-heading h2 {
-  font:700 clamp(30px,5vw,48px) 'Playfair Display';
-  color:#5d101b;
-  margin-bottom:15px;
-}
-
-.young-heading p {
-  color:#777;
-  line-height:1.8;
-}
-
-.young-categories {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:20px;
-}
-
-.young-card {
-  padding:30px;
-  background:white;
-  border-bottom:4px solid #941f2b;
-  box-shadow:0 5px 20px #0000000b;
-}
-
-.young-card h3 {
-  color:#5d101b;
-  margin:15px 0;
-}
-
-.young-card p {
-  font-size:14px;
-  line-height:1.8;
-  color:#777;
-}
-
-.young-icon {
-  font-size:35px;
-}
-
-.join-section {
-  background:#f8f3eb;
-}
-
-.join-form {
-  max-width:850px;
-  margin:auto;
-  background:white;
-  padding:35px;
-  border-radius:12px;
-  box-shadow:0 5px 25px #0000000b;
-}
-
-.form-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px;
-}
-
-.form-group {
-  margin-bottom:20px;
-}
-
-.form-group.full {
-  grid-column:1/-1;
-}
-
-.form-group label {
-  display:block;
-  font-size:13px;
-  font-weight:700;
-  margin-bottom:9px;
-  color:#5d101b;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width:100%;
-  padding:14px;
-  border:1px solid #ddd;
-  border-radius:6px;
-  font:inherit;
-  font-size:14px;
-}
-
-.form-group textarea {
-  min-height:120px;
-  resize:vertical;
-}
-
-.submit-btn {
-  border:none;
-  background:#941f2b;
-  color:white;
-  padding:16px 28px;
-  font-weight:800;
-  cursor:pointer;
-  width:100%;
-}
-
-.submit-btn:hover {
-  background:#5d101b;
-}
-
-.form-notice {
-  margin-top:15px;
-  font-size:13px;
-  color:#777;
-  line-height:1.7;
-}
-
-@media(max-width:600px) {
-  .form-grid {
-    grid-template-columns:1fr;
-  }
-
-  .form-group.full {
-    grid-column:auto;
-  }
-
-  .join-form {
-    padding:22px;
-  }
-}
-</style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
 <header class="site-header">
-  <div class="container nav-container">
+  <div class="container nav-wrapper">
 
-    <a href="index.html" class="logo">
-      <span class="logo-mark">SYLF</span>
-      <span class="logo-text">
-        <strong>Sindh Youth</strong>
-        <small>Literature Festival</small>
-      </span>
-    </a>
+    <a href="index.html" class="logo">SYLF<span>.</span></a>
 
-    <button class="menu-toggle" id="menuToggle">☰</button>
-
-    <nav class="main-nav" id="mainNav">
+    <nav class="main-nav">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="speakers.html">Literature</a>
+      <a href="festival.html">Festival</a>
       <a href="programs.html">Programs</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="talent.html">Young Talent</a>
-      <a href="volunteer.html">Volunteer</a>
+      <a href="speakers.html">Literature</a>
+      <a href="talent.html" class="active">Young Voices</a>
       <a href="contact.html">Contact</a>
     </nav>
-
-    <a href="visitor-registration.html" class="nav-button">
-      Register Now
-    </a>
 
   </div>
 </header>
 
 <main>
 
-<section class="young-hero">
+  <!-- HERO -->
 
-  <span class="section-label">THE NEXT GENERATION</span>
+  <section class="voices-hero">
+    <div class="container">
 
-  <h1>
-    Young Voices.<br>
-    <span>New Possibilities.</span>
-  </h1>
+      <span class="eyebrow">THE NEXT GENERATION OF LITERATURE</span>
 
-  <p>
-    A dedicated platform for emerging poets, young writers,
-    storytellers, researchers and creative minds from every
-    district of Sindh.
-  </p>
+      <h1>
+        Young Voices.<br>
+        <span>Unlimited Possibilities.</span>
+      </h1>
 
-  <div style="margin-top:30px">
-    <a href="#join" class="btn btn-primary">
-      Share Your Talent
-    </a>
-  </div>
-
-</section>
-
-
-<section class="young-section">
-
-  <div class="young-heading">
-    <h2>Every Voice Deserves a Platform</h2>
-
-    <p>
-      SYLF believes that the future of Sindh's literature
-      belongs to a new generation of creative thinkers.
-    </p>
-  </div>
-
-  <div class="young-categories">
-
-    <div class="young-card">
-      <div class="young-icon">✍️</div>
-      <h3>Young Poets</h3>
       <p>
-        Sindhi, Urdu, English and other language poets
-        sharing their creative expressions.
+        Discover young poets, emerging writers, student authors
+        and creative minds shaping the future of Sindhi literature.
       </p>
+
+      <a href="#discover" class="voices-button">
+        Discover Young Talent →
+      </a>
+
+    </div>
+  </section>
+
+
+  <!-- INTRODUCTION -->
+
+  <section class="section-padding voices-intro">
+
+    <div class="container voices-grid">
+
+      <div>
+        <span class="section-label">OUR YOUTH PLATFORM</span>
+
+        <h2>A Space Where Young Talent Gets Recognized.</h2>
+      </div>
+
+      <div>
+
+        <p>
+          Young Voices is a dedicated literary platform of SYLF
+          designed to recognize, document and encourage emerging
+          literary talent across Sindh.
+        </p>
+
+        <p>
+          We believe that young poets, writers, researchers
+          and students deserve opportunities to present their
+          creativity and connect with wider literary communities.
+        </p>
+
+        <p>
+          Our objective is to build a growing digital space
+          where the next generation of Sindhi literature
+          can be discovered and celebrated.
+        </p>
+
+      </div>
+
     </div>
 
-    <div class="young-card">
-      <div class="young-icon">📚</div>
-      <h3>Emerging Writers</h3>
-      <p>
-        Short story writers, essayists, novelists
-        and creative writers.
-      </p>
+  </section>
+
+
+  <!-- CATEGORIES -->
+
+  <section class="section-padding voices-categories">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <span class="section-label">EXPLORE DIFFERENT TALENTS</span>
+
+        <h2>Discover Young Creators</h2>
+
+        <p>
+          Different creative expressions.
+          One generation of emerging voices.
+        </p>
+
+      </div>
+
+      <div class="voices-category-grid">
+
+        <article class="voices-category-card">
+          <span>01</span>
+          <h3>Young Poets</h3>
+          <p>
+            Emerging poetic voices expressing ideas,
+            emotions and contemporary experiences.
+          </p>
+        </article>
+
+        <article class="voices-category-card">
+          <span>02</span>
+          <h3>Emerging Writers</h3>
+          <p>
+            Young creative writers exploring prose,
+            essays, storytelling and fiction.
+          </p>
+        </article>
+
+        <article class="voices-category-card">
+          <span>03</span>
+          <h3>Student Authors</h3>
+          <p>
+            Students contributing to literature,
+            reading culture and creative writing.
+          </p>
+        </article>
+
+        <article class="voices-category-card">
+          <span>04</span>
+          <h3>Young Researchers</h3>
+          <p>
+            Emerging researchers exploring Sindhi
+            language, history and literature.
+          </p>
+        </article>
+
+        <article class="voices-category-card">
+          <span>05</span>
+          <h3>Young Fiction Writers</h3>
+          <p>
+            New storytellers developing creative
+            narratives and literary imagination.
+          </p>
+        </article>
+
+        <article class="voices-category-card special-card">
+          <span>06</span>
+          <h3>Special Young Poet Literature</h3>
+          <p>
+            A dedicated space highlighting distinctive
+            literary contributions by young poets.
+          </p>
+        </article>
+
+      </div>
+
     </div>
 
-    <div class="young-card">
-      <div class="young-icon">🔬</div>
-      <h3>Young Researchers</h3>
-      <p>
-        Students and researchers working on literature,
-        language, history and culture.
-      </p>
-    </div>
-
-    <div class="young-card">
-      <div class="young-icon">🎭</div>
-      <h3>Creative Artists</h3>
-      <p>
-        Young performers, storytellers, theatre artists
-        and cultural contributors.
-      </p>
-    </div>
-
-  </div>
-
-</section>
+  </section>
 
 
-<section class="young-section join-section" id="join">
+  <!-- TALENT DIRECTORY -->
 
-  <div class="young-heading">
+  <section class="section-padding talent-directory" id="discover">
 
-    <span class="section-label">BECOME PART OF SYLF</span>
+    <div class="container">
 
-    <h2>Introduce Your Literary Voice</h2>
+      <div class="section-heading">
 
-    <p>
-      Young writers and emerging poets from across Sindh
-      are invited to introduce their work and literary journey.
-    </p>
+        <span class="section-label">THE YOUNG LITERARY COMMUNITY</span>
 
-  </div>
+        <h2>Young Literary Directory</h2>
 
-  <form class="join-form" id="talentForm">
+        <p>
+          Explore emerging literary talent and discover
+          the next generation of Sindhi writers and poets.
+        </p>
 
-    <div class="form-grid">
-
-      <div class="form-group">
-        <label>Full Name *</label>
-        <input type="text" name="name" required>
       </div>
 
-      <div class="form-group">
-        <label>Father's Name</label>
-        <input type="text" name="father_name">
-      </div>
+      <!-- SEARCH -->
 
-      <div class="form-group">
-        <label>Contact Number *</label>
-        <input type="tel" name="phone" required>
-      </div>
+      <div class="talent-search">
 
-      <div class="form-group">
-        <label>Email Address</label>
-        <input type="email" name="email">
-      </div>
+        <input
+          type="search"
+          id="talentSearch"
+          placeholder="Search by name, city or literary field..."
+          aria-label="Search young literary talent"
+        >
 
-      <div class="form-group">
-        <label>District *</label>
-        <input type="text" name="district" required>
-      </div>
+        <select id="talentCategory" aria-label="Filter by category">
 
-      <div class="form-group">
-        <label>Tehsil / City</label>
-        <input type="text" name="city">
-      </div>
+          <option value="all">All Categories</option>
 
-      <div class="form-group">
-        <label>Age *</label>
-        <input type="number" name="age" min="10" max="100" required>
-      </div>
+          <option value="poet">Young Poets</option>
 
-      <div class="form-group">
-        <label>Gender</label>
-        <select name="gender">
-          <option value="">Select</option>
-          <option>Male</option>
-          <option>Female</option>
-          <option>Prefer not to say</option>
+          <option value="writer">Emerging Writers</option>
+
+          <option value="student">Student Authors</option>
+
+          <option value="researcher">Young Researchers</option>
+
+          <option value="fiction">Fiction Writers</option>
+
+          <option value="special">Special Young Poet Literature</option>
+
         </select>
-      </div>
 
-      <div class="form-group">
-        <label>Primary Language *</label>
-        <select name="language" required>
-          <option value="">Select Language</option>
-          <option>Sindhi</option>
-          <option>Urdu</option>
-          <option>English</option>
-          <option>Seraiki</option>
-          <option>Balochi</option>
-          <option>Other</option>
+        <select id="talentRegion" aria-label="Filter by region">
+
+          <option value="all">All Regions</option>
+
+          <option value="sindh">Sindh</option>
+
+          <option value="punjab">Punjab</option>
+
+          <option value="kpk">Khyber Pakhtunkhwa</option>
+
+          <option value="balochistan">Balochistan</option>
+
         </select>
+
       </div>
 
-      <div class="form-group">
-        <label>Literary Category *</label>
-        <select name="category" required>
-          <option value="">Select Category</option>
-          <option>Poetry</option>
-          <option>Short Stories</option>
-          <option>Novel Writing</option>
-          <option>Essay Writing</option>
-          <option>Research</option>
-          <option>Translation</option>
-          <option>Creative Writing</option>
-          <option>Other</option>
-        </select>
+
+      <!-- DIRECTORY RESULTS -->
+
+      <div id="talentResults" class="talent-results">
+
+        <div class="talent-empty">
+
+          <span>✦</span>
+
+          <h3>Young Voices Are Growing</h3>
+
+          <p>
+            Our literary directory will feature verified
+            profiles of young poets, writers and emerging
+            literary contributors.
+          </p>
+
+        </div>
+
       </div>
 
-      <div class="form-group full">
-        <label>Literary Introduction *</label>
-        <textarea name="introduction"
-          placeholder="Introduce yourself and your literary journey..."
-          required></textarea>
+      <p class="directory-note">
+        Literary profiles will be added from verified
+        contributor records. No fictional profiles are displayed.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- WHY YOUTH MATTERS -->
+
+  <section class="section-padding youth-impact">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <span class="section-label">WHY YOUNG VOICES MATTER</span>
+
+        <h2>Investing in the Future of Literature</h2>
+
       </div>
 
-      <div class="form-group full">
-        <label>Published Work / Literary Achievements</label>
-        <textarea name="achievements"
-          placeholder="Mention your books, publications, awards or achievements..."></textarea>
-      </div>
+      <div class="impact-grid">
 
-      <div class="form-group full">
-        <label>Sample of Your Writing</label>
-        <textarea name="sample"
-          placeholder="Share a short sample of your poetry or writing..."></textarea>
-      </div>
+        <article>
+          <h3>Recognition</h3>
+          <p>
+            Giving emerging literary contributors
+            visibility and recognition.
+          </p>
+        </article>
 
-      <div class="form-group full">
-        <label>
-          Profile Photograph (To be enabled in the next stage)
-        </label>
-        <input type="text" disabled value="Photo upload will be available after backend integration">
+        <article>
+          <h3>Opportunities</h3>
+          <p>
+            Connecting young talent with literary
+            platforms and creative opportunities.
+          </p>
+        </article>
+
+        <article>
+          <h3>Development</h3>
+          <p>
+            Encouraging reading, writing,
+            research and intellectual growth.
+          </p>
+        </article>
+
+        <article>
+          <h3>Representation</h3>
+          <p>
+            Bringing diverse young voices
+            from different regions into focus.
+          </p>
+        </article>
+
       </div>
 
     </div>
 
-    <button type="submit" class="submit-btn">
-      SUBMISSION SYSTEM COMING SOON
-    </button>
+  </section>
 
-    <p class="form-notice">
-      This is the initial application interface. Your information
-      will not be submitted or stored until the secure SYLF
-      database integration is completed.
-    </p>
 
-  </form>
+  <!-- SUBMISSION -->
 
-</section>
+  <section class="section-padding talent-submission">
 
-<section class="young-section">
+    <div class="container submission-grid">
 
-  <div class="young-heading">
+      <div>
 
-    <span class="section-label">OUR VISION</span>
+        <span class="section-label">YOUR VOICE MATTERS</span>
 
-    <h2>Literature Has No Boundaries</h2>
+        <h2>Are You a Young Poet or Writer?</h2>
 
-    <p>
-      From Karachi to Kashmore, from Tharparkar to Jacobabad,
-      every district has stories, voices and creative minds
-      waiting to be discovered.
-    </p>
+      </div>
 
-  </div>
+      <div>
 
-</section>
+        <p>
+          Have you written poetry, stories, essays or
+          literary research? SYLF aims to create space
+          for emerging contributors to share their work
+          and become part of a growing literary community.
+        </p>
+
+        <a href="contact.html" class="voices-button">
+          Connect With SYLF →
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CLOSING -->
+
+  <section class="voices-closing">
+
+    <div class="container">
+
+      <span class="eyebrow">THE FUTURE BELONGS TO NEW VOICES</span>
+
+      <h2>
+        Let Young Voices<br>
+        Shape Tomorrow.
+      </h2>
+
+      <p>
+        Empowering a generation to write, think,
+        create and inspire.
+      </p>
+
+      <a href="programs.html" class="voices-button light-voices-button">
+        Explore Youth Programs →
+      </a>
+
+    </div>
+
+  </section>
 
 </main>
 
+
 <footer class="site-footer">
 
-  <div class="container footer-grid">
+  <div class="container">
 
-    <div class="footer-brand">
-      <h3>Sindh Youth Literature Festival</h3>
-      <p>
-        Celebrating literature, culture, art and
-        emerging voices of Sindh.
-      </p>
-    </div>
+    <a href="index.html" class="logo">SYLF<span>.</span></a>
 
-    <div class="footer-links">
-      <h3>Explore</h3>
-      <a href="about.html">About</a>
-      <a href="speakers.html">Literature</a>
-      <a href="programs.html">Programs</a>
-      <a href="gallery.html">Gallery</a>
-    </div>
+    <p>Empowering Young Voices, Preserving Literary Heritage.</p>
 
-    <div class="footer-links">
-      <h3>Participate</h3>
-      <a href="talent.html">Young Talent</a>
-      <a href="volunteer.html">Volunteer</a>
-      <a href="visitor-registration.html">Registration</a>
-      <a href="contact.html">Contact</a>
-    </div>
+    <p>© 2026 SYLF. All Rights Reserved.</p>
 
-  </div>
-
-  <div class="footer-bottom">
-    <div class="container">
-      © <span id="currentYear"></span> Sindh Youth Literature Festival.
-      All rights reserved.
-    </div>
   </div>
 
 </footer>
