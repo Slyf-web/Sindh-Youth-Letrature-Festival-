@@ -1,842 +1,764 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Volunteer Programme | Sindh Youth Literature Festival</title>
+<title>Volunteer Programme | SYLF — Celebrating Youth, Inspiring Literature</title>
+<meta name="description" content="Explore the volunteer programme, committee structure, responsibilities, training and participation opportunities at the Sindh Youth Literature Festival.">
+<meta name="theme-color" content="#1a1a4e">
 
-  <meta name="description" content="Explore the volunteer programme, committee structure, responsibilities, training and participation opportunities at the Sindh Youth Literature Festival.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 
-  <meta name="theme-color" content="#941f2b">
+<style>
+:root{
+  --indigo:#1a1a4e;
+  --indigo-deep:#0e0e2c;
+  --crimson:#b8243c;
+  --crimson-bright:#d92e4a;
+  --cream:#faf3e8;
+  --cream-warm:#f4e9d4;
+  --gold:#d4a04c;
+  --gold-light:#e8c176;
+  --white:#ffffff;
+  --ink:#151520;
+  --muted:#6b6b7e;
+  --line:rgba(26,26,78,.12);
+  --serif:'Playfair Display',serif;
+  --sans:'DM Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.container{width:min(1240px,90%);margin:auto}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+/* HEADER */
+.site-header{
+  position:absolute;top:0;left:0;right:0;z-index:1000;
+  padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(to bottom,rgba(14,14,44,.65),transparent);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--cream)}
+.logo-mark{
+  width:44px;height:44px;display:grid;place-items:center;
+  background:var(--crimson);color:var(--cream);
+  font-family:var(--serif);font-size:23px;font-weight:800;position:relative;
+}
+.logo-mark::before,.logo-mark::after{content:"";position:absolute;width:6px;height:6px;background:var(--gold)}
+.logo-mark::before{top:4px;right:4px}
+.logo-mark::after{bottom:4px;left:4px}
+.logo-text strong{display:block;font-family:var(--serif);font-size:21px;font-weight:800;line-height:1}
+.logo-text small{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-light)}
+.main-nav{display:flex;align-items:center;gap:20px}
+.main-nav a{font-size:13px;font-weight:600;color:rgba(250,243,232,.88);transition:.25s}
+.main-nav a:hover,.main-nav a.active{color:var(--gold-light)}
+.nav-cta{padding:10px 20px;background:var(--crimson);color:var(--cream) !important;font-weight:700 !important;border-radius:2px}
+.nav-cta:hover{background:var(--crimson-bright)}
+.menu-toggle{display:none;color:var(--cream);font-size:26px;padding:6px 10px}
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+/* HERO */
+.vol-hero{
+  padding:170px 0 100px;color:var(--cream);position:relative;overflow:hidden;
+  background-color:var(--indigo-deep);
+  background-image:
+    radial-gradient(circle at 15% 20%,rgba(184,36,60,.35),transparent 40%),
+    radial-gradient(circle at 85% 80%,rgba(212,160,76,.25),transparent 45%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 30px);
+}
+.vol-hero h1{
+  font-family:var(--serif);
+  font-size:clamp(42px,6.5vw,84px);
+  font-weight:800;line-height:1.02;letter-spacing:-2px;
+  margin-bottom:22px;max-width:900px;
+}
+.vol-hero h1 em{font-style:italic;color:var(--gold-light);font-weight:600;position:relative}
+.vol-hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;background:var(--crimson-bright)}
+.vol-hero p{max-width:660px;font-size:16px;line-height:1.8;color:rgba(250,243,232,.8);margin-bottom:32px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--gold-light);font-size:11px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:18px;
+}
+.eyebrow::before{content:"◆";color:var(--crimson-bright);font-size:9px}
+.eyebrow-dark{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--crimson);font-size:11px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;
+}
+.eyebrow-dark::before{content:"◆";color:var(--gold);font-size:9px}
 
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="volunteer.css">
+/* SECTIONS */
+.section{padding:100px 0;position:relative}
+.section-head{text-align:center;max-width:760px;margin:0 auto 55px}
+.section-title{
+  font-family:var(--serif);
+  font-size:clamp(32px,4.6vw,54px);
+  font-weight:700;color:var(--indigo);
+  line-height:1.12;margin-bottom:18px;letter-spacing:-1px;
+}
+.section-title em{font-style:italic;color:var(--crimson)}
+.section-sub{color:var(--muted);font-size:15px;line-height:1.85;max-width:600px;margin:0 auto}
+
+/* INTRO */
+.vol-intro{background:var(--cream)}
+.intro-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:start}
+.intro-left .section-title{font-size:clamp(30px,4vw,48px);line-height:1.15;margin-bottom:0}
+.intro-right p{font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:18px}
+
+/* OBJECTIVES */
+.vol-objectives{background:var(--cream-warm)}
+.obj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.obj-card{
+  background:var(--white);border:1px solid var(--line);
+  border-top:4px solid var(--gold);
+  padding:36px 28px;transition:.35s;
+}
+.obj-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 25px 55px rgba(26,26,78,.12);
+  border-top-color:var(--crimson);
+}
+.obj-card h3{
+  font-family:var(--serif);font-size:20px;font-weight:700;
+  color:var(--indigo);line-height:1.3;margin-bottom:12px;
+}
+.obj-card p{color:var(--muted);font-size:13.5px;line-height:1.8}
+
+/* COMMITTEES */
+.vol-committees{background:var(--cream)}
+.committees-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.committee-card{
+  background:var(--white);border:1px solid var(--line);
+  padding:32px 28px;transition:.3s;
+  border-left:3px solid var(--crimson);
+  display:flex;flex-direction:column;
+}
+.committee-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 20px 45px rgba(26,26,78,.12);
+  border-left-color:var(--gold);
+}
+.committee-card h3{
+  font-family:var(--serif);font-size:21px;font-weight:700;
+  color:var(--indigo);line-height:1.3;margin-bottom:12px;
+}
+.committee-card > p{
+  color:var(--muted);font-size:13.5px;line-height:1.8;margin-bottom:20px;
+  padding-bottom:18px;border-bottom:1px solid var(--line);
+}
+.committee-card .responsibilities{
+  list-style:none;padding:0;margin:0;flex:1;
+}
+.committee-card .responsibilities li{
+  position:relative;padding-left:20px;
+  font-size:13px;color:#454555;line-height:1.8;margin-bottom:8px;
+}
+.committee-card .responsibilities li::before{
+  content:"◆";position:absolute;left:0;top:0;
+  color:var(--gold);font-size:9px;
+}
+
+/* MANAGEMENT */
+.vol-management{background:var(--cream-warm)}
+.management-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.management-left p{font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:18px}
+.management-right{display:grid;gap:0}
+.management-point{
+  padding:22px 0;border-bottom:1px solid var(--line);
+}
+.management-point:first-child{border-top:1px solid var(--line)}
+.management-point h3{
+  font-family:var(--serif);font-size:20px;font-weight:700;
+  color:var(--indigo);line-height:1.3;margin-bottom:8px;
+}
+.management-point p{color:var(--muted);font-size:14px;line-height:1.8}
+
+/* TRAINING */
+.vol-training{background:var(--cream)}
+.training-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.training-card{
+  background:var(--white);border:1px solid var(--line);
+  padding:30px 24px;transition:.3s;
+  text-align:center;
+}
+.training-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 20px 45px rgba(26,26,78,.12);
+  border-color:var(--gold);
+}
+.training-card .icon{
+  font-size:36px;color:var(--crimson);margin-bottom:14px;
+  font-family:var(--serif);
+}
+.training-card h3{
+  font-family:var(--serif);font-size:20px;font-weight:700;
+  color:var(--indigo);line-height:1.3;margin-bottom:10px;
+}
+.training-card p{color:var(--muted);font-size:13px;line-height:1.8}
+
+/* CODE OF CONDUCT */
+.vol-conduct{background:var(--indigo);color:var(--cream);position:relative;overflow:hidden}
+.vol-conduct::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 15% 20%,rgba(184,36,60,.25),transparent 45%),
+    radial-gradient(circle at 85% 80%,rgba(212,160,76,.2),transparent 45%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 30px);
+}
+.vol-conduct .container{position:relative;z-index:1}
+.vol-conduct .section-title{color:var(--cream)}
+.vol-conduct .section-title em{color:var(--gold-light)}
+.vol-conduct .section-sub{color:rgba(250,243,232,.7)}
+.vol-conduct .eyebrow-dark{color:var(--gold-light)}
+.conduct-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.conduct-card{
+  background:rgba(250,243,232,.06);
+  border:1px solid rgba(250,243,232,.15);
+  padding:32px 28px;transition:.35s;
+}
+.conduct-card:hover{
+  background:rgba(250,243,232,.1);
+  border-color:var(--gold);
+}
+.conduct-card h3{
+  font-family:var(--serif);font-size:22px;font-weight:700;
+  color:var(--cream);line-height:1.3;margin-bottom:12px;
+}
+.conduct-card p{color:rgba(250,243,232,.72);font-size:14px;line-height:1.85}
+
+/* RECOGNITION */
+.vol-recognition{background:var(--cream-warm)}
+.recognition-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.recognition-card{
+  background:var(--white);border:1px solid var(--line);
+  border-top:4px solid var(--crimson);
+  padding:32px 24px;transition:.3s;
+}
+.recognition-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 20px 45px rgba(26,26,78,.12);
+  border-top-color:var(--gold);
+}
+.recognition-card h3{
+  font-family:var(--serif);font-size:20px;font-weight:700;
+  color:var(--indigo);line-height:1.3;margin-bottom:12px;
+}
+.recognition-card p{color:var(--muted);font-size:13.5px;line-height:1.8}
+
+/* CTA */
+.vol-cta{
+  background:var(--crimson);color:var(--cream);
+  padding:100px 0;text-align:center;position:relative;overflow:hidden;
+}
+.vol-cta::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0,rgba(255,255,255,.05) 1px,transparent 1px,transparent 25px),
+    radial-gradient(circle at 20% 50%,rgba(212,160,76,.25),transparent 40%),
+    radial-gradient(circle at 80% 50%,rgba(26,26,78,.35),transparent 45%);
+}
+.vol-cta .container{position:relative;z-index:1}
+.vol-cta .eyebrow{color:var(--gold-light)}
+.vol-cta h2{
+  font-family:var(--serif);
+  font-size:clamp(34px,5vw,60px);
+  font-weight:800;line-height:1.1;
+  margin-bottom:20px;letter-spacing:-1px;
+}
+.vol-cta h2 em{font-style:italic;color:var(--gold-light)}
+.vol-cta p{
+  max-width:600px;margin:0 auto 32px;
+  color:rgba(250,243,232,.88);font-size:15.5px;line-height:1.8;
+}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;font-size:13px;font-weight:700;letter-spacing:.5px;
+  transition:.3s;border-radius:2px;
+}
+.btn-primary{background:var(--crimson);color:var(--cream)}
+.btn-primary:hover{background:var(--crimson-bright);transform:translateY(-3px);box-shadow:0 12px 30px rgba(184,36,60,.4)}
+.btn-cream{background:var(--cream);color:var(--crimson)}
+.btn-cream:hover{background:var(--white);transform:translateY(-3px)}
+
+/* FOOTER */
+.site-footer{background:var(--indigo-deep);color:var(--cream);padding:70px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;padding-bottom:42px;border-bottom:1px solid rgba(250,243,232,.1)}
+.footer-about p{color:rgba(250,243,232,.55);font-size:13px;line-height:1.8;max-width:280px;margin-top:20px}
+.footer-col h4{font-family:var(--serif);font-size:16px;color:var(--gold-light);margin-bottom:18px}
+.footer-col a{display:block;font-size:13px;color:rgba(250,243,232,.6);margin-bottom:11px;transition:.25s}
+.footer-col a:hover{color:var(--gold-light)}
+.footer-bottom{padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:12px;color:rgba(250,243,232,.45)}
+
+/* RESPONSIVE */
+@media(max-width:1050px){
+  .menu-toggle{display:block}
+  .main-nav{display:none;position:absolute;top:82px;left:0;right:0;background:var(--indigo-deep);padding:22px 5%;flex-direction:column;align-items:flex-start;gap:16px;border-top:1px solid rgba(250,243,232,.1)}
+  .main-nav.show{display:flex}
+  .main-nav a{font-size:15px}
+  .committees-grid{grid-template-columns:repeat(2,1fr)}
+  .obj-grid,.training-grid,.recognition-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .intro-grid,.management-grid{grid-template-columns:1fr;gap:35px}
+  .conduct-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .vol-hero{padding:140px 0 70px}
+  .vol-hero h1{font-size:40px;letter-spacing:-1px}
+  .section{padding:70px 0}
+  .committees-grid{grid-template-columns:1fr}
+  .obj-grid,.training-grid,.recognition-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:30px}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+</style>
 </head>
-
 <body>
 
 <!-- HEADER -->
-
 <header class="site-header">
-  <div class="container nav-container">
-
-    <a href="index.html" class="logo">
-      <span class="logo-mark">S</span>
-      <span class="logo-text">
-        <strong>SYLF</strong>
-        <small>Sindh Youth Literature Festival</small>
-      </span>
-    </a>
-
-    <button class="menu-toggle" id="menuToggle"
-      aria-label="Toggle navigation" aria-expanded="false">
-      ☰
-    </button>
-
-    <nav class="main-nav" id="mainNav">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="festival.html">Festival</a>
-      <a href="programs.html">Programs</a>
-      <a href="upcoming-programs.html">Upcoming Programs</a>
-      <a href="speakers.html">Speakers</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="volunteer.html" class="active">Volunteer</a>
-      <a href="talent.html">Talent</a>
-      <a href="sponsors.html">Sponsors</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-
-  </div>
+<div class="container nav-wrap">
+  <a href="index.html" class="logo">
+    <span class="logo-mark">S</span>
+    <span class="logo-text">
+      <strong>SYLF</strong>
+      <small>Sindh Youth Literature Festival</small>
+    </span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="festival.html">Festival</a>
+    <a href="programs.html">Programs</a>
+    <a href="speakers.html">Sindh Literature</a>
+    <a href="talent.html">Young Voices</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="archive.html">Archive</a>
+    <a href="volunteer.html" class="active">Volunteer</a>
+    <a href="contact.html">Contact</a>
+    <a href="visitor-registration.html" class="nav-cta">Register</a>
+  </nav>
+</div>
 </header>
 
-
-<main>
-
-<!-- PAGE HERO -->
-
-<section class="volunteer-hero">
-
-  <div class="volunteer-hero-overlay"></div>
-
-  <div class="container volunteer-hero-content">
-
-    <span class="volunteer-eyebrow">
-      PEOPLE • PARTICIPATION • INSTITUTIONAL SERVICE
-    </span>
-
-    <h1>
-      Volunteer
-      <span>Programme</span>
-    </h1>
-
-    <p>
-      The volunteer programme is an integral part of the
-      organisational framework of the Sindh Youth Literature
-      Festival. It brings together individuals who contribute
-      to the planning, coordination and delivery of literary,
-      educational and cultural activities.
-    </p>
-
-    <a href="#programme" class="volunteer-primary-btn">
-      Explore the Programme
-    </a>
-
-  </div>
-
+<!-- HERO -->
+<section class="vol-hero">
+<div class="container">
+  <span class="eyebrow">People · Participation · Institutional Service</span>
+  <h1>Volunteer <em>Programme</em></h1>
+  <p>The volunteer programme is an integral part of the organisational framework of the Sindh Youth Literature Festival. It brings together individuals who contribute to the planning, coordination and delivery of literary, educational and cultural activities.</p>
+  <a href="#programme" class="btn btn-primary">Explore the Programme →</a>
+</div>
 </section>
 
-
-<!-- PROGRAMME INTRODUCTION -->
-
-<section class="section volunteer-introduction" id="programme">
-
-  <div class="container volunteer-intro-grid">
-
-    <div class="volunteer-intro-heading">
-
-      <span class="section-label">THE VOLUNTEER PROGRAMME</span>
-
-      <h2>
-        An Organised Framework for
-        Meaningful Participation
-      </h2>
-
-    </div>
-
-    <div class="volunteer-intro-text">
-
-      <p>
-        The Sindh Youth Literature Festival recognises volunteer
-        participation as an essential component of its
-        institutional and event-management structure.
-      </p>
-
-      <p>
-        Volunteers contribute to the coordination of festival
-        activities, participant services, guest relations,
-        programme operations, documentation and logistical
-        arrangements. Their work supports the effective
-        functioning of different departments throughout
-        the festival.
-      </p>
-
-      <p>
-        The programme provides an organised environment in
-        which individuals can develop practical experience,
-        professional discipline, communication abilities
-        and a stronger understanding of collaborative work.
-      </p>
-
-    </div>
-
+<!-- INTRO -->
+<section class="section vol-intro" id="programme">
+<div class="container intro-grid">
+  <div class="intro-left">
+    <span class="eyebrow-dark">◆ The Volunteer Programme</span>
+    <h2 class="section-title">An Organised Framework for <em>Meaningful Participation.</em></h2>
   </div>
-
+  <div class="intro-right">
+    <p>The Sindh Youth Literature Festival recognises volunteer participation as an essential component of its institutional and event-management structure.</p>
+    <p>Volunteers contribute to the coordination of festival activities, participant services, guest relations, programme operations, documentation and logistical arrangements. Their work supports the effective functioning of different departments throughout the festival.</p>
+    <p>The programme provides an organised environment in which individuals can develop practical experience, professional discipline, communication abilities and a stronger understanding of collaborative work.</p>
+    <p>Volunteers are not just event-day helpers — they are part of a trained youth network that continues to contribute to literary and cultural activities across Sindh throughout the year.</p>
+  </div>
+</div>
 </section>
 
-
-<!-- PROGRAMME OBJECTIVES -->
-
-<section class="section volunteer-objectives">
-
-  <div class="container">
-
-    <div class="section-heading">
-      <span class="section-label">PROGRAMME FRAMEWORK</span>
-
-      <h2>Purpose and Objectives</h2>
-
-      <p>
-        The programme is structured around effective
-        participation, institutional responsibility
-        and professional development.
-      </p>
-    </div>
-
-    <div class="objectives-grid">
-
-      <article class="objective-item">
-        <span class="objective-number">01</span>
-        <h3>Organisational Support</h3>
-        <p>
-          Strengthen the operational capacity of the festival
-          through coordinated departmental participation.
-        </p>
-      </article>
-
-      <article class="objective-item">
-        <span class="objective-number">02</span>
-        <h3>Youth Development</h3>
-        <p>
-          Provide opportunities for young people to develop
-          leadership, teamwork and professional skills.
-        </p>
-      </article>
-
-      <article class="objective-item">
-        <span class="objective-number">03</span>
-        <h3>Cultural Participation</h3>
-        <p>
-          Encourage active involvement in literary,
-          educational and cultural initiatives.
-        </p>
-      </article>
-
-      <article class="objective-item">
-        <span class="objective-number">04</span>
-        <h3>Institutional Responsibility</h3>
-        <p>
-          Promote accountability, discipline and responsible
-          participation in organised activities.
-        </p>
-      </article>
-
-    </div>
-
+<!-- OBJECTIVES -->
+<section class="section vol-objectives">
+<div class="container">
+  <div class="section-head">
+    <span class="eyebrow-dark">◆ Programme Framework</span>
+    <h2 class="section-title">Purpose and <em>Objectives</em></h2>
+    <p class="section-sub">The programme is structured around effective participation, institutional responsibility and professional development.</p>
   </div>
 
+  <div class="obj-grid">
+    <div class="obj-card">
+      <h3>Organisational Support</h3>
+      <p>Strengthen the operational capacity of the festival through coordinated departmental participation.</p>
+    </div>
+    <div class="obj-card">
+      <h3>Youth Development</h3>
+      <p>Provide opportunities for young people to develop leadership, teamwork and professional skills.</p>
+    </div>
+    <div class="obj-card">
+      <h3>Cultural Participation</h3>
+      <p>Encourage active involvement in literary, educational and cultural initiatives.</p>
+    </div>
+    <div class="obj-card">
+      <h3>Institutional Responsibility</h3>
+      <p>Promote accountability, discipline and responsible participation in organised activities.</p>
+    </div>
+  </div>
+</div>
 </section>
 
-
-<!-- COMMITTEE STRUCTURE -->
-
-<section class="section volunteer-departments" id="departments">
-
-  <div class="container">
-
-    <div class="section-heading">
-      <span class="section-label">DEPARTMENTAL STRUCTURE</span>
-
-      <h2>Volunteer Committees</h2>
-
-      <p>
-        The volunteer programme operates through specialised
-        committees, each responsible for a defined area
-        of festival administration and operations.
-      </p>
-    </div>
-
-
-    <div class="department-grid">
-
-      <article class="department-card">
-        <span class="department-index">01</span>
-        <h3>Registration Committee</h3>
-        <p>
-          Responsible for participant registration,
-          entry verification and the maintenance
-          of registration-related records.
-        </p>
-        <div class="department-responsibilities">
-          <h4>Key Responsibilities</h4>
-          <ul>
-            <li>Participant registration and verification</li>
-            <li>Management of registration desks</li>
-            <li>Entry records and attendance coordination</li>
-            <li>Assistance with registration enquiries</li>
-          </ul>
-        </div>
-      </article>
-
-
-      <article class="department-card">
-        <span class="department-index">02</span>
-        <h3>Reception Committee</h3>
-        <p>
-          Manages the reception of visitors, invited
-          participants, speakers and institutional guests.
-        </p>
-        <div class="department-responsibilities">
-          <h4>Key Responsibilities</h4>
-          <ul>
-            <li>Welcoming visitors and guests</li>
-            <li>Providing initial visitor assistance</li>
-            <li>Directing guests to designated areas</li>
-            <li>Coordinating reception arrangements</li>
-          </ul>
-        </div>
-      </article>
-
-
-      <article class="department-card">
-        <span class="department-index">03</span>
-        <h3>Hospitality Committee</h3>
-        <p>
-          Coordinates hospitality arrangements for
-          invited guests, speakers and participating
-          personalities.
-        </p>
-        <div class="department-responsibilities">
-          <h4>Key Responsibilities</h4>
-          <ul>
-            <li>Guest assistance and hospitality</li>
-            <li>Coordination of guest requirements</li>
-            <li>Refreshment arrangements for invited guests</li>
-            <li>Communication with relevant departments</li>
-          </ul>
-        </div>
-      </article>
-
-
-      <article class="department-card">
-        <span class="department-index">04</span>
-        <h3>Hall Management Committee</h3>
-        <p>
-          Oversees audience arrangements and the orderly
-          functioning of festival halls and session venues.
-        </p>
-        <div class="department-responsibilities">
-          <h4>Key Responsibilities</h4>
-          <ul>
-            <li>Audience seating arrangements</li>
-            <li>Hall readiness and session preparation</li>
-            <li>Audience movement management</li>
-            <li>Coordination with stage management</li>
-          </ul>
-        </div>
-      </article>
-
-
-      <article class="department-card">
-        <span class="department-index">05</span>
-        <h3>Stage Management Committee</h3>
-        <p>
-          Provides operational support for stage activities,
-          literary sessions and scheduled festival events.
-        </p>
-        <div class="department-responsibilities">
-          <h4>Key Responsibilities</h4>
-          <ul>
-            <li>Stage preparation and coordination</li>
-            <li>Speaker and participant movement</li>
-            <li>Session schedule coordination</li>
-            <li>Communication with technical teams</li>
-          </ul>
-        </div>
-      </article>
-
-
-      <article class="department-card">
-        <span class="department-index">06</span>
-        <h3>Media & Documentation Committee</h3>
-        <p>
-          Supports the documentation of festival proceedings
-          and the preservation of institutional records.
-        </p>
-        <div class="department-responsibilities">
-          <h4>Key Responsibilities</h4>
-          <ul>
-            <li>Photography and video documentation</li>
-            <li>Recording important festival activities</li>
-            <li>Organising photographs and media records</li>
-            <li>Supporting post-event documentation</li>
-          </ul>
-        </div>
-      </article>
-
-
-      <article class="department-card">
-        <span class="department-index">07</span>
-        <h3>Social Media & Digital Committee</h3>
-        <p>
-          Assists with digital communication and the
-          dissemination of approved festival information
-          across online platforms.
-        </p>
-        <div class="department-responsibilities">
-          <h4>Key Responsibilities</h4>
-          <ul>
-            <li>Digital content coordination</li>
-            <li>Social media updates and coverage</li>
-            <li>Online communication support</li>
-            <li>Digital archive coordination</li>
-          </ul>
-        </div>
-      </article>
-
-
-      <article class="department-card">
-        <span class="department-index">08</span>
-        <h3>Food & Refreshment Committee</h3>
-        <p>
-          Supports the planning and distribution of food
-          and refreshments for authorised participants,
-          guests and festival personnel.
-        </p>
-        <div class="department-responsibilities">
-          <h4>Key Responsibilities</h4>
-          <ul>
-            <li>Refreshment distribution coordination</li>
-            <li>Food service arrangements</li>
-            <li>Coordination with kitchen personnel</li>
-            <li>Maintaining orderly distribution</li>
-          </ul>
-        </div>
-      </article>
-
-
-      <article class="department-card">
-        <span class="department-index">09</span>
-        <h3>Volunteer Coordination Committee</h3>
-        <p>
-          Facilitates communication and operational
-          coordination among volunteers and their
-          respective committees.
-        </p>
-        <div class="department-responsibilities">
-          <h4>Key Responsibilities</h4>
-          <ul>
-            <li>Volunteer communication and coordination</li>
-            <li>Attendance and duty coordination</li>
-            <li>Departmental reporting support</li>
-            <li>Communication of operational instructions</li>
-          </ul>
-        </div>
-      </article>
-
-
-      <article class="department-card">
-        <span class="department-index">10</span>
-        <h3>Security & Discipline Committee</h3>
-        <p>
-          Supports orderly movement and coordination
-          of visitors within designated festival areas
-          in cooperation with authorised security personnel.
-        </p>
-        <div class="department-responsibilities">
-          <h4>Key Responsibilities</h4>
-          <ul>
-            <li>Visitor movement assistance</li>
-            <li>Maintaining orderly public areas</li>
-            <li>Reporting operational concerns</li>
-            <li>Coordination with authorised security staff</li>
-          </ul>
-        </div>
-      </article>
-
-
-      <article class="department-card">
-        <span class="department-index">11</span>
-        <h3>Information Desk Committee</h3>
-        <p>
-          Serves as an information point for visitors
-          seeking guidance about festival activities,
-          venues and general arrangements.
-        </p>
-        <div class="department-responsibilities">
-          <h4>Key Responsibilities</h4>
-          <ul>
-            <li>Providing festival information</li>
-            <li>Guiding visitors to session venues</li>
-            <li>Responding to general enquiries</li>
-            <li>Directing visitors to relevant departments</li>
-          </ul>
-        </div>
-      </article>
-
-
-      <article class="department-card">
-        <span class="department-index">12</span>
-        <h3>Stall Management Committee</h3>
-        <p>
-          Coordinates operational arrangements for
-          exhibition stalls, participating organisations
-          and stall representatives.
-        </p>
-        <div class="department-responsibilities">
-          <h4>Key Responsibilities</h4>
-          <ul>
-            <li>Stall allocation coordination</li>
-            <li>Assistance to stall representatives</li>
-            <li>Monitoring stall-related requirements</li>
-            <li>Coordination of exhibition arrangements</li>
-          </ul>
-        </div>
-      </article>
-
-    </div>
-
+<!-- COMMITTEES -->
+<section class="section vol-committees">
+<div class="container">
+  <div class="section-head">
+    <span class="eyebrow-dark">◆ Departmental Structure</span>
+    <h2 class="section-title">Volunteer <em>Committees</em></h2>
+    <p class="section-sub">The volunteer programme operates through specialised committees, each responsible for a defined area of festival administration and operations.</p>
   </div>
 
+  <div class="committees-grid">
+
+    <article class="committee-card">
+      <h3>Registration Committee</h3>
+      <p>Responsible for participant registration, entry verification and the maintenance of registration-related records.</p>
+      <ul class="responsibilities">
+        <li>Participant registration and verification</li>
+        <li>Management of registration desks</li>
+        <li>Entry records and attendance coordination</li>
+        <li>Assistance with registration enquiries</li>
+      </ul>
+    </article>
+
+    <article class="committee-card">
+      <h3>Reception Committee</h3>
+      <p>Manages the reception of visitors, invited participants, speakers and institutional guests.</p>
+      <ul class="responsibilities">
+        <li>Welcoming visitors and guests</li>
+        <li>Providing initial visitor assistance</li>
+        <li>Directing guests to designated areas</li>
+        <li>Coordinating reception arrangements</li>
+      </ul>
+    </article>
+
+    <article class="committee-card">
+      <h3>Hospitality Committee</h3>
+      <p>Coordinates hospitality arrangements for invited guests, speakers and participating personalities.</p>
+      <ul class="responsibilities">
+        <li>Guest assistance and hospitality</li>
+        <li>Coordination of guest requirements</li>
+        <li>Refreshment arrangements for invited guests</li>
+        <li>Communication with relevant departments</li>
+      </ul>
+    </article>
+
+    <article class="committee-card">
+      <h3>Hall Management Committee</h3>
+      <p>Oversees audience arrangements and the orderly functioning of festival halls and session venues.</p>
+      <ul class="responsibilities">
+        <li>Audience seating arrangements</li>
+        <li>Hall readiness and session preparation</li>
+        <li>Audience movement management</li>
+        <li>Coordination with stage management</li>
+      </ul>
+    </article>
+
+    <article class="committee-card">
+      <h3>Stage Management Committee</h3>
+      <p>Provides operational support for stage activities, literary sessions and scheduled festival events.</p>
+      <ul class="responsibilities">
+        <li>Stage preparation and coordination</li>
+        <li>Speaker and participant movement</li>
+        <li>Session schedule coordination</li>
+        <li>Communication with technical teams</li>
+      </ul>
+    </article>
+
+    <article class="committee-card">
+      <h3>Media &amp; Documentation</h3>
+      <p>Supports the documentation of festival proceedings and the preservation of institutional records.</p>
+      <ul class="responsibilities">
+        <li>Photography and video documentation</li>
+        <li>Recording important festival activities</li>
+        <li>Organising photographs and media records</li>
+        <li>Supporting post-event documentation</li>
+      </ul>
+    </article>
+
+    <article class="committee-card">
+      <h3>Social Media &amp; Digital</h3>
+      <p>Assists with digital communication and the dissemination of approved festival information across online platforms.</p>
+      <ul class="responsibilities">
+        <li>Digital content coordination</li>
+        <li>Social media updates and coverage</li>
+        <li>Online communication support</li>
+        <li>Digital archive coordination</li>
+      </ul>
+    </article>
+
+    <article class="committee-card">
+      <h3>Food &amp; Refreshment</h3>
+      <p>Supports the planning and distribution of food and refreshments for authorised participants, guests and festival personnel.</p>
+      <ul class="responsibilities">
+        <li>Refreshment distribution coordination</li>
+        <li>Food service arrangements</li>
+        <li>Coordination with kitchen personnel</li>
+        <li>Maintaining orderly distribution</li>
+      </ul>
+    </article>
+
+    <article class="committee-card">
+      <h3>Volunteer Coordination</h3>
+      <p>Facilitates communication and operational coordination among volunteers and their respective committees.</p>
+      <ul class="responsibilities">
+        <li>Volunteer communication and coordination</li>
+        <li>Attendance and duty coordination</li>
+        <li>Departmental reporting support</li>
+        <li>Communication of operational instructions</li>
+      </ul>
+    </article>
+
+    <article class="committee-card">
+      <h3>Security &amp; Discipline</h3>
+      <p>Supports orderly movement and coordination of visitors within designated festival areas in cooperation with authorised security personnel.</p>
+      <ul class="responsibilities">
+        <li>Visitor movement assistance</li>
+        <li>Maintaining orderly public areas</li>
+        <li>Reporting operational concerns</li>
+        <li>Coordination with authorised security staff</li>
+      </ul>
+    </article>
+
+    <article class="committee-card">
+      <h3>Information Desk</h3>
+      <p>Serves as an information point for visitors seeking guidance about festival activities, venues and general arrangements.</p>
+      <ul class="responsibilities">
+        <li>Providing festival information</li>
+        <li>Guiding visitors to session venues</li>
+        <li>Responding to general enquiries</li>
+        <li>Directing visitors to relevant departments</li>
+      </ul>
+    </article>
+
+    <article class="committee-card">
+      <h3>Stall Management</h3>
+      <p>Coordinates operational arrangements for exhibition stalls, participating organisations and stall representatives.</p>
+      <ul class="responsibilities">
+        <li>Stall allocation coordination</li>
+        <li>Assistance to stall representatives</li>
+        <li>Monitoring stall-related requirements</li>
+        <li>Coordination of exhibition arrangements</li>
+      </ul>
+    </article>
+
+  </div>
+</div>
 </section>
 
+<!-- MANAGEMENT -->
+<section class="section vol-management">
+<div class="container">
+  <div class="section-head">
+    <span class="eyebrow-dark">◆ Organisational Framework</span>
+    <h2 class="section-title">Coordination, <em>Accountability</em> and Reporting</h2>
+    <p class="section-sub">Effective volunteer management requires clearly defined responsibilities and coordinated communication between departments.</p>
+  </div>
 
-<!-- MANAGEMENT FRAMEWORK -->
-
-<section class="section volunteer-management">
-
-  <div class="container volunteer-management-grid">
-
-    <div>
-      <span class="section-label">ORGANISATIONAL FRAMEWORK</span>
-
-      <h2>
-        Coordination, Accountability
-        and Reporting
-      </h2>
-
-      <p>
-        Effective volunteer management requires clearly
-        defined responsibilities and coordinated
-        communication between departments.
-      </p>
-
-      <p>
-        Each committee operates within the organisational
-        framework established for the festival. Volunteers
-        are expected to follow assigned duties, communicate
-        through designated coordinators and observe
-        institutional instructions.
-      </p>
+  <div class="management-grid">
+    <div class="management-left">
+      <p>Each committee operates within the organisational framework established for the festival. Volunteers are expected to follow assigned duties, communicate through designated coordinators and observe institutional instructions.</p>
+      <p>The volunteer programme is coordinated through clear reporting structures that ensure accountability, timely communication and effective problem-solving during the festival.</p>
+      <p>All volunteers receive clear guidance on their roles and are supported by committee coordinators throughout their participation.</p>
     </div>
 
-    <div class="management-points">
-
+    <div class="management-right">
       <div class="management-point">
         <h3>Programme Coordination</h3>
-        <p>
-          Overall coordination of volunteer activities
-          and departmental requirements.
-        </p>
+        <p>Overall coordination of volunteer activities and departmental requirements.</p>
       </div>
-
       <div class="management-point">
         <h3>Departmental Coordination</h3>
-        <p>
-          Allocation of responsibilities and communication
-          between respective committees.
-        </p>
+        <p>Allocation of responsibilities and communication between respective committees.</p>
       </div>
-
       <div class="management-point">
         <h3>Volunteer Responsibilities</h3>
-        <p>
-          Execution of assigned duties in accordance
-          with approved instructions.
-        </p>
+        <p>Execution of assigned duties in accordance with approved instructions.</p>
       </div>
-
       <div class="management-point">
         <h3>Reporting and Review</h3>
-        <p>
-          Communication of progress, attendance and
-          operational requirements to designated coordinators.
-        </p>
+        <p>Communication of progress, attendance and operational requirements to designated coordinators.</p>
       </div>
-
     </div>
-
   </div>
-
+</div>
 </section>
 
-
-<!-- TRAINING AND DEVELOPMENT -->
-
-<section class="section volunteer-development">
-
-  <div class="container">
-
-    <div class="section-heading">
-      <span class="section-label">CAPACITY DEVELOPMENT</span>
-
-      <h2>Training and Professional Development</h2>
-
-      <p>
-        Volunteer preparation focuses on practical
-        responsibilities, institutional conduct and
-        the requirements of organised festival operations.
-      </p>
-    </div>
-
-    <div class="development-grid">
-
-      <article>
-        <h3>Orientation</h3>
-        <p>
-          Introduction to the festival, its objectives,
-          organisational framework and volunteer responsibilities.
-        </p>
-      </article>
-
-      <article>
-        <h3>Departmental Training</h3>
-        <p>
-          Familiarisation with assigned committee duties,
-          operational procedures and reporting requirements.
-        </p>
-      </article>
-
-      <article>
-        <h3>Communication Skills</h3>
-        <p>
-          Development of professional communication,
-          visitor assistance and teamwork.
-        </p>
-      </article>
-
-      <article>
-        <h3>Operational Preparedness</h3>
-        <p>
-          Preparation for event-day responsibilities,
-          coordination and practical problem-solving.
-        </p>
-      </article>
-
-    </div>
-
+<!-- TRAINING -->
+<section class="section vol-training">
+<div class="container">
+  <div class="section-head">
+    <span class="eyebrow-dark">◆ Capacity Development</span>
+    <h2 class="section-title">Training and <em>Professional Development</em></h2>
+    <p class="section-sub">Volunteer preparation focuses on practical responsibilities, institutional conduct and the requirements of organised festival operations.</p>
   </div>
 
+  <div class="training-grid">
+    <div class="training-card">
+      <div class="icon">◆</div>
+      <h3>Orientation</h3>
+      <p>Introduction to the festival, its objectives, organisational framework and volunteer responsibilities.</p>
+    </div>
+    <div class="training-card">
+      <div class="icon">◆</div>
+      <h3>Departmental Training</h3>
+      <p>Familiarisation with assigned committee duties, operational procedures and reporting requirements.</p>
+    </div>
+    <div class="training-card">
+      <div class="icon">◆</div>
+      <h3>Communication Skills</h3>
+      <p>Development of professional communication, visitor assistance and teamwork.</p>
+    </div>
+    <div class="training-card">
+      <div class="icon">◆</div>
+      <h3>Operational Preparedness</h3>
+      <p>Preparation for event-day responsibilities, coordination and practical problem-solving.</p>
+    </div>
+  </div>
+</div>
 </section>
-
 
 <!-- CODE OF CONDUCT -->
-
-<section class="section volunteer-conduct">
-
-  <div class="container conduct-grid">
-
-    <div>
-      <span class="section-label">INSTITUTIONAL STANDARDS</span>
-
-      <h2>Volunteer Code of Conduct</h2>
-
-      <p>
-        All volunteers are expected to uphold the
-        professional standards and institutional values
-        of the Sindh Youth Literature Festival.
-      </p>
-
-    </div>
-
-    <div class="conduct-list">
-
-      <div>
-        <h3>Professional Conduct</h3>
-        <p>
-          Maintain respectful behaviour and professional
-          communication with guests, participants and colleagues.
-        </p>
-      </div>
-
-      <div>
-        <h3>Discipline and Attendance</h3>
-        <p>
-          Observe assigned schedules, attend required
-          training sessions and fulfil designated duties.
-        </p>
-      </div>
-
-      <div>
-        <h3>Respect and Inclusion</h3>
-        <p>
-          Treat all participants fairly and contribute
-          to a respectful and inclusive environment.
-        </p>
-      </div>
-
-      <div>
-        <h3>Institutional Responsibility</h3>
-        <p>
-          Follow authorised instructions and protect
-          confidential administrative information.
-        </p>
-      </div>
-
-    </div>
-
+<section class="section vol-conduct">
+<div class="container">
+  <div class="section-head">
+    <span class="eyebrow-dark">◆ Institutional Standards</span>
+    <h2 class="section-title">Volunteer <em>Code of Conduct</em></h2>
+    <p class="section-sub">All volunteers are expected to uphold the professional standards and institutional values of the Sindh Youth Literature Festival.</p>
   </div>
 
+  <div class="conduct-grid">
+    <div class="conduct-card">
+      <h3>Professional Conduct</h3>
+      <p>Maintain respectful behaviour and professional communication with guests, participants and colleagues.</p>
+    </div>
+    <div class="conduct-card">
+      <h3>Discipline and Attendance</h3>
+      <p>Observe assigned schedules, attend required training sessions and fulfil designated duties.</p>
+    </div>
+    <div class="conduct-card">
+      <h3>Respect and Inclusion</h3>
+      <p>Treat all participants fairly and contribute to a respectful and inclusive environment.</p>
+    </div>
+    <div class="conduct-card">
+      <h3>Institutional Responsibility</h3>
+      <p>Follow authorised instructions and protect confidential administrative information.</p>
+    </div>
+  </div>
+</div>
 </section>
 
-
-<!-- BENEFITS AND RECOGNITION -->
-
-<section class="section volunteer-recognition">
-
-  <div class="container">
-
-    <div class="section-heading">
-
-      <span class="section-label">PARTICIPATION AND RECOGNITION</span>
-
-      <h2>Volunteer Recognition</h2>
-
-      <p>
-        The festival acknowledges the contribution of
-        volunteers who fulfil their assigned responsibilities
-        and meet the applicable programme requirements.
-      </p>
-
-    </div>
-
-    <div class="recognition-grid">
-
-      <article>
-        <h3>Official Certificate</h3>
-        <p>
-          Certificates may be issued to eligible volunteers
-          in accordance with programme completion criteria.
-        </p>
-      </article>
-
-      <article>
-        <h3>Volunteer Identification</h3>
-        <p>
-          Official identification arrangements may be
-          provided to selected volunteers.
-        </p>
-      </article>
-
-      <article>
-        <h3>Performance Recognition</h3>
-        <p>
-          Outstanding contributions may be recognised
-          through institutional appreciation.
-        </p>
-      </article>
-
-      <article>
-        <h3>Practical Experience</h3>
-        <p>
-          Participation provides exposure to event
-          administration, teamwork and organisational operations.
-        </p>
-      </article>
-
-    </div>
-
-    <p class="recognition-note">
-      Certificates and other forms of recognition are
-      subject to approved programme policies and eligibility.
-    </p>
-
+<!-- RECOGNITION -->
+<section class="section vol-recognition">
+<div class="container">
+  <div class="section-head">
+    <span class="eyebrow-dark">◆ Participation and Recognition</span>
+    <h2 class="section-title">Volunteer <em>Recognition</em></h2>
+    <p class="section-sub">The festival acknowledges the contribution of volunteers who fulfil their assigned responsibilities and meet the applicable programme requirements.</p>
   </div>
 
-</section>
-
-
-<!-- APPLICATION STATUS -->
-
-<section class="volunteer-status-section">
-
-  <div class="container">
-
-    <div class="volunteer-status-content">
-
-      <span class="section-label">VOLUNTEER PARTICIPATION</span>
-
-      <h2>Volunteer Recruitment</h2>
-
-      <p>
-        Information regarding volunteer recruitment,
-        eligibility requirements, application procedures
-        and programme announcements will be published
-        through official SYLF communication channels.
-      </p>
-
-      <div class="recruitment-status">
-        Recruitment information will be announced officially.
-      </div>
-
+  <div class="recognition-grid">
+    <div class="recognition-card">
+      <h3>Official Certificate</h3>
+      <p>Certificates may be issued to eligible volunteers in accordance with programme completion criteria.</p>
     </div>
-
+    <div class="recognition-card">
+      <h3>Volunteer Identification</h3>
+      <p>Official identification arrangements may be provided to selected volunteers.</p>
+    </div>
+    <div class="recognition-card">
+      <h3>Performance Recognition</h3>
+      <p>Outstanding contributions may be recognised through institutional appreciation.</p>
+    </div>
+    <div class="recognition-card">
+      <h3>Practical Experience</h3>
+      <p>Participation provides exposure to event administration, teamwork and organisational operations.</p>
+    </div>
   </div>
 
+  <p style="text-align:center;margin-top:32px;color:var(--muted);font-size:13px;max-width:640px;margin-left:auto;margin-right:auto;line-height:1.8">
+    Certificates and other forms of recognition are subject to approved programme policies and eligibility.
+  </p>
+</div>
 </section>
 
+<!-- CTA -->
+<section class="vol-cta">
+<div class="container">
+  <span class="eyebrow">Join the Movement</span>
+  <h2>Become a <em>Volunteer.</em></h2>
+  <p>Apply to join the SYLF Volunteer Programme — and be part of a movement that celebrates youth, inspires literature and connects communities across Sindh.</p>
+  <a href="volunteer-application.html" class="btn btn-cream">Apply Now →</a>
+</div>
+</section>
 
 <!-- FOOTER -->
-
 <footer class="site-footer">
-
-  <div class="container footer-grid">
-
+<div class="container">
+  <div class="footer-grid">
     <div class="footer-about">
-
-      <a href="index.html" class="logo footer-logo">
-
+      <a href="index.html" class="logo">
         <span class="logo-mark">S</span>
-
         <span class="logo-text">
           <strong>SYLF</strong>
           <small>Sindh Youth Literature Festival</small>
         </span>
-
       </a>
-
-      <p>
-        Empowering young voices through literature,
-        cultural engagement, intellectual exchange
-        and creative participation.
-      </p>
-
+      <p>Youth First, Literature Always — empowering young voices, celebrating literary heritage.</p>
     </div>
 
-
-    <div class="footer-column">
-
-      <h3>Explore</h3>
-
-      <a href="about.html">About SYLF</a>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="about.html">About Us</a>
       <a href="festival.html">The Festival</a>
       <a href="programs.html">Programs</a>
-      <a href="speakers.html">Speakers</a>
-      <a href="gallery.html">Gallery</a>
-
-    </div>
-
-
-    <div class="footer-column">
-
-      <h3>Participation</h3>
-
-      <a href="volunteer.html">Volunteer Programme</a>
+      <a href="speakers.html">Sindh Literature</a>
       <a href="talent.html">Young Voices</a>
-      <a href="network.html">Provincial Network</a>
-      <a href="join-network.html">Join the Network</a>
-
+      <a href="gallery.html">Gallery</a>
+      <a href="archive.html">Archive</a>
     </div>
 
-
-    <div class="footer-column">
-
-      <h3>Information</h3>
-
-      <a href="contact.html">Contact</a>
-      <a href="sponsors.html">Institutional Partners</a>
-
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <a href="visitor-registration.html">Registration</a>
+      <a href="volunteer.html">Volunteer</a>
+      <a href="network.html">Network</a>
+      <a href="join-network.html">Join Network</a>
+      <a href="sponsors.html">Sponsors</a>
     </div>
 
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html">Our Mission</a>
+      <a href="festival.html">Festival Info</a>
+    </div>
   </div>
-
 
   <div class="footer-bottom">
-
-    <div class="container">
-
-      <p>
-        © <span id="currentYear"></span>
-        Sindh Youth Literature Festival.
-        All Rights Reserved.
-      </p>
-
-    </div>
-
+    <p>© <span id="year"></span> Sindh Youth Literature Festival. All rights reserved.</p>
+    <p>Crafted with ◆ for the youth of Sindh</p>
   </div>
-
+</div>
 </footer>
 
-
-<button id="backToTop" aria-label="Back to top">↑</button>
-
-<script src="script.js"></script>
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+menuToggle.addEventListener('click', () => mainNav.classList.toggle('show'));
+document.querySelectorAll('.main-nav a').forEach(a => {
+  a.addEventListener('click', () => mainNav.classList.remove('show'));
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
