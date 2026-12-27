@@ -1,427 +1,759 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Provincial Network | Sindh Youth Literature Festival</title><meta name="description" content="Explore the Sindh Youth Literature Festival provincial network, its regional structure, divisional coordination and district-level literary engagement."><meta name="theme-color" content="#941f2b"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><style>
 
-<title>Sindh Provincial Network | SYLF</title>
-
-<style>
 :root {
-  --red:#8e2428;
-  --dark:#64191d;
-  --gold:#c49a45;
-  --cream:#fbf7ed;
-  --ink:#292522;
+  --network-maroon:#941f2b;
+  --network-dark:#641820;
+  --network-gold:#bd9853;
+  --network-cream:#fbf7ed;
+  --network-ink:#292522;
+  --network-muted:#716b64;
+  --network-border:#e9dfd0;
 }
 
-* {box-sizing:border-box}
-
-body {
-  margin:0;
-  background:var(--cream);
-  color:var(--ink);
-  font-family:Arial,sans-serif;
+.network-page {
+  background:var(--network-cream);
+  color:var(--network-ink);
+  font-family:'DM Sans',sans-serif;
 }
 
-header {
-  background:linear-gradient(135deg,var(--dark),var(--red));
+.network-page * {
+  box-sizing:border-box;
+}
+
+.network-container {
+  max-width:1180px;
+  margin:auto;
+  padding-left:24px;
+  padding-right:24px;
+}
+
+.network-hero {
+  background:linear-gradient(120deg,#641820,#941f2b);
   color:white;
-  text-align:center;
-  padding:85px 20px;
+  padding:110px 0 105px;
+  position:relative;
 }
 
-header small {
-  color:#f1d99f;
+.network-hero-content {
+  max-width:850px;
+}
+
+.network-label {
+  display:block;
+  color:#e7c98e;
+  font-size:12px;
+  font-weight:700;
   letter-spacing:3px;
-  font-weight:bold;
+  text-transform:uppercase;
+  margin-bottom:24px;
 }
 
-header h1 {
-  font-family:Georgia,serif;
-  font-size:clamp(35px,6vw,58px);
-  margin:20px 0;
+.network-hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,6vw,68px);
+  line-height:1.13;
+  margin:0 0 25px;
 }
 
-header p {
-  max-width:750px;
-  margin:auto;
-  line-height:1.8;
-  color:#f4e9dc;
+.network-hero p {
+  max-width:730px;
+  font-size:17px;
+  line-height:1.9;
+  color:#f2e7e0;
+  margin:0 0 32px;
 }
 
-.container {
-  max-width:1150px;
-  margin:auto;
-  padding:60px 20px;
+.network-hero a {
+  display:inline-block;
+  padding:14px 25px;
+  background:#d2ae6b;
+  color:#351d18;
+  text-decoration:none;
+  font-weight:700;
+  border-radius:4px;
 }
 
-.heading {
-  text-align:center;
-  margin-bottom:35px;
+.network-section {
+  padding:85px 0;
 }
 
-.heading h2 {
-  color:var(--red);
-  font-family:Georgia,serif;
-  font-size:34px;
+.network-section-heading {
+  max-width:760px;
+  margin-bottom:42px;
 }
 
-.heading p {
-  color:#746d64;
-  line-height:1.8;
+.network-section-heading .network-label {
+  color:var(--network-maroon);
+  margin-bottom:15px;
 }
 
-.cards {
+.network-section-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,4vw,43px);
+  line-height:1.2;
+  color:var(--network-dark);
+  margin:0 0 18px;
+}
+
+.network-section-heading p {
+  color:var(--network-muted);
+  font-size:16px;
+  line-height:1.85;
+  margin:0;
+}
+
+.network-overview {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:start;
+}
+
+.network-overview h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--network-dark);
+  font-size:38px;
+  line-height:1.25;
+  margin:0;
+}
+
+.network-overview-text p {
+  font-size:15px;
+  line-height:1.95;
+  color:var(--network-muted);
+  margin:0 0 18px;
+}
+
+.network-structure {
+  background:#f2eadc;
+}
+
+.network-structure-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:22px;
+  gap:20px;
 }
 
-.card {
+.network-structure-card {
   background:white;
-  border:1px solid #eadfc9;
-  border-radius:12px;
-  padding:28px 22px;
-  text-align:center;
-  box-shadow:0 8px 24px #00000009;
+  padding:30px 26px;
+  border:1px solid var(--network-border);
+  border-top:3px solid var(--network-gold);
 }
 
-.card h3 {
-  color:var(--red);
-  font-family:Georgia,serif;
+.network-structure-card h3 {
+  font-family:'Playfair Display',serif;
+  color:var(--network-dark);
+  font-size:22px;
+  margin:0 0 14px;
 }
 
-.card .number {
-  font-size:35px;
-  font-weight:bold;
-  color:var(--gold);
-}
-
-.card p {
-  color:#746d64;
-  line-height:1.7;
+.network-structure-card p {
   font-size:14px;
+  line-height:1.85;
+  color:var(--network-muted);
+  margin:0;
 }
 
-.division-grid {
+.network-divisions {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:18px;
 }
 
-.division {
+.network-division {
+  padding:27px;
   background:white;
-  border-left:4px solid var(--gold);
-  padding:22px;
-  border-radius:7px;
+  border:1px solid var(--network-border);
+  transition:transform .25s ease,box-shadow .25s ease;
 }
 
-.division h3 {
-  color:var(--red);
-  margin-top:0;
+.network-division:hover {
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px #0000000d;
 }
 
-.division p {
-  color:#746d64;
-  line-height:1.6;
+.network-division span {
+  color:var(--network-gold);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
 }
 
-.steps {
-  background:#f1e7d5;
-  padding:35px;
-  border-radius:12px;
-  line-height:2;
+.network-division h3 {
+  font-family:'Playfair Display',serif;
+  color:var(--network-dark);
+  font-size:23px;
+  margin:13px 0;
 }
 
-.cta {
-  background:var(--red);
-  color:white;
-  text-align:center;
-  padding:55px 20px;
-}
-
-.cta h2 {
-  font-family:Georgia,serif;
-  font-size:34px;
-}
-
-.cta p {
-  max-width:650px;
-  margin:15px auto 25px;
-  line-height:1.8;
-}
-
-.button {
-  display:inline-block;
-  background:var(--gold);
-  color:#241b10;
-  padding:14px 28px;
-  border-radius:5px;
-  text-decoration:none;
-  font-weight:bold;
-}
-
-.note {
-  background:#fff;
-  border:1px solid #eadfc9;
-  padding:20px;
-  border-radius:8px;
-  margin-top:35px;
-  color:#746d64;
-  line-height:1.8;
+.network-division p {
+  color:var(--network-muted);
   font-size:14px;
+  line-height:1.8;
+  margin:0;
 }
 
-footer {
-  background:#291c1b;
+.network-responsibilities {
+  background:white;
+}
+
+.network-responsibility-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:0 55px;
+}
+
+.network-responsibility {
+  padding:23px 0;
+  border-bottom:1px solid var(--network-border);
+}
+
+.network-responsibility h3 {
+  font-size:18px;
+  color:var(--network-dark);
+  margin:0 0 10px;
+}
+
+.network-responsibility p {
+  color:var(--network-muted);
+  font-size:14px;
+  line-height:1.85;
+  margin:0;
+}
+
+.network-participation {
+  background:#f2eadc;
+}
+
+.network-participation-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.network-participation-card {
+  background:white;
+  padding:30px;
+  border:1px solid var(--network-border);
+}
+
+.network-participation-card h3 {
+  color:var(--network-dark);
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  margin:0 0 14px;
+}
+
+.network-participation-card p {
+  color:var(--network-muted);
+  font-size:14px;
+  line-height:1.85;
+  margin:0;
+}
+
+.network-note {
+  margin-top:35px;
+  padding:23px 26px;
+  background:white;
+  border-left:4px solid var(--network-gold);
+  color:var(--network-muted);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.network-cta {
+  background:var(--network-dark);
+  padding:75px 20px;
+  text-align:center;
+  color:white;
+}
+
+.network-cta .network-label {
+  margin-bottom:18px;
+}
+
+.network-cta h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,4vw,43px);
+  margin:0 0 20px;
+}
+
+.network-cta p {
+  max-width:700px;
+  margin:0 auto 28px;
+  line-height:1.9;
+  color:#eadbd5;
+}
+
+.network-cta a {
+  display:inline-block;
+  background:#d2ae6b;
+  color:#351d18;
+  text-decoration:none;
+  padding:15px 28px;
+  border-radius:4px;
+  font-weight:700;
+}
+
+.network-footer {
+  background:#281d1b;
+  padding:35px 20px;
   color:white;
   text-align:center;
-  padding:25px;
 }
 
-footer a {
-  color:#e9c77e;
+.network-footer p {
+  color:#d5c8bd;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.network-footer a {
+  color:#e5c68b;
   text-decoration:none;
 }
 
-@media(max-width:800px) {
-  .cards,.division-grid {
+@media(max-width:850px) {
+
+  .network-structure-grid,
+  .network-divisions,
+  .network-participation-grid {
     grid-template-columns:repeat(2,1fr);
   }
+
+  .network-overview {
+    grid-template-columns:1fr;
+    gap:25px;
+  }
+
 }
 
-@media(max-width:550px) {
-  .cards,.division-grid {
+@media(max-width:600px) {
+
+  .network-hero {
+    padding:75px 0;
+  }
+
+  .network-section {
+    padding:60px 0;
+  }
+
+  .network-structure-grid,
+  .network-divisions,
+  .network-responsibility-grid,
+  .network-participation-grid {
     grid-template-columns:1fr;
   }
+
+  .network-container {
+    padding-left:19px;
+    padding-right:19px;
+  }
+
 }
-</style>
-</head>
 
-<body>
+</style></head><body class="network-page"><!-- HEADER --><header class="site-header">
+  <div class="container nav-wrapper"><a href="index.html" class="logo">SYLF<span>.</span></a>
 
-<header>
-  <small>SINDH YOUTH LITERATURE FESTIVAL</small>
-  <h1>Sindh Provincial Network</h1>
-  <p>
-    Connecting young writers, students, volunteers and literary
-    communities across Sindh through a shared platform of literature,
-    knowledge, culture and creativity.
-  </p>
-</header>
-
-<main>
-
-<section class="container">
-
-  <div class="heading">
-    <h2>Our Provincial Network</h2>
-    <p>
-      A proposed province-wide network designed to connect
-      literary communities and young people throughout Sindh.
-    </p>
-  </div>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="number">01</div>
-      <h3>Provincial Team</h3>
-      <p>
-        Provincial coordination, planning, communication
-        and overall network development.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="number">02</div>
-      <h3>Divisional Coordinators</h3>
-      <p>
-        Coordinating activities and connecting district
-        representatives within their divisions.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="number">03</div>
-      <h3>District Coordinators</h3>
-      <p>
-        Building local literary connections and organizing
-        district-level youth activities.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="number">04</div>
-      <h3>University Representatives</h3>
-      <p>
-        Connecting universities, colleges, students
-        and emerging literary talent.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="number">05</div>
-      <h3>District Members</h3>
-      <p>
-        Supporting local activities, literary events
-        and community engagement.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="number">06</div>
-      <h3>Literary Community</h3>
-      <p>
-        Bringing together writers, poets, readers,
-        researchers and cultural contributors.
-      </p>
-    </div>
+<nav class="main-nav" aria-label="Main navigation">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="festival.html">Festival</a>
+  <a href="programs.html">Programs</a>
+  <a href="speakers.html">Literature</a>
+  <a href="talent.html">Young Voices</a>
+  <a href="network.html" class="active">Network</a>
+  <a href="contact.html">Contact</a>
+</nav>
 
   </div>
-</section>
+</header><main><!-- HERO --><section class="network-hero">  <div class="network-container network-hero-content"><span class="network-label">
+  SINDH YOUTH LITERATURE FESTIVAL
+</span>
 
-<section class="container">
+<h1>
+  Provincial<br>
+  Literary Network
+</h1>
 
-  <div class="heading">
-    <h2>Six Proposed Divisional Networks</h2>
-    <p>
-      Regional coordination across the proposed six divisions.
-      Final administrative coverage will be confirmed by SYLF.
-    </p>
-  </div>
+<p>
+  A province-wide framework for connecting young writers,
+  students, researchers, educational institutions and
+  literary communities through collaboration, cultural
+  engagement and shared intellectual development.
+</p>
 
-  <div class="division-grid">
+<a href="#network-structure">
+  Explore Network Structure
+</a>
 
-    <div class="division">
-      <h3>Karachi Division</h3>
-      <p>District and university-level literary coordination.</p>
-    </div>
+  </div></section><!-- INTRODUCTION --><section class="network-section">  <div class="network-container network-overview"><div>
 
-    <div class="division">
-      <h3>Hyderabad Division</h3>
-      <p>Connecting writers, students and literary communities.</p>
-    </div>
+  <span class="network-label">OUR PROVINCIAL INITIATIVE</span>
 
-    <div class="division">
-      <h3>Mirpurkhas Division</h3>
-      <p>Developing local youth and literary representation.</p>
-    </div>
+  <h2>
+    Connecting Communities Across Sindh.
+  </h2>
 
-    <div class="division">
-      <h3>Shaheed Benazirabad Division</h3>
-      <p>Promoting regional literary participation.</p>
-    </div>
+</div>
 
-    <div class="division">
-      <h3>Sukkur Division</h3>
-      <p>Building connections between districts and institutions.</p>
-    </div>
-
-    <div class="division">
-      <h3>Larkana Division</h3>
-      <p>Supporting literary engagement and emerging writers.</p>
-    </div>
-
-  </div>
-</section>
-
-<section class="container">
-
-  <div class="heading">
-    <h2>Proposed Team Structure</h2>
-    <p>Initial planning model for provincial expansion.</p>
-  </div>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="number">1</div>
-      <h3>Provincial Leadership</h3>
-      <p>Provincial Coordinator, Deputy Coordinator,
-      General Secretary and Information Secretary.</p>
-    </div>
-
-    <div class="card">
-      <div class="number">6</div>
-      <h3>Divisional Coordinators</h3>
-      <p>One proposed coordinator for each division.</p>
-    </div>
-
-    <div class="card">
-      <div class="number">30</div>
-      <h3>District Coordinators</h3>
-      <p>Initial proposed district representation.</p>
-    </div>
-
-    <div class="card">
-      <div class="number">60</div>
-      <h3>District Members</h3>
-      <p>Two proposed members per district as an initial target.</p>
-    </div>
-
-    <div class="card">
-      <div class="number">12</div>
-      <h3>University Representatives</h3>
-      <p>Connecting educational institutions with SYLF.</p>
-    </div>
-
-  </div>
-
-  <div class="note">
-    <strong>Planning Target:</strong> 112 members in the initial
-    proposed structure. This is a planning estimate, not an
-    approved membership list. District coverage and appointments
-    will be finalized after organizational review.
-  </div>
-
-</section>
-
-<section class="container">
-
-  <div class="heading">
-    <h2>Why Join Team B?</h2>
-    <p>Become part of a growing literary and cultural network.</p>
-  </div>
-
-  <div class="steps">
-    <strong>What members can contribute:</strong><br>
-    • Promote literature, reading and creative writing.<br>
-    • Connect young writers with senior literary personalities.<br>
-    • Organize local literary gatherings and discussions.<br>
-    • Encourage university and college participation.<br>
-    • Discover emerging poets, writers and researchers.<br>
-    • Support cultural and educational initiatives.<br>
-    • Represent local literary communities across Sindh.
-  </div>
-
-</section>
-
-<section class="cta">
-
-  <h2>Become Part of Team B</h2>
+<div class="network-overview-text">
 
   <p>
-    Are you a student, writer, poet, researcher or
-    literature enthusiast? Join the Sindh Youth Literature
-    Festival Provincial Network and contribute to a
-    stronger literary community.
+    The Sindh Youth Literature Festival Provincial Network
+    is a proposed organisational framework for expanding
+    literary engagement and youth participation across
+    the province.
   </p>
 
-  <a href="join-network.html" class="button">
-    Join Our Network
-  </a>
+  <p>
+    The network seeks to connect local literary communities,
+    educational institutions, emerging writers, poets,
+    researchers and cultural contributors through a
+    coordinated regional structure.
+  </p>
 
-</section>
+  <p>
+    Its broader purpose is to strengthen institutional
+    connections, encourage intellectual exchange and
+    create opportunities for meaningful participation
+    in literature, education and culture.
+  </p>
 
-</main>
+</div>
 
-<footer>
-  <p>Sindh Youth Literature Festival</p>
-  <p>Literature • Youth • Culture • Creativity</p>
-  <a href="index.html">Back to Home</a>
-</footer>
+  </div></section><!-- ORGANISATIONAL STRUCTURE --><section class="network-section network-structure"
+id="network-structure">  <div class="network-container"><div class="network-section-heading">
 
-</body>
+  <span class="network-label">ORGANISATIONAL FRAMEWORK</span>
+
+  <h2>Provincial Network Structure</h2>
+
+  <p>
+    A coordinated framework connecting provincial
+    leadership, regional representatives and local
+    literary communities.
+  </p>
+
+</div>
+
+<div class="network-structure-grid">
+
+  <article class="network-structure-card">
+
+    <h3>Provincial Coordination</h3>
+
+    <p>
+      Strategic planning, institutional communication,
+      policy coordination and overall supervision
+      of provincial network activities.
+    </p>
+
+  </article>
+
+  <article class="network-structure-card">
+
+    <h3>Divisional Coordination</h3>
+
+    <p>
+      Regional communication, divisional engagement
+      and coordination between district-level
+      representatives.
+    </p>
+
+  </article>
+
+  <article class="network-structure-card">
+
+    <h3>District Representation</h3>
+
+    <p>
+      Local community engagement, district-level
+      literary initiatives and coordination
+      with educational institutions.
+    </p>
+
+  </article>
+
+  <article class="network-structure-card">
+
+    <h3>Institutional Representation</h3>
+
+    <p>
+      Engagement with universities, colleges,
+      educational organisations and student
+      communities.
+    </p>
+
+  </article>
+
+  <article class="network-structure-card">
+
+    <h3>Literary Coordination</h3>
+
+    <p>
+      Connecting poets, writers, researchers,
+      translators and emerging literary contributors.
+    </p>
+
+  </article>
+
+  <article class="network-structure-card">
+
+    <h3>Community Engagement</h3>
+
+    <p>
+      Encouraging participation, collaboration
+      and regional involvement in youth-focused
+      literary and cultural activities.
+    </p>
+
+  </article>
+
+</div>
+
+  </div></section><!-- DIVISIONAL NETWORK --><section class="network-section">  <div class="network-container"><div class="network-section-heading">
+
+  <span class="network-label">REGIONAL REPRESENTATION</span>
+
+  <h2>Divisional Network</h2>
+
+  <p>
+    The proposed provincial framework covers the
+    following administrative divisions of Sindh.
+  </p>
+
+</div>
+
+<div class="network-divisions">
+
+  <article class="network-division">
+    <span>Regional Network</span>
+    <h3>Karachi Division</h3>
+    <p>
+      Developing connections between urban literary
+      communities, educational institutions and
+      emerging creative contributors.
+    </p>
+  </article>
+
+  <article class="network-division">
+    <span>Regional Network</span>
+    <h3>Hyderabad Division</h3>
+    <p>
+      Strengthening literary engagement and
+      institutional connections across the region.
+    </p>
+  </article>
+
+  <article class="network-division">
+    <span>Regional Network</span>
+    <h3>Mirpurkhas Division</h3>
+    <p>
+      Encouraging regional participation and
+      opportunities for emerging literary voices.
+    </p>
+  </article>
+
+  <article class="network-division">
+    <span>Regional Network</span>
+    <h3>Shaheed Benazirabad Division</h3>
+    <p>
+      Connecting educational institutions,
+      young contributors and local literary communities.
+    </p>
+  </article>
+
+  <article class="network-division">
+    <span>Regional Network</span>
+    <h3>Sukkur Division</h3>
+    <p>
+      Promoting regional collaboration and
+      district-level literary engagement.
+    </p>
+  </article>
+
+  <article class="network-division">
+    <span>Regional Network</span>
+    <h3>Larkana Division</h3>
+    <p>
+      Supporting literary participation,
+      youth engagement and cultural initiatives.
+    </p>
+  </article>
+
+</div>
+
+  </div></section><!-- RESPONSIBILITIES --><section class="network-section network-responsibilities">  <div class="network-container"><div class="network-section-heading">
+
+  <span class="network-label">SCOPE OF WORK</span>
+
+  <h2>Areas of Engagement</h2>
+
+  <p>
+    The provincial network is intended to facilitate
+    meaningful work across the following areas.
+  </p>
+
+</div>
+
+<div class="network-responsibility-grid">
+
+  <article class="network-responsibility">
+
+    <h3>Literary Development</h3>
+
+    <p>
+      Promote reading, creative writing, poetry,
+      research and literary discussions.
+    </p>
+
+  </article>
+
+  <article class="network-responsibility">
+
+    <h3>Youth Participation</h3>
+
+    <p>
+      Encourage students and emerging contributors
+      to participate in intellectual and cultural activities.
+    </p>
+
+  </article>
+
+  <article class="network-responsibility">
+
+    <h3>Institutional Collaboration</h3>
+
+    <p>
+      Develop working relationships with universities,
+      colleges and relevant educational organisations.
+    </p>
+
+  </article>
+
+  <article class="network-responsibility">
+
+    <h3>Regional Engagement</h3>
+
+    <p>
+      Facilitate literary activities and connections
+      at divisional and district levels.
+    </p>
+
+  </article>
+
+  <article class="network-responsibility">
+
+    <h3>Research and Documentation</h3>
+
+    <p>
+      Encourage documentation of emerging talent,
+      literary activities and regional contributions.
+    </p>
+
+  </article>
+
+  <article class="network-responsibility">
+
+    <h3>Cultural Collaboration</h3>
+
+    <p>
+      Support initiatives connecting literature,
+      language, arts and cultural heritage.
+    </p>
+
+  </article>
+
+</div>
+
+  </div></section><!-- PARTICIPATION --><section class="network-section network-participation">  <div class="network-container"><div class="network-section-heading">
+
+  <span class="network-label">PARTICIPATION</span>
+
+  <h2>A Network Built Through Collaboration</h2>
+
+  <p>
+    The network aims to bring together individuals
+    and institutions contributing to literary
+    and youth development.
+  </p>
+
+</div>
+
+<div class="network-participation-grid">
+
+  <article class="network-participation-card">
+
+    <h3>Writers and Poets</h3>
+
+    <p>
+      Literary contributors interested in promoting
+      reading, writing, poetry and intellectual exchange.
+    </p>
+
+  </article>
+
+  <article class="network-participation-card">
+
+    <h3>Students and Researchers</h3>
+
+    <p>
+      Young people interested in literature,
+      education, academic research and cultural studies.
+    </p>
+
+  </article>
+
+  <article class="network-participation-card">
+
+    <h3>Educational Institutions</h3>
+
+    <p>
+      Universities, colleges and academic communities
+      interested in collaborative literary initiatives.
+    </p>
+
+  </article>
+
+</div>
+
+<div class="network-note">
+
+  <strong>Institutional Note:</strong>
+
+  The provincial network structure is a proposed
+  organisational framework. Formal appointments,
+  membership records and regional representation
+  will be published only after official confirmation
+  by the SYLF administration.
+
+</div>
+
+  </div></section><!-- CONTACT --><section class="network-cta">  <span class="network-label">
+    CONNECT WITH SYLF
+  </span>  <h2>
+    Strengthening Literary Connections Across Sindh.
+  </h2>  <p>
+    For institutional collaboration, regional coordination
+    and information about the Provincial Network,
+    connect with the Sindh Youth Literature Festival.
+  </p>  <a href="contact.html">
+    Contact the SYLF Administration
+  </a></section></main><!-- FOOTER --><footer class="network-footer">  <p>
+    <strong>Sindh Youth Literature Festival</strong>
+  </p>  <p>
+    Youth Development • Literature • Culture • Collaboration
+  </p>  <p>
+    © 2026 Sindh Youth Literature Festival.
+    All Rights Reserved.
+  </p><a href="index.html">Back to Home</a>
+
+</footer></body>
 </html>
