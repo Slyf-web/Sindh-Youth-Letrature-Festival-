@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sponsors &amp; Partners | SYLF — Celebrating Youth, Inspiring Literature</title>
+<meta name="description" content="Institutional partners and sponsors supporting the Sindh Youth Literature Festival — a movement empowering young voices through literature, culture and ideas.">
+<meta name="theme-color" content="#1a1a4e">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --indigo:#1a1a4e;
+  --indigo-deep:#0e0e2c;
+  --crimson:#b8243c;
+  --crimson-bright:#d92e4a;
+  --cream:#faf3e8;
+  --cream-warm:#f4e9d4;
+  --gold:#d4a04c;
+  --gold-light:#e8c176;
+  --white:#ffffff;
+  --ink:#151520;
+  --muted:#6b6b7e;
+  --line:rgba(26,26,78,.12);
+  --serif:'Playfair Display',serif;
+  --sans:'DM Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.container{width:min(1240px,90%);margin:auto}
+
+/* HEADER */
+.site-header{position:absolute;top:0;left:0;right:0;z-index:1000;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12);background:linear-gradient(to bottom,rgba(14,14,44,.65),transparent)}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--cream)}
+.logo-mark{width:44px;height:44px;display:grid;place-items:center;background:var(--crimson);color:var(--cream);font-family:var(--serif);font-size:23px;font-weight:800;position:relative}
+.logo-mark::before,.logo-mark::after{content:"";position:absolute;width:6px;height:6px;background:var(--gold)}
+.logo-mark::before{top:4px;right:4px}
+.logo-mark::after{bottom:4px;left:4px}
+.logo-text strong{display:block;font-family:var(--serif);font-size:21px;font-weight:800;line-height:1}
+.logo-text small{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-light)}
+.main-nav{display:flex;align-items:center;gap:20px}
+.main-nav a{font-size:13px;font-weight:600;color:rgba(250,243,232,.88);transition:.25s}
+.main-nav a:hover,.main-nav a.active{color:var(--gold-light)}
+.nav-cta{padding:10px 20px;background:var(--crimson);color:var(--cream) !important;font-weight:700 !important;border-radius:2px}
+.nav-cta:hover{background:var(--crimson-bright)}
+.menu-toggle{display:none;color:var(--cream);font-size:26px;padding:6px 10px}
+
+/* HERO */
+.sponsors-hero{
+  padding:170px 0 90px;color:var(--cream);position:relative;overflow:hidden;
+  background-color:var(--indigo-deep);
+  background-image:
+    radial-gradient(circle at 15% 20%,rgba(184,36,60,.35),transparent 40%),
+    radial-gradient(circle at 85% 80%,rgba(212,160,76,.25),transparent 45%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 30px);
+}
+.sponsors-hero h1{font-family:var(--serif);font-size:clamp(42px,6vw,78px);font-weight:800;line-height:1.05;letter-spacing:-1.5px;margin-bottom:18px}
+.sponsors-hero h1 em{font-style:italic;color:var(--gold-light)}
+.sponsors-hero p{max-width:620px;font-size:16px;color:rgba(250,243,232,.8)}
+.eyebrow{display:inline-block;color:var(--gold-light);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
+
+/* SECTIONS */
+.section{padding:90px 0}
+.section-head{text-align:center;max-width:720px;margin:0 auto 50px}
+.section-title{font-family:var(--serif);font-size:clamp(30px,4vw,48px);font-weight:700;color:var(--indigo);line-height:1.12;margin-bottom:16px}
+.section-title em{font-style:italic;color:var(--crimson)}
+.section-sub{color:var(--muted);font-size:15px;max-width:580px;margin:0 auto;line-height:1.8}
+
+/* TIERS */
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto}
+.tier-card{
+  background:var(--white);border:1px solid var(--line);
+  border-top:4px solid var(--gold);
+  padding:36px 28px;display:flex;flex-direction:column;
+  transition:.3s;position:relative;
+}
+.tier-card:hover{transform:translateY(-6px);box-shadow:0 20px 45px rgba(26,26,78,.13)}
+.tier-card.featured{border-top-color:var(--crimson);background:linear-gradient(180deg,#fff,#fdf4f5);box-shadow:0 20px 50px rgba(184,36,60,.15)}
+.tier-card.featured::before{content:"MOST POPULAR";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--crimson);color:var(--cream);font-size:9px;font-weight:800;letter-spacing:2px;padding:6px 16px}
+.tier-label{color:var(--crimson);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.tier-card h3{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--indigo);margin-bottom:10px}
+.tier-amount{font-family:var(--serif);font-size:24px;font-weight:800;color:var(--crimson);margin-bottom:4px}
+.tier-list{list-style:none;margin:20px 0 24px;flex:1}
+.tier-list li{position:relative;padding-left:22px;font-size:13.5px;color:#454555;line-height:1.7;margin-bottom:10px}
+.tier-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--crimson);font-weight:800}
+.tier-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;font-size:13px;font-weight:700;background:var(--crimson);color:var(--cream);border-radius:2px;transition:.3s}
+.tier-btn:hover{background:var(--crimson-bright);transform:translateY(-2px)}
+
+/* WHY SPONSOR */
+.why{background:var(--cream-warm)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.why-grid h2{font-family:var(--serif);font-size:clamp(30px,4vw,44px);color:var(--indigo);line-height:1.2;margin-bottom:16px}
+.why-grid p{color:var(--muted);font-size:15px;line-height:1.85;margin-bottom:16px}
+.why-list{list-style:none}
+.why-list li{padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;color:#3a3a4a}
+.why-list li:last-child{border-bottom:none}
+.why-list li::before{content:"◆ ";color:var(--gold);margin-right:8px}
+
+/* CTA */
+.cta{background:var(--crimson);color:var(--cream);padding:80px 0;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0,rgba(255,255,255,.05) 1px,transparent 1px,transparent 25px)}
+.cta .container{position:relative;z-index:1}
+.cta h2{font-family:var(--serif);font-size:clamp(30px,4vw,48px);font-weight:800;line-height:1.1;margin-bottom:16px}
+.cta h2 em{font-style:italic;color:var(--gold-light)}
+.cta p{max-width:560px;margin:0 auto 28px;color:rgba(250,243,232,.88);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;font-size:13px;font-weight:700;letter-spacing:.5px;transition:.3s;border-radius:2px}
+.btn-cream{background:var(--cream);color:var(--crimson)}
+.btn-cream:hover{background:var(--white);transform:translateY(-3px)}
+
+/* FOOTER */
+.site-footer{background:var(--indigo-deep);color:var(--cream);padding:60px 0 26px}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;padding-bottom:40px;border-bottom:1px solid rgba(250,243,232,.1)}
+.footer-about p{color:rgba(250,243,232,.55);font-size:13px;max-width:280px;margin-top:18px}
+.footer-col h4{font-family:var(--serif);font-size:16px;color:var(--gold-light);margin-bottom:18px}
+.footer-col a{display:block;font-size:13px;color:rgba(250,243,232,.6);margin-bottom:11px}
+.footer-col a:hover{color:var(--gold-light)}
+.footer-bottom{padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:12px;color:rgba(250,243,232,.45)}
+
+/* RESPONSIVE */
+@media(max-width:1050px){
+  .menu-toggle{display:block}
+  .main-nav{display:none;position:absolute;top:82px;left:0;right:0;background:var(--indigo-deep);padding:22px 5%;flex-direction:column;align-items:flex-start;gap:16px;border-top:1px solid rgba(250,243,232,.1)}
+  .main-nav.show{display:flex}
+  .main-nav a{font-size:15px}
+  .tier-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:850px){
+  .why-grid{grid-template-columns:1fr;gap:40px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .sponsors-hero{padding:140px 0 70px}
+  .sponsors-hero h1{font-size:38px}
+  .tier-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:30px}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+<div class="container nav-wrap">
+  <a href="index.html" class="logo">
+    <span class="logo-mark">S</span>
+    <span class="logo-text">
+      <strong>SYLF</strong>
+      <small>Sindh Youth Literature Festival</small>
+    </span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="festival.html">Festival</a>
+    <a href="programs.html">Programs</a>
+    <a href="speakers.html">Sindh Literature</a>
+    <a href="talent.html">Young Voices</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="volunteer.html">Volunteer</a>
+    <a href="contact.html">Contact</a>
+    <a href="visitor-registration.html" class="nav-cta">Register</a>
+  </nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="sponsors-hero">
+<div class="container">
+  <span class="eyebrow">Institutional Partners</span>
+  <h1>Sponsors &amp; <em>Partners.</em></h1>
+  <p>Leading organizations, institutions and individuals supporting a movement that empowers young voices through literature, culture and ideas.</p>
+</div>
+</section>
+
+<!-- TIERS -->
+<section class="section">
+<div class="container">
+  <div class="section-head">
+    <span class="eyebrow" style="color:var(--crimson)">◆ Partnership Opportunities</span>
+    <h2 class="section-title">Become a <em>Partner.</em></h2>
+    <p class="section-sub">Support Sindh's youth literary movement — and be recognized across every event, publication and digital platform.</p>
+  </div>
+
+  <div class="tier-grid">
+
+    <div class="tier-card">
+      <div class="tier-label">Silver Partner</div>
+      <h3>Silver</h3>
+      <div class="tier-amount">PKR 100K</div>
+      <ul class="tier-list">
+        <li>Logo on event backdrops</li>
+        <li>Recognition in festival program</li>
+        <li>Social media mentions</li>
+        <li>2 VIP passes</li>
+        <li>Certificate of partnership</li>
+      </ul>
+      <a href="contact.html" class="tier-btn">Inquire →</a>
+    </div>
+
+    <div class="tier-card featured">
+      <div class="tier-label">Gold Partner</div>
+      <h3>Gold</h3>
+      <div class="tier-amount">PKR 250K</div>
+      <ul class="tier-list">
+        <li>Premium logo placement on all material</li>
+        <li>Named session/panel sponsorship</li>
+        <li>Dedicated social media feature</li>
+        <li>5 VIP passes + front-row seating</li>
+        <li>Meet-and-greet with speakers</li>
+        <li>Framed certificate + annual report</li>
+      </ul>
+      <a href="contact.html" class="tier-btn">Inquire →</a>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-label">Main Partner</div>
+      <h3>Title Partner</h3>
+      <div class="tier-amount">Custom</div>
+      <ul class="tier-list">
+        <li>Co-branding across all festival materials</li>
+        <li>Title recognition in event name</li>
+        <li>Keynote stage recognition</li>
+        <li>Full VIP delegation</li>
+        <li>Private dinner with speakers</li>
+        <li>Bespoke engagement opportunities</li>
+      </ul>
+      <a href="contact.html" class="tier-btn">Contact Us →</a>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- WHY SPONSOR -->
+<section class="section why">
+<div class="container">
+  <div class="why-grid">
+    <div>
+      <span class="eyebrow" style="color:var(--crimson)">◆ Why Partner With SYLF</span>
+      <h2>Invest in the Future of <em>Sindh's Literature.</em></h2>
+      <p>Every year, SYLF brings together thousands of young readers, writers, poets, artists and thinkers — creating a vibrant literary community that reaches every district of Sindh.</p>
+    </div>
+    <ul class="why-list">
+      <li>Reach thousands of young readers, writers and creatives</li>
+      <li>Alignment with Sindh's literary and cultural heritage</li>
+      <li>Year-round digital and print visibility</li>
+      <li>Direct engagement with emerging talent</li>
+      <li>Corporate social responsibility (CSR) recognition</li>
+      <li>Tax-deductible contributions (subject to verification)</li>
+      <li>Measurable impact — attendance, media coverage and youth participation</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+<div class="container">
+  <h2>Become a <em>Partner.</em></h2>
+  <p>Support the next generation of Sindh's literary voices — and be part of a movement that celebrates youth, inspires literature.</p>
+  <a href="contact.html" class="btn btn-cream">Contact Us to Partner →</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+<div class="container">
+  <div class="footer-grid">
+    <div class="footer-about">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">S</span>
+        <span class="logo-text">
+          <strong>SYLF</strong>
+          <small>Sindh Youth Literature Festival</small>
+        </span>
+      </a>
+      <p>Youth First, Literature Always — نوجوان پہلے، ادب ہمیشہ۔</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="about.html">About Us</a>
+      <a href="festival.html">The Festival</a>
+      <a href="programs.html">Programs</a>
+      <a href="speakers.html">Sindh Literature</a>
+      <a href="talent.html">Young Voices</a>
+      <a href="gallery.html">Gallery</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <a href="visitor-registration.html">Registration</a>
+      <a href="volunteer.html">Volunteer</a>
+      <a href="network.html">Network</a>
+      <a href="join-network.html">Join Network</a>
+      <a href="sponsors.html">Sponsors</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html">Our Mission</a>
+      <a href="festival.html">Festival Info</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> Sindh Youth Literature Festival. All rights reserved.</p>
+    <p>Crafted with ◆ for the youth of Sindh</p>
+  </div>
+</div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+menuToggle.addEventListener('click', () => mainNav.classList.toggle('show'));
+document.querySelectorAll('.main-nav a').forEach(a => {
+  a.addEventListener('click', () => mainNav.classList.remove('show'));
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
