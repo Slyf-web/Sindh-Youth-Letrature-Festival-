@@ -13,9 +13,6 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 
 <style>
-/* ============================================
-   SYLF — AJRAK YOUTH THEME (HLF Inspired)
-============================================ */
 :root{
   --indigo:#1a1a4e;
   --indigo-deep:#0e0e2c;
@@ -47,539 +44,180 @@ img{max-width:100%;display:block}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .container{width:min(1240px,90%);margin:auto}
 
-/* ── HEADER ── */
+/* HEADER */
 .site-header{
-  position:absolute;
-  top:0;left:0;right:0;
-  z-index:1000;
-  padding:20px 0;
+  position:absolute;top:0;left:0;right:0;
+  z-index:1000;padding:20px 0;
   border-bottom:1px solid rgba(255,255,255,.12);
   background:linear-gradient(to bottom, rgba(14,14,44,.65), transparent);
 }
 .nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .logo{display:flex;align-items:center;gap:12px;color:var(--cream)}
 .logo-mark{
-  width:44px;height:44px;
-  display:grid;place-items:center;
-  background:var(--crimson);
-  color:var(--cream);
-  font-family:var(--serif);
-  font-size:23px;font-weight:800;
-  position:relative;
+  width:44px;height:44px;display:grid;place-items:center;
+  background:var(--crimson);color:var(--cream);
+  font-family:var(--serif);font-size:23px;font-weight:800;position:relative;
 }
-.logo-mark::before,.logo-mark::after{
-  content:"";position:absolute;width:6px;height:6px;background:var(--gold);
-}
+.logo-mark::before,.logo-mark::after{content:"";position:absolute;width:6px;height:6px;background:var(--gold)}
 .logo-mark::before{top:4px;right:4px}
 .logo-mark::after{bottom:4px;left:4px}
-.logo-text strong{
-  display:block;font-family:var(--serif);
-  font-size:21px;font-weight:800;line-height:1;
-}
-.logo-text small{
-  font-size:9px;letter-spacing:2px;
-  text-transform:uppercase;color:var(--gold-light);
-}
-
+.logo-text strong{display:block;font-family:var(--serif);font-size:21px;font-weight:800;line-height:1}
+.logo-text small{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-light)}
 .main-nav{display:flex;align-items:center;gap:20px}
-.main-nav a{
-  font-size:13px;font-weight:600;
-  color:rgba(250,243,232,.88);
-  transition:.25s;
-}
+.main-nav a{font-size:13px;font-weight:600;color:rgba(250,243,232,.88);transition:.25s}
 .main-nav a:hover,.main-nav a.active{color:var(--gold-light)}
-.nav-cta{
-  padding:10px 20px;background:var(--crimson);
-  color:var(--cream) !important;font-weight:700 !important;border-radius:2px;
-}
+.nav-cta{padding:10px 20px;background:var(--crimson);color:var(--cream) !important;font-weight:700 !important;border-radius:2px}
 .nav-cta:hover{background:var(--crimson-bright)}
-
 .menu-toggle{display:none;color:var(--cream);font-size:26px;padding:6px 10px}
 
-/* ============================================
-   HLF-STYLE HERO SLIDER
-============================================ */
-.hero-slider{
-  position:relative;
-  height:100vh;
-  min-height:680px;
-  max-height:900px;
-  overflow:hidden;
-  background:var(--indigo-deep);
-  color:var(--cream);
-}
-
-.slide{
-  position:absolute;
-  inset:0;
-  opacity:0;
-  transition:opacity 1.1s ease;
-  z-index:1;
-}
+/* HERO SLIDER */
+.hero-slider{position:relative;height:100vh;min-height:680px;max-height:900px;overflow:hidden;background:var(--indigo-deep);color:var(--cream)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;z-index:1}
 .slide.active{opacity:1;z-index:2}
-
-/* Background image + watermark crop */
-.slide-bg{
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-}
+.slide-bg{position:absolute;inset:0;overflow:hidden}
+/* height 118% + object-position top = Ayaz Melo neeche wala banner CUT */
 .slide-bg img{
-  width:100%;
-  height:118%;                 /* ✅ bottom 18% (Ayaz Melo banner) is pushed out of frame */
-  object-fit:cover;
-  object-position:center top;  /* ✅ keep faces/top clean */
+  width:100%;height:118%;
+  object-fit:cover;object-position:center top;
   transform:scale(1.02);
   animation:slowZoom 14s ease-out infinite alternate;
 }
-@keyframes slowZoom{
-  from{transform:scale(1.02)}
-  to{transform:scale(1.10)}
-}
-
-/* Dark Ajrak gradient overlay for readable text */
+@keyframes slowZoom{from{transform:scale(1.02)}to{transform:scale(1.10)}}
 .slide::after{
-  content:"";
-  position:absolute;inset:0;
+  content:"";position:absolute;inset:0;
   background:
     linear-gradient(100deg, rgba(14,14,44,.92) 0%, rgba(14,14,44,.72) 42%, rgba(14,14,44,.28) 100%),
     radial-gradient(circle at 15% 85%, rgba(184,36,60,.35), transparent 50%);
   z-index:1;
 }
-
-/* Slide Content */
-.slide-content{
-  position:relative;
-  z-index:3;
-  height:100%;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  padding-top:80px;
-  max-width:760px;
-}
-
+.slide-content{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:80px;max-width:760px}
 .slide-tag{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:7px 15px;
-  background:rgba(212,160,76,.16);
-  border:1px solid rgba(212,160,76,.45);
-  color:var(--gold-light);
-  font-size:11px;font-weight:700;
-  letter-spacing:2.5px;text-transform:uppercase;
-  margin-bottom:22px;
-  align-self:flex-start;
+  display:inline-flex;align-items:center;gap:10px;padding:7px 15px;
+  background:rgba(212,160,76,.16);border:1px solid rgba(212,160,76,.45);
+  color:var(--gold-light);font-size:11px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;margin-bottom:22px;align-self:flex-start;
 }
 .slide-tag::before{content:"◆";color:var(--crimson-bright);font-size:9px}
-
-.slide h1, .slide h2{
-  font-family:var(--serif);
-  font-size:clamp(42px,6.2vw,84px);
-  font-weight:800;
-  line-height:1.02;
-  letter-spacing:-1.5px;
-  margin-bottom:22px;
-}
-.slide h1 em, .slide h2 em{
-  font-style:italic;
-  color:var(--gold-light);
-  font-weight:600;
-  display:inline-block;
-  position:relative;
-}
-.slide h1 em::after, .slide h2 em::after{
-  content:"";position:absolute;left:0;right:0;bottom:4px;
-  height:3px;background:var(--crimson-bright);
-}
-.slide p{
-  font-size:16.5px;
-  line-height:1.8;
-  color:rgba(250,243,232,.86);
-  max-width:560px;
-  margin-bottom:32px;
-}
+.slide h1,.slide h2{font-family:var(--serif);font-size:clamp(42px,6.2vw,84px);font-weight:800;line-height:1.02;letter-spacing:-1.5px;margin-bottom:22px}
+.slide h1 em,.slide h2 em{font-style:italic;color:var(--gold-light);font-weight:600;display:inline-block;position:relative}
+.slide h1 em::after,.slide h2 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--crimson-bright)}
+.slide p{font-size:16.5px;line-height:1.8;color:rgba(250,243,232,.86);max-width:560px;margin-bottom:32px}
 .slide-actions{display:flex;flex-wrap:wrap;gap:14px}
-
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:14px 26px;font-size:13px;font-weight:700;letter-spacing:.5px;
-  transition:.3s;border-radius:2px;
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;font-size:13px;font-weight:700;letter-spacing:.5px;transition:.3s;border-radius:2px}
 .btn-primary{background:var(--crimson);color:var(--cream)}
-.btn-primary:hover{
-  background:var(--crimson-bright);
-  transform:translateY(-3px);
-  box-shadow:0 12px 30px rgba(184,36,60,.4);
-}
+.btn-primary:hover{background:var(--crimson-bright);transform:translateY(-3px);box-shadow:0 12px 30px rgba(184,36,60,.4)}
 .btn-outline{border:1px solid rgba(250,243,232,.5);color:var(--cream)}
 .btn-outline:hover{background:var(--cream);color:var(--indigo-deep)}
-
-/* Slider arrows */
 .slider-arrow{
-  position:absolute;
-  top:50%;transform:translateY(-50%);
-  width:52px;height:52px;
-  background:rgba(14,14,44,.55);
-  border:1px solid rgba(250,243,232,.3);
-  color:var(--cream);
-  font-size:22px;
-  display:grid;place-items:center;
-  z-index:10;
-  transition:.25s;
-  border-radius:2px;
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:52px;height:52px;background:rgba(14,14,44,.55);
+  border:1px solid rgba(250,243,232,.3);color:var(--cream);
+  font-size:22px;display:grid;place-items:center;z-index:10;transition:.25s;border-radius:2px;
 }
-.slider-arrow:hover{
-  background:var(--crimson);
-  border-color:var(--crimson);
-}
+.slider-arrow:hover{background:var(--crimson);border-color:var(--crimson)}
 .slider-arrow.prev{left:22px}
 .slider-arrow.next{right:22px}
-
-/* Slider dots & progress */
-.slider-dots{
-  position:absolute;
-  bottom:38px;left:50%;
-  transform:translateX(-50%);
-  display:flex;gap:10px;
-  z-index:10;
-}
-.slider-dots button{
-  width:34px;height:4px;
-  background:rgba(250,243,232,.3);
-  transition:.3s;border-radius:2px;
-}
-.slider-dots button.active{
-  background:var(--gold);
-  width:52px;
-}
-
-/* HLF style slide counter top-right */
+.slider-dots{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10}
+.slider-dots button{width:34px;height:4px;background:rgba(250,243,232,.3);transition:.3s;border-radius:2px}
+.slider-dots button.active{background:var(--gold);width:52px}
 .slider-counter{
-  position:absolute;
-  top:110px;right:5%;
-  z-index:10;
-  font-family:var(--serif);
-  color:var(--gold-light);
-  font-size:14px;
-  letter-spacing:2px;
-  background:rgba(14,14,44,.5);
-  border:1px solid rgba(212,160,76,.35);
-  padding:8px 14px;
+  position:absolute;top:110px;right:5%;z-index:10;
+  font-family:var(--serif);color:var(--gold-light);font-size:14px;letter-spacing:2px;
+  background:rgba(14,14,44,.5);border:1px solid rgba(212,160,76,.35);padding:8px 14px;
 }
 
-/* ============================================
-   GENERIC SECTIONS
-============================================ */
+/* SECTIONS */
 .section{padding:100px 0;position:relative}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:10px;
-  color:var(--crimson);font-size:11px;font-weight:800;
-  letter-spacing:3px;text-transform:uppercase;
-  margin-bottom:16px;
-}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--crimson);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
 .eyebrow::before{content:"◆";color:var(--gold);font-size:9px}
-.section-title{
-  font-family:var(--serif);
-  font-size:clamp(32px,4.4vw,52px);
-  font-weight:700;color:var(--indigo);
-  line-height:1.12;margin-bottom:18px;letter-spacing:-1px;
-}
+.section-title{font-family:var(--serif);font-size:clamp(32px,4.4vw,52px);font-weight:700;color:var(--indigo);line-height:1.12;margin-bottom:18px;letter-spacing:-1px}
 .section-title em{font-style:italic;color:var(--crimson)}
 .section-sub{color:var(--muted);font-size:15px;max-width:580px;line-height:1.8}
 .section-head{text-align:center;max-width:740px;margin:0 auto 55px}
 .section-head .section-sub{margin:0 auto}
 
-/* ============================================
-   HLF-STYLE ATTRACTIONS (5 cards with image)
-============================================ */
+/* ATTRACTIONS */
 .attractions{background:var(--cream-warm)}
-.attraction-grid{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:18px;
-}
-.attraction-card{
-  background:var(--white);
-  border:1px solid var(--line);
-  border-radius:2px;
-  overflow:hidden;
-  transition:.3s;
-  display:flex;flex-direction:column;
-}
-.attraction-card:hover{
-  transform:translateY(-6px);
-  box-shadow:0 20px 45px rgba(26,26,78,.13);
-  border-color:var(--gold);
-}
-.attraction-img{
-  position:relative;
-  height:170px;
-  overflow:hidden;
-  background:var(--indigo);
-}
-.attraction-img img{
-  width:100%;
-  height:118%;                /* crop watermark */
-  object-fit:cover;
-  object-position:center top;
-  transition:.6s;
-}
+.attraction-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.attraction-card{background:var(--white);border:1px solid var(--line);border-radius:2px;overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.attraction-card:hover{transform:translateY(-6px);box-shadow:0 20px 45px rgba(26,26,78,.13);border-color:var(--gold)}
+.attraction-img{position:relative;height:170px;overflow:hidden;background:var(--indigo)}
+.attraction-img img{width:100%;height:118%;object-fit:cover;object-position:center top;transition:.6s}
 .attraction-card:hover .attraction-img img{transform:scale(1.07)}
+.attraction-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(14,14,44,.65), transparent 55%)}
+.attraction-cat{position:absolute;top:12px;left:12px;background:var(--crimson);color:var(--cream);font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;z-index:2}
+.attraction-body{padding:22px 20px 24px;display:flex;flex-direction:column;flex:1}
+.attraction-body h3{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--indigo);line-height:1.3;margin-bottom:10px}
+.attraction-body p{color:var(--muted);font-size:12.5px;line-height:1.75;flex:1;margin-bottom:14px}
+.attraction-body .text-link{font-size:11.5px;font-weight:800;color:var(--crimson);letter-spacing:.5px}
 
-.attraction-img::after{
-  content:"";
-  position:absolute;inset:0;
-  background:linear-gradient(to top, rgba(14,14,44,.65), transparent 55%);
-}
-.attraction-cat{
-  position:absolute;
-  top:12px;left:12px;
-  background:var(--crimson);
-  color:var(--cream);
-  font-size:9px;font-weight:800;
-  letter-spacing:1.5px;text-transform:uppercase;
-  padding:5px 10px;
-  z-index:2;
-}
-.attraction-body{
-  padding:22px 20px 24px;
-  display:flex;flex-direction:column;flex:1;
-}
-.attraction-body h3{
-  font-family:var(--serif);
-  font-size:19px;font-weight:700;
-  color:var(--indigo);
-  line-height:1.3;
-  margin-bottom:10px;
-}
-.attraction-body p{
-  color:var(--muted);
-  font-size:12.5px;
-  line-height:1.75;
-  flex:1;
-  margin-bottom:14px;
-}
-.attraction-body .text-link{
-  font-size:11.5px;font-weight:800;
-  color:var(--crimson);
-  letter-spacing:.5px;
-}
-
-/* ============================================
-   PASSES (HLF style 3-card pricing)
-============================================ */
-.passes{background:var(--cream)}
-.pass-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:24px;
-  max-width:1100px;
-  margin:0 auto;
-}
-.pass-card{
-  background:var(--white);
-  border:1px solid var(--line);
-  border-top:4px solid var(--gold);
-  border-radius:2px;
-  padding:38px 30px;
-  display:flex;flex-direction:column;
-  transition:.3s;
-  position:relative;
-}
-.pass-card:hover{
-  transform:translateY(-8px);
-  box-shadow:0 25px 55px rgba(26,26,78,.13);
-}
-.pass-card.featured{
-  border-top-color:var(--crimson);
-  background:linear-gradient(180deg, #fff, #fdf4f5);
-  box-shadow:0 25px 55px rgba(184,36,60,.14);
-}
-.pass-card.featured::before{
-  content:"MOST POPULAR";
-  position:absolute;
-  top:-13px;left:50%;transform:translateX(-50%);
-  background:var(--crimson);
-  color:var(--cream);
-  font-size:9px;font-weight:800;
-  letter-spacing:2px;
-  padding:6px 16px;
-}
-.pass-tier{
-  color:var(--crimson);
-  font-size:10px;font-weight:800;
-  letter-spacing:2px;text-transform:uppercase;
-  margin-bottom:8px;
-}
-.pass-card h3{
-  font-family:var(--serif);
-  font-size:26px;font-weight:700;
-  color:var(--indigo);
-  margin-bottom:12px;
-}
-.pass-price{
-  font-family:var(--serif);
-  font-size:32px;font-weight:800;
-  color:var(--crimson);
-  margin-bottom:4px;
-}
-.pass-price small{
-  font-family:var(--sans);
-  font-size:12px;font-weight:600;
-  color:var(--muted);
-  letter-spacing:.5px;
-  margin-left:6px;
-}
-.pass-list{
-  list-style:none;
-  margin:22px 0 26px;
-  flex:1;
-}
-.pass-list li{
-  position:relative;
-  padding-left:22px;
-  font-size:13.5px;
-  color:#454555;
-  line-height:1.7;
-  margin-bottom:10px;
-}
-.pass-list li::before{
-  content:"✓";
-  position:absolute;
-  left:0;top:0;
-  color:var(--crimson);
-  font-weight:800;
-}
-
-/* ============================================
-   TALENT / GALLERY / CTA / FOOTER (same as before)
-============================================ */
+/* TALENT */
 .talent{background:var(--indigo);color:var(--cream)}
 .talent .eyebrow{color:var(--gold-light)}
 .talent .section-title{color:var(--cream)}
 .talent .section-sub{color:rgba(250,243,232,.7)}
 .talent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.talent-card{
-  background:rgba(250,243,232,.06);
-  border:1px solid rgba(250,243,232,.15);
-  overflow:hidden;border-radius:2px;
-  display:flex;flex-direction:column;transition:.35s;
-}
-.talent-card:hover{
-  background:rgba(250,243,232,.1);
-  border-color:var(--gold);
-  transform:translateY(-6px);
-}
+.talent-card{background:rgba(250,243,232,.06);border:1px solid rgba(250,243,232,.15);overflow:hidden;border-radius:2px;display:flex;flex-direction:column;transition:.35s}
+.talent-card:hover{background:rgba(250,243,232,.1);border-color:var(--gold);transform:translateY(-6px)}
 .talent-photo{aspect-ratio:16/10;overflow:hidden;position:relative;background:var(--indigo-deep)}
-.talent-photo img{
-  width:100%;height:118%;object-fit:cover;object-position:center top;
-  transition:.6s;opacity:.9;
-}
+.talent-photo img{width:100%;height:118%;object-fit:cover;object-position:center top;transition:.6s;opacity:.9}
 .talent-card:hover .talent-photo img{transform:scale(1.06);opacity:1}
-.talent-photo::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(to top, rgba(14,14,44,.7), transparent 60%);
-}
+.talent-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(14,14,44,.7), transparent 60%)}
 .talent-body{padding:24px 22px 28px;text-align:center}
 .talent-body h3{font-family:var(--serif);font-size:22px;color:var(--cream);margin-bottom:6px}
-.talent-body .role{
-  color:var(--gold-light);font-size:10px;
-  letter-spacing:2px;text-transform:uppercase;
-  font-weight:700;margin-bottom:10px;
-}
+.talent-body .role{color:var(--gold-light);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:10px}
 .talent-body p{color:rgba(250,243,232,.68);font-size:13px;line-height:1.7}
 
-.gallery{background:var(--cream)}
-.gallery-grid{
-  display:grid;grid-template-columns:1.4fr 1fr 1fr;
-  grid-template-rows:250px 250px;gap:14px;
-}
-.gallery-item{
-  position:relative;overflow:hidden;border-radius:2px;background:var(--indigo);
-}
-.gallery-item:nth-child(1){grid-row:1 / 3}
-.gallery-item img{
-  width:100%;height:118%;object-fit:cover;object-position:center top;
-  transition:.6s;opacity:.9;
-}
-.gallery-item:hover img{transform:scale(1.08);opacity:1}
-.gallery-item::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(to top, rgba(14,14,44,.85), transparent 55%);
-}
-.gallery-item span{
-  position:absolute;bottom:20px;left:20px;
-  color:var(--cream);font-family:var(--serif);
-  font-size:19px;font-weight:600;z-index:2;
-}
+/* PASSES */
+.passes{background:var(--cream)}
+.pass-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto}
+.pass-card{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:2px;padding:38px 30px;display:flex;flex-direction:column;transition:.3s;position:relative}
+.pass-card:hover{transform:translateY(-8px);box-shadow:0 25px 55px rgba(26,26,78,.13)}
+.pass-card.featured{border-top-color:var(--crimson);background:linear-gradient(180deg,#fff,#fdf4f5);box-shadow:0 25px 55px rgba(184,36,60,.14)}
+.pass-card.featured::before{content:"MOST POPULAR";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--crimson);color:var(--cream);font-size:9px;font-weight:800;letter-spacing:2px;padding:6px 16px}
+.pass-tier{color:var(--crimson);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.pass-card h3{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--indigo);margin-bottom:12px}
+.pass-price{font-family:var(--serif);font-size:32px;font-weight:800;color:var(--crimson);margin-bottom:4px}
+.pass-price small{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.5px;margin-left:6px}
+.pass-list{list-style:none;margin:22px 0 26px;flex:1}
+.pass-list li{position:relative;padding-left:22px;font-size:13.5px;color:#454555;line-height:1.7;margin-bottom:10px}
+.pass-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--crimson);font-weight:800}
 
-.cta{
-  background:var(--crimson);color:var(--cream);
-  padding:90px 0;text-align:center;position:relative;overflow:hidden;
-}
-.cta::before{
-  content:"";position:absolute;inset:0;
-  background-image:
-    repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0, rgba(255,255,255,.05) 1px, transparent 1px, transparent 25px);
-}
+/* GALLERY */
+.gallery{background:var(--cream)}
+.gallery-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:250px 250px;gap:14px}
+.gallery-item{position:relative;overflow:hidden;border-radius:2px;background:var(--indigo)}
+.gallery-item:nth-child(1){grid-row:1 / 3}
+.gallery-item img{width:100%;height:118%;object-fit:cover;object-position:center top;transition:.6s;opacity:.9}
+.gallery-item:hover img{transform:scale(1.08);opacity:1}
+.gallery-item::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(14,14,44,.85), transparent 55%)}
+.gallery-item span{position:absolute;bottom:20px;left:20px;color:var(--cream);font-family:var(--serif);font-size:19px;font-weight:600;z-index:2}
+
+/* CTA */
+.cta{background:var(--crimson);color:var(--cream);padding:90px 0;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0, rgba(255,255,255,.05) 1px, transparent 1px, transparent 25px)}
 .cta .container{position:relative;z-index:1}
-.cta h2{
-  font-family:var(--serif);
-  font-size:clamp(34px,4.8vw,58px);
-  font-weight:800;line-height:1.1;margin-bottom:18px;
-}
+.cta h2{font-family:var(--serif);font-size:clamp(34px,4.8vw,58px);font-weight:800;line-height:1.1;margin-bottom:18px}
 .cta h2 em{font-style:italic;color:var(--gold-light)}
 .cta p{max-width:580px;margin:0 auto 30px;color:rgba(250,243,232,.88);font-size:15.5px}
 
-.site-footer{
-  background:var(--indigo-deep);color:var(--cream);
-  padding:70px 0 28px;
-}
-.footer-grid{
-  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;
-  gap:44px;padding-bottom:42px;
-  border-bottom:1px solid rgba(250,243,232,.1);
-}
-.footer-about p{
-  color:rgba(250,243,232,.55);font-size:13px;
-  line-height:1.8;max-width:280px;margin-top:20px;
-}
-.footer-col h4{
-  font-family:var(--serif);font-size:16px;
-  color:var(--gold-light);margin-bottom:18px;
-}
-.footer-col a{
-  display:block;font-size:13px;color:rgba(250,243,232,.6);
-  margin-bottom:11px;transition:.25s;
-}
+/* FOOTER */
+.site-footer{background:var(--indigo-deep);color:var(--cream);padding:70px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;padding-bottom:42px;border-bottom:1px solid rgba(250,243,232,.1)}
+.footer-about p{color:rgba(250,243,232,.55);font-size:13px;line-height:1.8;max-width:280px;margin-top:20px}
+.footer-col h4{font-family:var(--serif);font-size:16px;color:var(--gold-light);margin-bottom:18px}
+.footer-col a{display:block;font-size:13px;color:rgba(250,243,232,.6);margin-bottom:11px;transition:.25s}
 .footer-col a:hover{color:var(--gold-light);padding-left:6px}
-.footer-bottom{
-  padding-top:24px;display:flex;justify-content:space-between;
-  flex-wrap:wrap;gap:14px;font-size:12px;color:rgba(250,243,232,.45);
-}
+.footer-bottom{padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:12px;color:rgba(250,243,232,.45)}
 
-#backToTop{
-  position:fixed;bottom:26px;right:26px;
-  width:46px;height:46px;
-  background:var(--crimson);color:var(--cream);
-  font-size:20px;display:none;z-index:900;border-radius:2px;
-}
+#backToTop{position:fixed;bottom:26px;right:26px;width:46px;height:46px;background:var(--crimson);color:var(--cream);font-size:20px;display:none;z-index:900;border-radius:2px}
 #backToTop:hover{background:var(--crimson-bright)}
 
-/* ============================================
-   RESPONSIVE
-============================================ */
-@media(max-width:1100px){
-  .attraction-grid{grid-template-columns:repeat(3,1fr)}
-}
+/* RESPONSIVE */
+@media(max-width:1100px){.attraction-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1050px){
   .menu-toggle{display:block}
-  .main-nav{
-    display:none;position:absolute;top:82px;left:0;right:0;
-    background:var(--indigo-deep);padding:22px 5%;
-    flex-direction:column;align-items:flex-start;gap:16px;
-    border-top:1px solid rgba(250,243,232,.1);
-  }
+  .main-nav{display:none;position:absolute;top:82px;left:0;right:0;background:var(--indigo-deep);padding:22px 5%;flex-direction:column;align-items:flex-start;gap:16px;border-top:1px solid rgba(250,243,232,.1)}
   .main-nav.show{display:flex}
   .main-nav a{font-size:15px}
   .talent-grid,.pass-grid{grid-template-columns:1fr 1fr}
@@ -593,7 +231,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
-  .hero-slider{min-height:auto;height:auto;padding:0}
+  .hero-slider{min-height:auto;height:auto}
   .slide{position:relative;display:none;min-height:660px}
   .slide.active{display:block}
   .slide-content{padding:140px 0 90px;height:auto}
@@ -616,7 +254,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 </head>
 <body>
 
-<!-- ============ HEADER ============ -->
+<!-- HEADER -->
 <header class="site-header">
 <div class="container nav-wrap">
   <a href="index.html" class="logo">
@@ -642,15 +280,13 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 </div>
 </header>
 
-<!-- ============ HERO SLIDER (HLF Style) ============ -->
+<!-- HERO SLIDER -->
 <section class="hero-slider" id="heroSlider">
 
   <!-- Slide 1 -->
   <div class="slide active">
     <div class="slide-bg">
-      <img src="images/crowd-1.jpg"
-           onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1800&q=85'"
-           alt="Sindhi crowd cheering at literary festival">
+      <img src="FB_IMG_1798344950619.jpg" alt="Sindhi crowd cheering">
     </div>
     <div class="container slide-content">
       <span class="slide-tag">Literature • Culture • Youth • Ideas</span>
@@ -666,9 +302,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   <!-- Slide 2 -->
   <div class="slide">
     <div class="slide-bg">
-      <img src="images/crowd-2.jpg"
-           onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1800&q=85'"
-           alt="Grand literary gathering under colorful tent">
+      <img src="FB_IMG_1798344947795.jpg" alt="Grand literary gathering">
     </div>
     <div class="container slide-content">
       <span class="slide-tag">Grand Gathering</span>
@@ -683,9 +317,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   <!-- Slide 3 -->
   <div class="slide">
     <div class="slide-bg">
-      <img src="images/folk-music.jpg"
-           onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1800&q=85'"
-           alt="Folk music and Sufi performance on stage">
+      <img src="FB_IMG_1798344945676.jpg" alt="Folk music and Sufi performance">
     </div>
     <div class="container slide-content">
       <span class="slide-tag">Voices of Sindh &amp; Sufi Symphony</span>
@@ -700,9 +332,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   <!-- Slide 4 -->
   <div class="slide">
     <div class="slide-bg">
-      <img src="images/sindhi-kids.jpg"
-           onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1800&q=85'"
-           alt="Sindhi youth in traditional Ajrak and topi">
+      <img src="FB_IMG_1798344942666.jpg" alt="Sindhi youth in Ajrak and topi">
     </div>
     <div class="container slide-content">
       <span class="slide-tag">Young Voices</span>
@@ -717,9 +347,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   <!-- Slide 5 -->
   <div class="slide">
     <div class="slide-bg">
-      <img src="images/stage-singer.jpg"
-           onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1800&q=85'"
-           alt="Cultural celebration and stage performance">
+      <img src="FB_IMG_1798344938084.jpg" alt="Cultural celebration and stage performance">
     </div>
     <div class="container slide-content">
       <span class="slide-tag">Culture • Poetry • Living Traditions</span>
@@ -731,14 +359,13 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
     </div>
   </div>
 
-  <!-- Controls -->
   <span class="slider-counter" id="sliderCounter">01 / 05</span>
-  <button class="slider-arrow prev" id="prevSlide" aria-label="Previous slide">‹</button>
-  <button class="slider-arrow next" id="nextSlide" aria-label="Next slide">›</button>
+  <button class="slider-arrow prev" id="prevSlide" aria-label="Previous">‹</button>
+  <button class="slider-arrow next" id="nextSlide" aria-label="Next">›</button>
   <div class="slider-dots" id="sliderDots"></div>
 </section>
 
-<!-- ============ HLF-STYLE ATTRACTIONS (5 cards) ============ -->
+<!-- ATTRACTIONS -->
 <section class="section attractions">
 <div class="container">
   <div class="section-head">
@@ -752,7 +379,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
     <a href="festival.html" class="attraction-card">
       <div class="attraction-img">
         <span class="attraction-cat">Main Hall</span>
-        <img src="images/crowd-3.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80'" alt="Keynote literary dialogue">
+        <img src="FB_IMG_1798344933428.jpg" alt="Keynote literary dialogue">
       </div>
       <div class="attraction-body">
         <h3>Keynote Literary Dialogues</h3>
@@ -764,7 +391,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
     <a href="programs.html" class="attraction-card">
       <div class="attraction-img">
         <span class="attraction-cat">Amphitheatre</span>
-        <img src="images/women-clapping.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80'" alt="Grand Mushaira">
+        <img src="FB_IMG_1798344923734.jpg" alt="Grand Mushaira">
       </div>
       <div class="attraction-body">
         <h3>Grand Mushaira</h3>
@@ -776,7 +403,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
     <a href="speakers.html" class="attraction-card">
       <div class="attraction-img">
         <span class="attraction-cat">Festival Lawn</span>
-        <img src="images/women-smile.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80'" alt="Book fair and signings">
+        <img src="FB_IMG_1798344920898.jpg" alt="Book fair and signings">
       </div>
       <div class="attraction-body">
         <h3>Book Fair &amp; Signings</h3>
@@ -788,7 +415,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
     <a href="talent.html" class="attraction-card">
       <div class="attraction-img">
         <span class="attraction-cat">Starlight Stage</span>
-        <img src="images/folk-dance.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80'" alt="Sufi and folk concert">
+        <img src="FB_IMG_1798344912873.jpg" alt="Sufi and folk concert">
       </div>
       <div class="attraction-body">
         <h3>Sufi &amp; Folk Concert</h3>
@@ -800,7 +427,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
     <a href="programs.html" class="attraction-card">
       <div class="attraction-img">
         <span class="attraction-cat">Studio Forum</span>
-        <img src="images/crowd-1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80'" alt="Media and climate forum">
+        <img src="FB_IMG_1798344910567.jpg" alt="Media and climate forum">
       </div>
       <div class="attraction-body">
         <h3>Media &amp; Climate Forum</h3>
@@ -813,7 +440,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 </div>
 </section>
 
-<!-- ============ TALENT / VOICES OF SINDH ============ -->
+<!-- TALENT / VOICES OF SINDH -->
 <section class="section talent">
 <div class="container">
   <div class="section-head">
@@ -825,7 +452,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   <div class="talent-grid">
     <a href="speakers.html" class="talent-card">
       <div class="talent-photo">
-        <img src="images/sindhi-kids.jpg" alt="Writers of Sindh">
+        <img src="FB_IMG_1798344907833.jpg" alt="Writers of Sindh">
       </div>
       <div class="talent-body">
         <h3>Writers</h3>
@@ -836,7 +463,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
     <a href="speakers.html" class="talent-card">
       <div class="talent-photo">
-        <img src="images/folk-music.jpg" alt="Poets and Mushaira">
+        <img src="FB_IMG_1798344905833.jpg" alt="Poets and Mushaira">
       </div>
       <div class="talent-body">
         <h3>Poets</h3>
@@ -847,7 +474,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
     <a href="speakers.html" class="talent-card">
       <div class="talent-photo">
-        <img src="images/crowd-2.jpg" alt="Thinkers of Sindh">
+        <img src="FB_IMG_1798344903021.jpg" alt="Thinkers of Sindh">
       </div>
       <div class="talent-body">
         <h3>Thinkers</h3>
@@ -863,7 +490,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 </div>
 </section>
 
-<!-- ============ PASSES (HLF style) ============ -->
+<!-- PASSES -->
 <section class="section passes">
 <div class="container">
   <div class="section-head">
@@ -915,7 +542,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 </div>
 </section>
 
-<!-- ============ GALLERY ============ -->
+<!-- GALLERY -->
 <section class="section gallery">
 <div class="container">
   <div class="section-head">
@@ -926,30 +553,30 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
   <div class="gallery-grid">
     <a href="gallery.html" class="gallery-item">
-      <img src="images/crowd-1.jpg" alt="Literary gathering">
+      <img src="FB_IMG_1798344899629.jpg" alt="Literary gathering">
       <span>Literature</span>
     </a>
     <a href="gallery.html" class="gallery-item">
-      <img src="images/folk-dance.jpg" alt="Cultural performance">
+      <img src="FB_IMG_1798344893287.jpg" alt="Cultural performance">
       <span>Culture</span>
     </a>
     <a href="gallery.html" class="gallery-item">
-      <img src="images/women-smile.jpg" alt="Community">
+      <img src="FB_IMG_1798344885677.jpg" alt="Community">
       <span>Community</span>
     </a>
     <a href="gallery.html" class="gallery-item">
-      <img src="images/youth-girl.jpg" alt="Youth">
+      <img src="FB_IMG_1798344888737.jpg" alt="Youth">
       <span>Youth</span>
     </a>
     <a href="gallery.html" class="gallery-item">
-      <img src="images/stage-singer.jpg" alt="Stage">
+      <img src="FB_IMG_1798344880850.jpg" alt="Stage">
       <span>Stage</span>
     </a>
   </div>
 </div>
 </section>
 
-<!-- ============ CTA ============ -->
+<!-- CTA -->
 <section class="cta">
 <div class="container">
   <h2>Your Voice <em>Belongs Here.</em></h2>
@@ -958,7 +585,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 </div>
 </section>
 
-<!-- ============ FOOTER ============ -->
+<!-- FOOTER -->
 <footer class="site-footer">
 <div class="container">
   <div class="footer-grid">
@@ -1009,9 +636,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
 <button id="backToTop" aria-label="Back to top">↑</button>
 
-<!-- ============ SCRIPTS ============ -->
 <script>
-/* Mobile Nav */
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
 menuToggle.addEventListener('click', () => mainNav.classList.toggle('show'));
@@ -1019,10 +644,8 @@ document.querySelectorAll('.main-nav a').forEach(a => {
   a.addEventListener('click', () => mainNav.classList.remove('show'));
 });
 
-/* Year */
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* Back to top */
 const backToTop = document.getElementById('backToTop');
 window.addEventListener('scroll', () => {
   backToTop.style.display = window.scrollY > 400 ? 'block' : 'none';
@@ -1031,22 +654,18 @@ backToTop.addEventListener('click', () => {
   window.scrollTo({top:0, behavior:'smooth'});
 });
 
-/* ============================================
-   HERO SLIDER LOGIC
-============================================ */
+/* HERO SLIDER */
 (function(){
   const slides = document.querySelectorAll('#heroSlider .slide');
   const dotsWrap = document.getElementById('sliderDots');
   const counter = document.getElementById('sliderCounter');
   const prevBtn = document.getElementById('prevSlide');
   const nextBtn = document.getElementById('nextSlide');
-
   if(!slides.length) return;
 
   let current = 0;
   let timer = null;
 
-  // build dots
   slides.forEach((_, i) => {
     const b = document.createElement('button');
     if(i === 0) b.classList.add('active');
@@ -1070,25 +689,22 @@ backToTop.addEventListener('click', () => {
 
   function restart(){
     clearInterval(timer);
-    timer = setInterval(next, 6000); // 6s per slide
+    timer = setInterval(next, 6000);
   }
 
   nextBtn.addEventListener('click', next);
   prevBtn.addEventListener('click', prev);
   restart();
 
-  // Keyboard support
   document.addEventListener('keydown', (e) => {
     if(e.key === 'ArrowRight') next();
     if(e.key === 'ArrowLeft') prev();
   });
 
-  // Pause on hover (desktop)
   const sliderEl = document.getElementById('heroSlider');
   sliderEl.addEventListener('mouseenter', () => clearInterval(timer));
   sliderEl.addEventListener('mouseleave', restart);
 
-  // Touch swipe
   let startX = 0;
   sliderEl.addEventListener('touchstart', e => startX = e.touches[0].clientX, {passive:true});
   sliderEl.addEventListener('touchend', e => {
