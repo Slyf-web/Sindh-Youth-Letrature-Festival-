@@ -253,3 +253,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderTalents();
 });
+const talentProfiles = [
+  // Young Voices
+  // Verified young writers and poets
+
+  // Sindh Literature
+  // Senior and established literary figures
+];
