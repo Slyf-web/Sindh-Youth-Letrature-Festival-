@@ -1,97 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Literary Talent | SYLF</title>
+<title>Young Voices | SYLF — Sindh Youth Literature Festival</title>
+<meta name="description" content="Discover the emerging generation of Sindhi poets, writers, novelists, and young literary voices shaping the future of Sindh's literature.">
+<meta name="theme-color" content="#1a1a4e">
 
-  <meta name="description" content="Explore emerging and established Sindhi poets, writers, authors and literary personalities through the Sindh Youth Literature Festival.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="talent.css">
+<link rel="stylesheet" href="talent.css">
 </head>
 
-<body>
+<body data-directory="young">
 
-  <main>
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+<div class="container nav-wrap">
 
-    <!-- PAGE HERO -->
-    <section class="talent-hero">
-      <div class="talent-hero-content">
-        <span class="eyebrow">SYLF Literary Directory</span>
-        <h1>Discover Literary Voices</h1>
-        <p>
-          Celebrating Sindhi literature through the voices of emerging
-          talents and established literary personalities.
-        </p>
-      </div>
-    </section>
+<a href="index.html" class="logo">
+<span class="logo-mark">S</span>
+<span class="logo-text">
+<strong>SYLF</strong>
+<small>Sindh Youth Literature Festival</small>
+</span>
+</a>
 
-    <!-- TALENT DIRECTORY -->
-    <section class="talent-directory">
+<button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
 
-      <div class="directory-heading">
-        <span class="eyebrow">Explore Our Community</span>
-        <h2>Literary Personalities</h2>
-        <p>
-          Discover poets, writers, authors, researchers and creative
-          voices contributing to Sindhi literature.
-        </p>
-      </div>
+<nav class="main-nav" id="mainNav">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="festival.html">Festival</a>
+<a href="programs.html">Programs</a>
+<a href="speakers.html">Sindh Literature</a>
+<a href="talent.html" class="active">Young Voices</a>
+<a href="gallery.html">Gallery</a>
+<a href="volunteer.html">Volunteer</a>
+<a href="contact.html">Contact</a>
+<a href="visitor-registration.html" class="nav-cta">Register</a>
+</nav>
 
-      <!-- SEARCH -->
-      <div class="talent-controls">
+</div>
+</header>
 
-        <input
-          type="search"
-          id="talent-search"
-          placeholder="Search by name, location or keyword..."
-          aria-label="Search literary personalities"
-        >
+<!-- ============ HERO ============ -->
+<section class="directory-hero">
+<div class="container">
 
-        <!-- GENERATION FILTER -->
-        <div class="generation-filters">
-          <button class="active" data-filter="all">All Voices</button>
-          <button data-filter="young">Young & Emerging</button>
-          <button data-filter="senior">Senior & Established</button>
-        </div>
+<span class="eyebrow">Voices of Tomorrow</span>
 
-        <!-- CATEGORY FILTER -->
-        <select id="talent-category" aria-label="Filter by literary category">
-          <option value="all">All Categories</option>
-          <option value="Poet">Poets</option>
-          <option value="Writer">Writers</option>
-          <option value="Author">Authors</option>
-          <option value="Researcher">Researchers</option>
-          <option value="Artist">Artists</option>
-          <option value="Performer">Performers</option>
-        </select>
+<h1>Young <em>Voices</em><br>
+of Sindh.</h1>
 
-      </div>
+<p>
+Discover the emerging generation of Sindhi poets, writers, novelists, and young creators who are shaping the future of Sindh's literature.
+</p>
 
-      <!-- RESULTS COUNT -->
-      <div class="talent-results-info">
-        <span id="talent-count">Loading personalities...</span>
-      </div>
+</div>
+</section>
 
-      <!-- PROFILE CARDS -->
-      <div id="talent-container" class="talent-grid">
-        <p>Loading literary personalities...</p>
-      </div>
+<!-- ============ DIRECTORY ============ -->
+<main class="directory-main">
+<div class="container">
 
-    </section>
+<!-- Controls -->
+<div class="directory-controls">
 
-  </main>
+<div class="controls-row">
 
-  <!-- JAVASCRIPT FILES -->
-  <script src="talent-card.js"></script>
-  <script src="talent-data.js"></script>
-  <script src="talent-filter.js"></script>
+<input
+  type="search"
+  id="talent-search"
+  class="search-input"
+  placeholder="Search by name, genre, or keyword..."
+  aria-label="Search literary personalities"
+>
+
+<select
+  id="talent-category"
+  class="category-select"
+  aria-label="Filter by category"
+>
+  <option value="all">All Categories</option>
+  <option value="Poet">Poets</option>
+  <option value="Writer">Writers</option>
+  <option value="Novelist">Novelists</option>
+  <option value="Playwright">Playwrights</option>
+  <option value="Short Story Writer">Short Story Writers</option>
+  <option value="Folk Poet">Folk Poets</option>
+  <option value="Translator">Translators</option>
+  <option value="Scholar">Scholars</option>
+</select>
+
+</div>
+
+<div class="generation-tabs">
+  <button class="gen-tab active" data-filter="all">All Voices</button>
+</div>
+
+</div>
+
+<!-- Results info -->
+<div class="results-info">
+<span id="talent-count" class="results-count">Loading…</span>
+<span class="results-note">Search & filters update live</span>
+</div>
+
+<!-- Grid -->
+<div id="talent-container" class="talent-grid">
+<p>Loading literary personalities…</p>
+</div>
+
+</div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+<div class="container">
+
+<div class="footer-grid">
+
+<div class="footer-about">
+<a href="index.html" class="logo">
+<span class="logo-mark">S</span>
+<span class="logo-text">
+<strong>SYLF</strong>
+<small>Sindh Youth Literature Festival</small>
+</span>
+</a>
+<p>
+Empowering young voices, celebrating literary heritage and connecting communities through literature, culture, art and ideas.
+</p>
+</div>
+
+<div class="footer-col">
+<h4>Explore</h4>
+<a href="about.html">About Us</a>
+<a href="festival.html">The Festival</a>
+<a href="programs.html">Programs</a>
+<a href="speakers.html">Sindh Literature</a>
+<a href="talent.html">Young Voices</a>
+<a href="gallery.html">Gallery</a>
+</div>
+
+<div class="footer-col">
+<h4>Get Involved</h4>
+<a href="visitor-registration.html">Registration</a>
+<a href="volunteer.html">Volunteer</a>
+<a href="network.html">Network</a>
+<a href="join-network.html">Join Network</a>
+<a href="sponsors.html">Sponsors</a>
+</div>
+
+<div class="footer-col">
+<h4>Information</h4>
+<a href="contact.html">Contact Us</a>
+<a href="about.html">Our Mission</a>
+<a href="festival.html">Festival Info</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<p>© <span id="year"></span> Sindh Youth Literature Festival. All rights reserved.</p>
+<p>Crafted with ◆ for the youth of Sindh</p>
+</div>
+
+</div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+menuToggle.addEventListener('click', () => mainNav.classList.toggle('show'));
+document.querySelectorAll('.main-nav a').forEach(a => {
+  a.addEventListener('click', () => mainNav.classList.remove('show'));
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+<!-- Load order matters -->
+<script src="talent-data.js"></script>
+<script src="talent-card.js"></script>
+<script src="talent-filter.js"></script>
 
 </body>
 </html>
