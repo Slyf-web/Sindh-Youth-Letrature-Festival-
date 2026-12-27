@@ -1,15 +1,19 @@
-/* =====================================
-   SYLF VOLUNTEER REGISTRATION
-   JavaScript
-===================================== */
+/* ==========================================
+   SINDH YOUTH LITERATURE FESTIVAL
+   VOLUNTEER REGISTRATION SYSTEM
+========================================== */
 
-(() => {
+document.addEventListener("DOMContentLoaded", function () {
 
     const form = document.getElementById("volunteerForm");
 
     if (!form) return;
 
-    // VOLUNTEER COMMITTEES
+    const qualification = document.getElementById("qualification");
+    const universityFields = document.getElementById("universityFields");
+    const message = document.getElementById("formMessage");
+
+    // COMMITTEE LIST
 
     const committees = [
         "Registration Committee",
@@ -26,19 +30,18 @@
         "Stall Management Committee"
     ];
 
-    // POPULATE COMMITTEE CHOICES
+    // LOAD COMMITTEE OPTIONS
 
-    const committeeSelects =
-        document.querySelectorAll(".committee-choice");
+    const committeeSelects = document.querySelectorAll(".committee-choice");
 
     committeeSelects.forEach(select => {
 
-        committees.forEach(committee => {
+        committees.forEach(name => {
 
             const option = document.createElement("option");
 
-            option.value = committee;
-            option.textContent = committee;
+            option.value = name;
+            option.textContent = name;
 
             select.appendChild(option);
 
@@ -46,62 +49,54 @@
 
     });
 
-    // PREVENT SAME COMMITTEE SELECTION
+    // THREE DIFFERENT COMMITTEE PREFERENCES
 
     function validateCommittees() {
 
-        const values = [...committeeSelects]
-            .map(select => select.value)
-            .filter(Boolean);
+        const selected = [...committeeSelects]
+            .map(item => item.value)
+            .filter(value => value !== "");
 
-        const unique = new Set(values);
+        const unique = new Set(selected);
 
         committeeSelects.forEach(select => {
-
             select.setCustomValidity("");
-
-            if (unique.size !== values.length) {
-
-                select.setCustomValidity(
-                    "Please select three different committees."
-                );
-
-            }
-
         });
 
+        if (unique.size !== selected.length) {
+
+            committeeSelects.forEach(select => {
+
+                if (select.value) {
+                    select.setCustomValidity(
+                        "Please select different committees."
+                    );
+                }
+
+            });
+
+            return false;
+        }
+
+        return true;
     }
 
     committeeSelects.forEach(select => {
-
         select.addEventListener("change", validateCommittees);
-
     });
 
-
-    // UNIVERSITY DETAILS
-
-    const qualification =
-        document.getElementById("qualification");
-
-    const universityFields =
-        document.getElementById("universityFields");
-
-    const universityInputs =
-        universityFields.querySelectorAll(
-            "input, select"
-        );
+    // UNIVERSITY INFORMATION
 
     function updateUniversityFields() {
 
-        const isUniversityStudent =
+        const universityStudent =
             qualification.value === "University Student";
 
-        universityFields.hidden = !isUniversityStudent;
+        universityFields.hidden = !universityStudent;
 
-        universityInputs.forEach(input => {
+        universityFields.querySelectorAll("input").forEach(input => {
 
-            input.required = isUniversityStudent;
+            input.required = universityStudent;
 
         });
 
@@ -112,60 +107,95 @@
         updateUniversityFields
     );
 
+    updateUniversityFields();
 
-    // CNIC VALIDATION
+    // CNIC FORMAT XXXXX-XXXXXXX-X
 
-    const cnicInput = form.querySelector(
-        '[name="cnic"]'
-    );
+    const cnic = form.querySelector('[name="cnic"]');
 
-    cnicInput.addEventListener("input", () => {
+    cnic.addEventListener("input", function () {
 
-        let value = cnicInput.value.replace(/\D/g, "");
-
-        value = value.slice(0, 13);
+        let value = this.value.replace(/\D/g, "").slice(0, 13);
 
         if (value.length > 5) {
-            value =
-                value.slice(0, 5) +
-                "-" +
-                value.slice(5);
+            value = value.slice(0, 5) + "-" + value.slice(5);
         }
 
         if (value.length > 13) {
-            value =
-                value.slice(0, 13) +
-                "-" +
-                value.slice(13);
+            value = value.slice(0, 13) + "-" + value.slice(13);
         }
 
-        cnicInput.value = value;
+        this.value = value;
 
     });
 
+    cnic.addEventListener("blur", function () {
 
-    // FORM VALIDATION
+        this.setCustomValidity(
+            /^\d{5}-\d{7}-\d{1}$/.test(this.value)
+                ? ""
+                : "Enter a valid CNIC number."
+        );
 
-    form.addEventListener("submit", event => {
+    });
+
+    // PHONE VALIDATION
+
+    const phone = form.querySelector('[name="phone"]');
+
+    phone.addEventListener("input", function () {
+        this.value = this.value.replace(/[^\d+]/g, "").slice(0, 15);
+    });
+
+    // FILE SIZE VALIDATION
+
+    form.addEventListener("change", function (event) {
+
+        if (event.target.type !== "file") return;
+
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        const maxSize = 5 * 1024 * 1024;
+
+        if (file.size > maxSize) {
+
+            alert("File size must not exceed 5 MB.");
+
+            event.target.value = "";
+
+        }
+
+    });
+
+    // FORM SUBMISSION VALIDATION
+
+    form.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
-        validateCommittees();
+        message.textContent = "";
+
+        if (!validateCommittees()) {
+
+            alert("Please select three different committees.");
+
+            return;
+
+        }
 
         if (!form.reportValidity()) {
             return;
         }
 
-        const message =
-            document.getElementById("volunteerMessage");
-
         message.textContent =
-            "Your form has passed validation. Secure document storage and Supabase submission must be configured before applications can be accepted.";
+            "Validation successful. Your application is ready for secure submission.";
 
         message.style.color = "#a71930";
 
+        console.log("Volunteer form validation successful.");
+
     });
 
-    updateUniversityFields();
-
-})();
+});
