@@ -1,70 +1,64 @@
-/* =====================================
-   SYLF TALENT DIRECTORY FILTER SYSTEM
-===================================== */
+/* =========================================
+   SYLF — DIRECTORY FILTER SYSTEM
+========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
+
+  const data = window.SYLF_DATA;
+  if (!data) {
+    console.error("SYLF_DATA not loaded. Check talent-data.js");
+    return;
+  }
+
+  // Detect page mode: "young" | "senior" | "all"
+  const mode = document.body.dataset.directory || "all";
 
   const searchInput = document.getElementById("talent-search");
   const filterButtons = document.querySelectorAll("[data-filter]");
   const categorySelect = document.getElementById("talent-category");
+  const container = document.getElementById("talent-container");
+  const countEl = document.getElementById("talent-count");
+
+  if (!container) {
+    console.error("talent-container not found");
+    return;
+  }
+
+  // Base set based on page
+  let baseData;
+  if (mode === "young") baseData = data.young;
+  else if (mode === "senior") baseData = data.senior;
+  else baseData = data.all;
 
   let activeFilter = "all";
 
   function applyFilters() {
+    const search = searchInput ? searchInput.value.toLowerCase().trim() : "";
+    const category = categorySelect ? categorySelect.value : "all";
 
-    const search = searchInput
-      ? searchInput.value.toLowerCase().trim()
-      : "";
-
-    const category = categorySelect
-      ? categorySelect.value
-      : "all";
-
-    let results = allLiteraryFigures.filter(person => {
-
+    const results = baseData.filter(person => {
       const matchesSearch =
+        !search ||
         (person.name || "").toLowerCase().includes(search) ||
-        (person.category || "").toLowerCase().includes(search) ||
         (person.bio || "").toLowerCase().includes(search) ||
-        (person.location || "").toLowerCase().includes(search);
+        (person.location || "").toLowerCase().includes(search) ||
+        (person.category || "").toLowerCase().includes(search) ||
+        (person.tags || []).some(t => t.toLowerCase().includes(search));
 
       const matchesGeneration =
-        activeFilter === "all" ||
-        person.generation === activeFilter;
+        activeFilter === "all" || person.generation === activeFilter;
 
       const matchesCategory =
-        category === "all" ||
-        person.category === category;
+        category === "all" || (person.tags || []).includes(category);
 
-      return matchesSearch &&
-             matchesGeneration &&
-             matchesCategory;
+      return matchesSearch && matchesGeneration && matchesCategory;
     });
 
-    const container = document.getElementById("talent-container");
+    renderTalentCards(results, container);
 
-    if (!container) return;
-
-    container.innerHTML = "";
-
-    if (results.length === 0) {
-      container.innerHTML = `
-        <div class="no-results">
-          <h3>No Literary Personalities Found</h3>
-          <p>Try another name or search keyword.</p>
-        </div>
-      `;
-      return;
-    }
-
-    results.forEach(person => {
-      container.appendChild(renderTalentCard(person));
-    });
-
-    const count = document.getElementById("talent-count");
-
-    if (count) {
-      count.textContent = `${results.length} Personalities Found`;
+    if (countEl) {
+      const label = results.length === 1 ? "Personality" : "Personalities";
+      countEl.innerHTML = `<em>${results.length}</em> ${label} Found`;
     }
   }
 
@@ -77,23 +71,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   filterButtons.forEach(button => {
-
     button.addEventListener("click", () => {
-
       activeFilter = button.dataset.filter;
-
-      filterButtons.forEach(btn =>
-        btn.classList.remove("active")
-      );
-
+      filterButtons.forEach(btn => btn.classList.remove("active"));
       button.classList.add("active");
-
       applyFilters();
-
     });
-
   });
 
+  // Initial render
   applyFilters();
-
 });
