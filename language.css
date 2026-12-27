@@ -1,0 +1,188 @@
+/* ==========================================
+   SYLF — MULTI-LANGUAGE STYLES
+   RTL support for Urdu & Sindhi
+========================================== */
+
+/* Language Switcher (Header) */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 14px;
+  padding: 3px;
+  background: rgba(250, 243, 232, .12);
+  border: 1px solid rgba(250, 243, 232, .25);
+  border-radius: 4px;
+}
+
+.lang-btn {
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(250, 243, 232, .75);
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: .2s;
+  font-family: 'DM Sans', 'Noto Nastaliq Urdu', sans-serif;
+}
+
+.lang-btn:hover {
+  color: #e8c176;
+  background: rgba(250, 243, 232, .08);
+}
+
+.lang-btn.active {
+  background: #b8243c;
+  color: #faf3e8;
+}
+
+.lang-btn[data-lang="ur"],
+.lang-btn[data-lang="sd"] {
+  font-family: 'Noto Nastaliq Urdu', 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 4px 12px;
+}
+
+/* === Urdu Font === */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap');
+
+/* RTL Layout Adjustments */
+body.lang-ur,
+body.lang-sd {
+  font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'DM Sans', sans-serif;
+}
+
+/* RTL-specific font */
+body.lang-ur,
+body.lang-sd {
+  font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', 'DM Sans', sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+
+/* RTL — headings use Nastaliq */
+body.lang-ur h1,
+body.lang-ur h2,
+body.lang-ur h3,
+body.lang-sd h1,
+body.lang-sd h2,
+body.lang-sd h3 {
+  font-family: 'Noto Nastaliq Urdu', 'Playfair Display', serif;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+/* RTL — nav */
+body.lang-ur .main-nav,
+body.lang-sd .main-nav {
+  direction: rtl;
+}
+
+body.lang-ur .nav-wrap,
+body.lang-sd .nav-wrap {
+  flex-direction: row-reverse;
+}
+
+/* RTL — buttons */
+body.lang-ur .btn,
+body.lang-sd .btn {
+  font-family: 'Noto Nastaliq Urdu', 'DM Sans', sans-serif;
+}
+
+/* RTL — hero */
+body.lang-ur .hero-content,
+body.lang-sd .hero-content {
+  text-align: right;
+}
+
+body.lang-ur .slide-content,
+body.lang-sd .slide-content {
+  text-align: right;
+}
+
+/* RTL — footer */
+body.lang-ur .footer-col,
+body.lang-sd .footer-col {
+  text-align: right;
+}
+
+/* RTL — cards */
+body.lang-ur .program-card,
+body.lang-sd .program-card,
+body.lang-ur .attraction-card,
+body.lang-sd .attraction-card,
+body.lang-ur .talent-card,
+body.lang-sd .talent-card,
+body.lang-ur .pass-card,
+body.lang-sd .pass-card {
+  text-align: right;
+}
+
+/* RTL — list items */
+body.lang-ur ul,
+body.lang-sd ul {
+  padding-right: 20px;
+  padding-left: 0;
+}
+
+/* RTL — flex buttons */
+body.lang-ur .hero-buttons,
+body.lang-sd .hero-buttons {
+  direction: rtl;
+}
+
+/* RTL — section heading */
+body.lang-ur .section-head,
+body.lang-sd .section-head {
+  text-align: center;
+}
+
+/* === Mobile language switcher === */
+@media (max-width: 1050px) {
+  .lang-switcher {
+    position: absolute;
+    top: 20px;
+    right: 80px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lang-switcher {
+    top: 14px;
+    right: 70px;
+    padding: 2px;
+  }
+  .lang-btn {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+  .lang-btn[data-lang="ur"],
+  .lang-btn[data-lang="sd"] {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+}
+
+/* === Smooth font rendering === */
+body.lang-ur,
+body.lang-sd {
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* === Line height for Nastaliq (needs more space) === */
+body.lang-ur p,
+body.lang-sd p {
+  line-height: 2.1;
+}
+
+body.lang-ur h1,
+body.lang-ur h2,
+body.lang-sd h1,
+body.lang-sd h2 {
+  line-height: 1.5;
+}
