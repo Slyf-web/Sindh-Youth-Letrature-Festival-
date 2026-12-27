@@ -1,201 +1,133 @@
-/* ==========================================
-   SINDH YOUTH LITERATURE FESTIVAL
-   VOLUNTEER REGISTRATION SYSTEM
-========================================== */
-
-document.addEventListener("DOMContentLoaded", function () {
-
+document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("volunteerForm");
+    const message = document.getElementById("formMessage");
 
     if (!form) return;
 
-    const qualification = document.getElementById("qualification");
-    const universityFields = document.getElementById("universityFields");
-    const message = document.getElementById("formMessage");
+    const SUPABASE_URL = "https://ixebadhefgraosxamure.supabase.co";
 
-    // COMMITTEE LIST
+    const SUPABASE_KEY = "sb_publishable_-VqtiLQQuMvcc3qzbsSWig_AT2yRmav";
 
-    const committees = [
-        "Registration Committee",
-        "Reception Committee",
-        "Hospitality Committee",
-        "Hall Management Committee",
-        "Stage Management Committee",
-        "Media & Documentation Committee",
-        "Social Media & Digital Committee",
-        "Food & Refreshment Committee",
-        "Volunteer Coordination Committee",
-        "Security & Discipline Committee",
-        "Information Desk Committee",
-        "Stall Management Committee"
-    ];
+    const FUNCTION_URL =
+        `${SUPABASE_URL}/functions/v1/submit-volunteer`;
 
-    // LOAD COMMITTEE OPTIONS
-
-    const committeeSelects = document.querySelectorAll(".committee-choice");
-
-    committeeSelects.forEach(select => {
-
-        committees.forEach(name => {
-
-            const option = document.createElement("option");
-
-            option.value = name;
-            option.textContent = name;
-
-            select.appendChild(option);
-
-        });
-
-    });
-
-    // THREE DIFFERENT COMMITTEE PREFERENCES
-
-    function validateCommittees() {
-
-        const selected = [...committeeSelects]
-            .map(item => item.value)
-            .filter(value => value !== "");
-
-        const unique = new Set(selected);
-
-        committeeSelects.forEach(select => {
-            select.setCustomValidity("");
-        });
-
-        if (unique.size !== selected.length) {
-
-            committeeSelects.forEach(select => {
-
-                if (select.value) {
-                    select.setCustomValidity(
-                        "Please select different committees."
-                    );
-                }
-
-            });
-
-            return false;
-        }
-
-        return true;
+    function showMessage(text, success = false) {
+        message.textContent = text;
+        message.style.color = success ? "green" : "red";
+        message.style.display = "block";
     }
 
-    committeeSelects.forEach(select => {
-        select.addEventListener("change", validateCommittees);
-    });
-
-    // UNIVERSITY INFORMATION
-
-    function updateUniversityFields() {
-
-        const universityStudent =
-            qualification.value === "University Student";
-
-        universityFields.hidden = !universityStudent;
-
-        universityFields.querySelectorAll("input").forEach(input => {
-
-            input.required = universityStudent;
-
-        });
-
-    }
-
-    qualification.addEventListener(
-        "change",
-        updateUniversityFields
-    );
-
-    updateUniversityFields();
-
-    // CNIC FORMAT XXXXX-XXXXXXX-X
-
-    const cnic = form.querySelector('[name="cnic"]');
-
-    cnic.addEventListener("input", function () {
-
-        let value = this.value.replace(/\D/g, "").slice(0, 13);
-
-        if (value.length > 5) {
-            value = value.slice(0, 5) + "-" + value.slice(5);
-        }
-
-        if (value.length > 13) {
-            value = value.slice(0, 13) + "-" + value.slice(13);
-        }
-
-        this.value = value;
-
-    });
-
-    cnic.addEventListener("blur", function () {
-
-        this.setCustomValidity(
-            /^\d{5}-\d{7}-\d{1}$/.test(this.value)
-                ? ""
-                : "Enter a valid CNIC number."
-        );
-
-    });
-
-    // PHONE VALIDATION
-
-    const phone = form.querySelector('[name="phone"]');
-
-    phone.addEventListener("input", function () {
-        this.value = this.value.replace(/[^\d+]/g, "").slice(0, 15);
-    });
-
-    // FILE SIZE VALIDATION
-
-    form.addEventListener("change", function (event) {
-
-        if (event.target.type !== "file") return;
-
-        const file = event.target.files[0];
-
-        if (!file) return;
-
-        const maxSize = 5 * 1024 * 1024;
-
-        if (file.size > maxSize) {
-
-            alert("File size must not exceed 5 MB.");
-
-            event.target.value = "";
-
-        }
-
-    });
-
-    // FORM SUBMISSION VALIDATION
-
-    form.addEventListener("submit", function (event) {
-
+    form.addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        message.textContent = "";
+        const submitButton = form.querySelector(
+            'button[type="submit"], input[type="submit"]'
+        );
 
-        if (!validateCommittees()) {
+        const first = form.querySelector('[name="first_choice"]')?.value;
+        const second = form.querySelector('[name="second_choice"]')?.value;
+        const third = form.querySelector('[name="third_choice"]')?.value;
 
-            alert("Please select three different committees.");
-
+        if (!first || !second || !third) {
+            showMessage("Please select all three committee preferences.");
             return;
-
         }
 
-        if (!form.reportValidity()) {
+        if (new Set([first, second, third]).size !== 3) {
+            showMessage("Please select three different committees.");
             return;
         }
 
-        message.textContent =
-            "Validation successful. Your application is ready for secure submission.";
+        const consent = form.querySelector('[name="consent"]');
 
-        message.style.color = "#a71930";
+        if (!consent || !consent.checked) {
+            showMessage("Please accept the declaration before submitting.");
+            return;
+        }
 
-        console.log("Volunteer form validation successful.");
+        const qualification = form.querySelector(
+            '[name="qualification"]'
+        )?.value;
 
+        if (qualification === "University Student") {
+            const requiredFields = [
+                "university",
+                "department",
+                "current_year",
+                "current_semester"
+            ];
+
+            for (const field of requiredFields) {
+                const input = form.querySelector(`[name="${field}"]`);
+
+                if (!input || !input.value.trim()) {
+                    showMessage("Please complete all university details.");
+                    return;
+                }
+            }
+
+            const universityCard = form.querySelector(
+                '[name="university_card"]'
+            );
+
+            if (!universityCard || !universityCard.files.length) {
+                showMessage("Please upload your university ID card.");
+                return;
+            }
+        }
+
+        const formData = new FormData(form);
+
+        try {
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = "Submitting...";
+            }
+
+            showMessage("Your application is being submitted. Please wait.", true);
+
+            const response = await fetch(FUNCTION_URL, {
+                method: "POST",
+                headers: {
+                    "apikey": SUPABASE_KEY
+                },
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Application submission failed."
+                );
+            }
+
+            showMessage(
+                "Your volunteer application has been submitted successfully!",
+                true
+            );
+
+            form.reset();
+
+            const universityFields =
+                document.getElementById("universityFields");
+
+            if (universityFields) {
+                universityFields.style.display = "none";
+            }
+
+        } catch (error) {
+            console.error("Volunteer submission error:", error);
+
+            showMessage(
+                error.message || "Something went wrong. Please try again."
+            );
+
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = "Submit Application";
+            }
+        }
     });
-
 });
