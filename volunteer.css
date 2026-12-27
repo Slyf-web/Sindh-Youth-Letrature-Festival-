@@ -1,0 +1,248 @@
+/* =================================
+   SYLF VOLUNTEER PAGE
+   Premium Red & Cream Theme
+================================= */
+
+:root {
+    --vol-red: #a71930;
+    --vol-dark-red: #761326;
+    --vol-cream: #fff8ef;
+    --vol-white: #ffffff;
+    --vol-dark: #292323;
+    --vol-muted: #716969;
+    --vol-border: #eadbd5;
+    --vol-shadow: 0 10px 35px rgba(80, 20, 30, 0.09);
+}
+
+body {
+    background: var(--vol-cream);
+}
+
+/* Main page sections */
+
+.volunteer-hero,
+.volunteer-about,
+.volunteer-why,
+.volunteer-benefits,
+.volunteer-committees,
+.volunteer-application {
+    padding: 75px 7%;
+}
+
+.volunteer-hero {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(135deg, rgba(75, 8, 23, .94), rgba(167, 25, 48, .88));
+    border-radius: 0 0 35px 35px;
+}
+
+.volunteer-hero h1 {
+    color: white;
+    font-size: clamp(35px, 6vw, 60px);
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.volunteer-hero p {
+    color: #fff0e9;
+    max-width: 750px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Section headings */
+
+.volunteer-about h2,
+.volunteer-why h2,
+.volunteer-benefits h2,
+.volunteer-committees h2,
+.volunteer-application h2 {
+    color: var(--vol-red);
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.volunteer-about p,
+.volunteer-why p {
+    color: var(--vol-muted);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* Cards */
+
+.volunteer-benefits,
+.volunteer-committees {
+    background: #fff;
+}
+
+.volunteer-benefits .benefit-card,
+.volunteer-committees .committee-card {
+    background: var(--vol-white);
+    border: 1px solid var(--vol-border);
+    border-radius: 16px;
+    padding: 25px;
+    margin: 12px 0;
+    box-shadow: var(--vol-shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.volunteer-benefits .benefit-card:hover,
+.volunteer-committees .committee-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(80, 20, 30, .14);
+}
+
+.volunteer-benefits h3,
+.volunteer-committees h3 {
+    color: var(--vol-red);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.volunteer-benefits p,
+.volunteer-committees p {
+    color: var(--vol-muted);
+    line-height: 1.8;
+}
+
+/* Application form */
+
+.volunteer-application {
+    background: var(--vol-cream);
+}
+
+#volunteerForm {
+    max-width: 950px;
+    margin: 30px auto 0;
+    padding: 35px;
+    background: white;
+    border: 1px solid var(--vol-border);
+    border-radius: 20px;
+    box-shadow: var(--vol-shadow);
+}
+
+#volunteerForm label {
+    display: block;
+    color: var(--vol-dark);
+    font-weight: 700;
+    margin: 18px 0 8px;
+}
+
+#volunteerForm input,
+#volunteerForm select,
+#volunteerForm textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ddceca;
+    border-radius: 9px;
+    background: #fffdfb;
+    color: var(--vol-dark);
+    font-size: 15px;
+    outline: none;
+    transition: border .2s ease, box-shadow .2s ease;
+}
+
+#volunteerForm input:focus,
+#volunteerForm select:focus,
+#volunteerForm textarea:focus {
+    border-color: var(--vol-red);
+    box-shadow: 0 0 0 3px rgba(167, 25, 48, .10);
+}
+
+#volunteerForm input[type="file"] {
+    background: #fff8f5;
+    padding: 11px;
+}
+
+#volunteerForm textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Submit button */
+
+#volunteerForm button,
+#volunteerForm input[type="submit"] {
+    display: inline-block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 10px;
+    background: var(--vol-red);
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .25s ease, transform .25s ease;
+}
+
+#volunteerForm button:hover,
+#volunteerForm input[type="submit"]:hover {
+    background: var(--vol-dark-red);
+    transform: translateY(-2px);
+}
+
+/* Form status message */
+
+#volunteerMessage {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* University fields */
+
+#universityFields {
+    margin-top: 20px;
+    padding: 22px;
+    background: #fff7f3;
+    border: 1px solid var(--vol-border);
+    border-radius: 12px;
+}
+
+/* Language selector */
+
+#volunteerLanguage {
+    padding: 9px 14px;
+    border: 1px solid var(--vol-border);
+    border-radius: 8px;
+    background: white;
+    color: var(--vol-red);
+    font-weight: 600;
+}
+
+/* Responsive mobile design */
+
+@media (max-width: 768px) {
+
+    .volunteer-hero,
+    .volunteer-about,
+    .volunteer-why,
+    .volunteer-benefits,
+    .volunteer-committees,
+    .volunteer-application {
+        padding: 45px 5%;
+    }
+
+    .volunteer-hero {
+        min-height: 350px;
+    }
+
+    #volunteerForm {
+        padding: 22px 17px;
+    }
+
+    .volunteer-hero p {
+        font-size: 16px;
+    }
+}
