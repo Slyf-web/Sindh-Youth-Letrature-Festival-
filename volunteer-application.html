@@ -126,16 +126,14 @@ h1,h2,h3,h4,h5,h6{
 }
 .form-field label .required{color:var(--crimson)}
 
-/* ====== ALL INPUTS + SELECT STYLED ====== */
+/* INPUTS + SELECTS */
 .form-field input,
 .form-field select,
 .form-field textarea{
-  width:100%;
-  padding:14px 16px;
+  width:100%;padding:14px 16px;
   border:1.5px solid var(--line);
   border-radius:4px;
-  font:inherit;
-  font-size:14.5px;
+  font:inherit;font-size:14.5px;
   background:var(--cream);
   color:var(--ink);
   transition:.25s;
@@ -164,7 +162,6 @@ h1,h2,h3,h4,h5,h6{
 .form-field input[type="file"]{padding:12px;font-size:13px;cursor:pointer}
 .form-field small.hint{color:var(--muted);font-size:11.5px;font-style:italic;margin-top:-4px}
 
-/* CONSENT */
 .consent{
   display:flex;align-items:flex-start;gap:10px;
   padding:16px 18px;
@@ -277,10 +274,15 @@ h1,h2,h3,h4,h5,h6{
 </div>
 </section>
 
-<!-- FORM -->
+<!-- FORM SECTION -->
 <section class="form-section">
 <div class="container">
-  <div class="form-container">
+
+  <!-- CLOSED MESSAGE (settings.js controls) -->
+  <div id="registrationClosed" style="display:none;"></div>
+
+  <!-- FORM -->
+  <div class="form-container" id="registrationForm">
     <div class="form-header">
       <h2>VOLUNTEER APPLICATION</h2>
       <p>Fill in your details below. All information is kept confidential and used only for volunteer selection.</p>
@@ -500,6 +502,7 @@ h1,h2,h3,h4,h5,h6{
 
     </form>
   </div>
+
 </div>
 </section>
 
@@ -550,8 +553,11 @@ h1,h2,h3,h4,h5,h6{
 </footer>
 
 <!-- ========== SCRIPTS ========== -->
+<script src="config.js"></script>
+<script src="settings.js"></script>
+
 <script>
-/* ============ MENU ============ */
+/* === MENU === */
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
 menuToggle.addEventListener('click', () => mainNav.classList.toggle('show'));
@@ -560,7 +566,7 @@ document.querySelectorAll('.main-nav a').forEach(a => {
 });
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* ============ SINDH DISTRICTS & TEHSILS ============ */
+/* === DISTRICTS & TEHSILS === */
 const sindhDistricts = {
   "Karachi": ["Karachi Central", "Karachi East", "Karachi South", "Karachi West", "Korangi", "Malir"],
   "Hyderabad": ["Hyderabad City", "Hyderabad Rural", "Latifabad", "Qasimabad"],
@@ -589,7 +595,6 @@ const sindhDistricts = {
   "Naushehro Feroze": ["Naushehro Feroze", "Bhiria", "Kandiaro", "Moro", "Tando Bago"]
 };
 
-/* ============ POPULATE DISTRICTS ============ */
 const districtSelect = document.getElementById('district');
 const tehsilSelect = document.getElementById('tehsil');
 
@@ -600,7 +605,6 @@ Object.keys(sindhDistricts).sort().forEach(d => {
   districtSelect.appendChild(option);
 });
 
-/* ============ DISTRICT → TEHSIL ============ */
 districtSelect.addEventListener('change', () => {
   tehsilSelect.innerHTML = '<option value="">Select tehsil</option>';
   const district = districtSelect.value;
@@ -614,7 +618,7 @@ districtSelect.addEventListener('change', () => {
   }
 });
 
-/* ============ QUALIFICATION → UNIVERSITY FIELDS ============ */
+/* === QUALIFICATION → UNIVERSITY FIELDS === */
 const qualificationSelect = document.getElementById('qualification');
 const universityFields = document.getElementById('universityFields');
 
@@ -626,7 +630,7 @@ qualificationSelect.addEventListener('change', () => {
   });
 });
 
-/* ============ COMMITTEES ============ */
+/* === COMMITTEES === */
 const committees = [
   "Registration Committee",
   "Reception Committee",
@@ -652,7 +656,6 @@ document.querySelectorAll('.committee-choice').forEach(select => {
 });
 </script>
 
-<!-- Volunteer JS for form submission -->
 <script src="volunteer.js"></script>
 
 </body>
