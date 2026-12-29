@@ -40,7 +40,6 @@ img{max-width:100%;display:block}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .container{width:min(1240px,90%);margin:auto}
 
-/* HEADER */
 .site-header{
   position:absolute;top:0;left:0;right:0;z-index:1000;
   padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12);
@@ -65,7 +64,6 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .nav-cta:hover{background:var(--crimson-bright)}
 .menu-toggle{display:none;color:var(--cream);font-size:26px;padding:6px 10px}
 
-/* HERO */
 .reg-hero{
   padding:150px 0 80px;color:var(--cream);position:relative;overflow:hidden;text-align:center;
   background-color:var(--indigo-deep);
@@ -89,11 +87,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 }
 .eyebrow::before{content:"◆";color:var(--crimson-bright);font-size:9px}
 
-/* FORM SECTION */
-.reg-section{
-  padding:70px 0 90px;background:var(--cream);
-  position:relative;overflow:hidden;
-}
+.reg-section{padding:70px 0 90px;background:var(--cream);position:relative;overflow:hidden}
 .reg-section::before{
   content:"";position:absolute;top:-100px;right:-100px;
   width:400px;height:400px;
@@ -119,46 +113,29 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 }
 
 .reg-header{margin-bottom:34px;text-align:center}
-.reg-header h2{
-  font-family:var(--serif);font-size:32px;font-weight:700;
-  color:var(--indigo);margin-bottom:10px;
-}
+.reg-header h2{font-family:var(--serif);font-size:32px;font-weight:700;color:var(--indigo);margin-bottom:10px}
 .reg-header p{color:var(--muted);font-size:14.5px;line-height:1.8;max-width:560px;margin:0 auto}
 
-/* FORM */
 form#visitorForm{display:grid;gap:18px}
-
-.field{
-  display:grid;gap:8px;
-}
-.field label{
-  color:var(--indigo);font-size:13px;font-weight:700;
-  letter-spacing:.5px;text-transform:uppercase;
-}
+.field{display:grid;gap:8px}
+.field label{color:var(--indigo);font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
 .field label .required{color:var(--crimson)}
-
-.field input,
-.field select{
+.field input,.field select{
   width:100%;padding:14px 16px;
   border:1.5px solid var(--line);
   border-radius:4px;
   font:inherit;font-size:14.5px;
-  background:var(--cream);
-  color:var(--ink);
+  background:var(--cream);color:var(--ink);
   transition:.25s;
 }
-.field input:focus,
-.field select:focus{
+.field input:focus,.field select:focus{
   outline:none;
   border-color:var(--crimson);
   background:var(--white);
   box-shadow:0 0 0 3px rgba(184,36,60,.1);
 }
 .field input::placeholder{color:#a5a5b5}
-
-.field-row{
-  display:grid;grid-template-columns:1fr 1fr;gap:18px;
-}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 
 .consent{
   display:flex;align-items:flex-start;gap:10px;
@@ -169,98 +146,56 @@ form#visitorForm{display:grid;gap:18px}
   font-size:13.5px;color:#454555;line-height:1.7;
   cursor:pointer;
 }
-.consent input{
-  width:18px;height:18px;
-  margin-top:2px;
-  accent-color:var(--crimson);
-  cursor:pointer;
-  flex-shrink:0;
-}
+.consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--crimson);cursor:pointer;flex-shrink:0}
 
 .submit-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   padding:18px 32px;
   background:var(--crimson);color:var(--cream);
   font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
-  border-radius:4px;
-  cursor:pointer;
-  transition:.3s;
-  margin-top:8px;
-  width:100%;
+  border-radius:4px;cursor:pointer;transition:.3s;margin-top:8px;width:100%;
 }
 .submit-btn:hover:not(:disabled){
   background:var(--crimson-bright);
   transform:translateY(-2px);
   box-shadow:0 15px 35px rgba(184,36,60,.35);
 }
-.submit-btn:disabled{
-  opacity:.6;cursor:not-allowed;
-}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed}
 
-#message{
-  text-align:center;font-size:14px;font-weight:600;
-  min-height:22px;color:var(--crimson);
-}
+#message{text-align:center;font-size:14px;font-weight:600;min-height:22px;color:var(--crimson)}
 
-/* SUCCESS / QR RESULT */
-#qrResult{
-  display:none;
-  text-align:center;
-  padding:20px 0;
-}
+#qrResult{display:none;text-align:center;padding:20px 0}
 #qrResult.show{display:block}
-
 #qrResult .success-icon{
-  width:80px;height:80px;
-  display:grid;place-items:center;
+  width:80px;height:80px;display:grid;place-items:center;
   background:var(--crimson);color:var(--cream);
-  border-radius:50%;
-  font-size:42px;font-weight:800;
-  margin:0 auto 24px;
-  font-family:var(--serif);
+  border-radius:50%;font-size:42px;font-weight:800;
+  margin:0 auto 24px;font-family:var(--serif);
   box-shadow:0 15px 35px rgba(184,36,60,.3);
 }
-#qrResult h2{
-  font-family:var(--serif);font-size:32px;font-weight:700;
-  color:var(--indigo);margin-bottom:10px;
-}
+#qrResult h2{font-family:var(--serif);font-size:32px;font-weight:700;color:var(--indigo);margin-bottom:10px}
 #qrResult p{color:var(--muted);font-size:14px;margin-bottom:8px}
 
 .qr-wrap{
-  display:inline-block;
-  padding:24px;
-  background:var(--white);
-  border:2px solid var(--gold);
-  border-radius:8px;
-  margin:24px 0;
+  display:inline-block;padding:24px;
+  background:var(--white);border:2px solid var(--gold);border-radius:8px;margin:24px 0;
 }
-#qrcode{
-  display:grid;place-items:center;
-  padding:8px;
-  background:#fff;
-}
+#qrcode{display:grid;place-items:center;padding:8px;background:#fff}
 #qrcode img, #qrcode canvas{display:block !important}
 
 .reg-code{
-  font-family:var(--serif);
-  font-size:32px;font-weight:800;
-  color:var(--crimson);
-  letter-spacing:4px;
-  margin:10px 0 20px;
+  font-family:var(--serif);font-size:32px;font-weight:800;
+  color:var(--crimson);letter-spacing:4px;margin:10px 0 20px;
 }
 
 .print-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:14px 28px;
-  background:var(--indigo);color:var(--cream);
+  padding:14px 28px;background:var(--indigo);color:var(--cream);
   font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
-  border-radius:4px;cursor:pointer;
-  transition:.3s;
-  margin-top:6px;
+  border-radius:4px;cursor:pointer;transition:.3s;margin-top:6px;
 }
 .print-btn:hover{background:var(--indigo-deep);transform:translateY(-2px)}
 
-/* INFO NOTE */
 .info-note{
   margin-top:30px;padding:20px 24px;
   background:var(--cream-warm);
@@ -270,7 +205,6 @@ form#visitorForm{display:grid;gap:18px}
 }
 .info-note strong{color:var(--indigo)}
 
-/* FOOTER */
 .site-footer{background:var(--indigo-deep);color:var(--cream);padding:60px 0 26px}
 .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;padding-bottom:40px;border-bottom:1px solid rgba(250,243,232,.1)}
 .footer-about p{color:rgba(250,243,232,.55);font-size:13px;line-height:1.8;max-width:280px;margin-top:18px}
@@ -279,7 +213,6 @@ form#visitorForm{display:grid;gap:18px}
 .footer-col a:hover{color:var(--gold-light)}
 .footer-bottom{padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:12px;color:rgba(250,243,232,.45)}
 
-/* RESPONSIVE */
 @media(max-width:1050px){
   .menu-toggle{display:block}
   .main-nav{display:none;position:absolute;top:82px;left:0;right:0;background:var(--indigo-deep);padding:22px 5%;flex-direction:column;align-items:flex-start;gap:16px;border-top:1px solid rgba(250,243,232,.1)}
@@ -300,7 +233,6 @@ form#visitorForm{display:grid;gap:18px}
   .reg-code{font-size:26px;letter-spacing:2px}
 }
 
-/* PRINT */
 @media print{
   .site-header,.site-footer,#visitorForm,.info-note,
   .reg-header,.eyebrow,.reg-hero p,.reg-hero h1,
@@ -313,7 +245,6 @@ form#visitorForm{display:grid;gap:18px}
 </head>
 <body>
 
-<!-- HEADER -->
 <header class="site-header">
 <div class="container nav-wrap">
   <a href="index.html" class="logo">
@@ -340,7 +271,6 @@ form#visitorForm{display:grid;gap:18px}
 </div>
 </header>
 
-<!-- HERO -->
 <section class="reg-hero">
 <div class="container">
   <span class="eyebrow">Audience Registration</span>
@@ -349,85 +279,97 @@ form#visitorForm{display:grid;gap:18px}
 </div>
 </section>
 
-<!-- FORM -->
 <section class="reg-section">
 <div class="container">
-  <div class="reg-container">
 
-    <div class="reg-header" id="formHeader">
-      <h2>Audience Registration</h2>
-      <p>Fill in your details to receive your digital QR pass. Your information is kept confidential and used only for festival entry.</p>
-    </div>
-
-    <form id="visitorForm">
-
-      <div class="field">
-        <label for="full_name">Full Name <span class="required">*</span></label>
-        <input type="text" id="full_name" name="full_name" required placeholder="Your full name">
-      </div>
-
-      <div class="field-row">
-        <div class="field">
-          <label for="father_name">Father's Name <span class="required">*</span></label>
-          <input type="text" id="father_name" name="father_name" required placeholder="Father's name">
-        </div>
-        <div class="field">
-          <label for="designation">Designation <span class="required">*</span></label>
-          <input type="text" id="designation" name="designation" required placeholder="e.g. Student, Teacher, Writer">
-        </div>
-      </div>
-
-      <div class="field-row">
-        <div class="field">
-          <label for="city">City <span class="required">*</span></label>
-          <input type="text" id="city" name="city" required placeholder="Your city">
-        </div>
-        <div class="field">
-          <label for="phone">Mobile Number <span class="required">*</span></label>
-          <input type="tel" id="phone" name="phone" required placeholder="+92XXXXXXXXXX">
-        </div>
-      </div>
-
-      <label class="consent">
-        <input type="checkbox" id="consent" name="consent" required>
-        <span>I agree to the festival registration terms and consent to receive festival updates via WhatsApp/SMS. My information will not be shared with third parties.</span>
-      </label>
-
-      <button type="submit" class="submit-btn" id="submitBtn">
-        Submit Registration →
-      </button>
-
-      <p id="message"></p>
-
-    </form>
-
-    <!-- SUCCESS / QR -->
-    <div id="qrResult">
-      <div class="success-icon">✓</div>
-      <h2>Registration Successful!</h2>
-      <p>Your audience QR pass has been generated.</p>
-
-      <div class="qr-wrap">
-        <div id="qrcode"></div>
-      </div>
-
-      <p style="margin-top:0">Your Registration Code:</p>
-      <h3 class="reg-code" id="regCode">—</h3>
-
-      <button class="print-btn" onclick="window.print()">
-        Print / Save Pass
-      </button>
-    </div>
-
-    <div class="info-note" id="infoNote">
-      <strong>Important:</strong> Please save your QR pass on your phone or print it. Show it at the entrance gate for entry to all festival sessions. If you face any issue with registration, contact us via the Contact page.
-    </div>
-
+<!-- CLOSED MESSAGE (settings.js controls) -->
+<div id="registrationClosed" style="display:none;">
+  <div class="reg-container" style="text-align:center;padding:60px 40px;">
+    <div style="font-size:64px;color:var(--crimson);margin-bottom:20px;font-family:var(--serif);">◆</div>
+    <h2 style="font-family:var(--serif);font-size:32px;color:var(--indigo);text-transform:uppercase;margin-bottom:16px;">REGISTRATION CLOSED</h2>
+    <p id="closedMessage" style="color:var(--muted);max-width:500px;margin:0 auto;line-height:1.8;font-size:15px;">
+      Registration is currently closed. Please check back soon.
+    </p>
+    <a href="index.html" style="display:inline-block;margin-top:24px;padding:14px 26px;background:var(--crimson);color:#fff;font-weight:700;text-transform:uppercase;border-radius:4px;">Back to Home</a>
   </div>
+</div>
+
+<!-- FORM (visible when registration is open) -->
+<div class="reg-container" id="registrationForm">
+
+  <div class="reg-header" id="formHeader">
+    <h2>Audience Registration</h2>
+    <p>Fill in your details to receive your digital QR pass. Your information is kept confidential and used only for festival entry.</p>
+  </div>
+
+  <form id="visitorForm">
+
+    <div class="field">
+      <label for="full_name">Full Name <span class="required">*</span></label>
+      <input type="text" id="full_name" name="full_name" required placeholder="Your full name">
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="father_name">Father's Name <span class="required">*</span></label>
+        <input type="text" id="father_name" name="father_name" required placeholder="Father's name">
+      </div>
+      <div class="field">
+        <label for="designation">Designation <span class="required">*</span></label>
+        <input type="text" id="designation" name="designation" required placeholder="e.g. Student, Teacher, Writer">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="city">City <span class="required">*</span></label>
+        <input type="text" id="city" name="city" required placeholder="Your city">
+      </div>
+      <div class="field">
+        <label for="phone">Mobile Number <span class="required">*</span></label>
+        <input type="tel" id="phone" name="phone" required placeholder="+92XXXXXXXXXX">
+      </div>
+    </div>
+
+    <label class="consent">
+      <input type="checkbox" id="consent" name="consent" required>
+      <span>I agree to the festival registration terms and consent to receive festival updates via WhatsApp/SMS. My information will not be shared with third parties.</span>
+    </label>
+
+    <button type="submit" class="submit-btn" id="submitBtn">
+      Submit Registration →
+    </button>
+
+    <p id="message"></p>
+
+  </form>
+
+  <div id="qrResult">
+    <div class="success-icon">✓</div>
+    <h2>Registration Successful!</h2>
+    <p>Your audience QR pass has been generated.</p>
+
+    <div class="qr-wrap">
+      <div id="qrcode"></div>
+    </div>
+
+    <p style="margin-top:0">Your Registration Code:</p>
+    <h3 class="reg-code" id="regCode">—</h3>
+
+    <button class="print-btn" onclick="window.print()">
+      Print / Save Pass
+    </button>
+  </div>
+
+  <div class="info-note" id="infoNote">
+    <strong>Important:</strong> Please save your QR pass on your phone or print it. Show it at the entrance gate for entry to all festival sessions. If you face any issue with registration, contact us via the Contact page.
+  </div>
+
+</div>
+
 </div>
 </section>
 
-<!-- FOOTER -->
 <footer class="site-footer">
 <div class="container">
   <div class="footer-grid">
@@ -441,7 +383,6 @@ form#visitorForm{display:grid;gap:18px}
       </a>
       <p>Youth First, Literature Always — empowering young voices, celebrating literary heritage.</p>
     </div>
-
     <div class="footer-col">
       <h4>Explore</h4>
       <a href="about.html">About Us</a>
@@ -452,7 +393,6 @@ form#visitorForm{display:grid;gap:18px}
       <a href="gallery.html">Gallery</a>
       <a href="archive.html">Archive</a>
     </div>
-
     <div class="footer-col">
       <h4>Get Involved</h4>
       <a href="visitor-registration.html">Registration</a>
@@ -461,7 +401,6 @@ form#visitorForm{display:grid;gap:18px}
       <a href="join-network.html">Join Network</a>
       <a href="sponsors.html">Sponsors</a>
     </div>
-
     <div class="footer-col">
       <h4>Information</h4>
       <a href="contact.html">Contact Us</a>
@@ -469,7 +408,6 @@ form#visitorForm{display:grid;gap:18px}
       <a href="festival.html">Festival Info</a>
     </div>
   </div>
-
   <div class="footer-bottom">
     <p>© <span id="year"></span> Sindh Youth Literature Festival. All rights reserved.</p>
     <p>Crafted with ◆ for the youth of Sindh</p>
@@ -477,8 +415,10 @@ form#visitorForm{display:grid;gap:18px}
 </div>
 </footer>
 
-<!-- SCRIPTS -->
+<!-- ========== SCRIPTS ========== -->
 <script src="config.js"></script>
+<script src="settings.js"></script>
+
 <script>
 /* === Init === */
 const config = window.SYLF_CONFIG;
@@ -510,17 +450,37 @@ document.getElementById("visitorForm").addEventListener("submit", async function
   };
 
   try {
+    /* === Duplicate Check === */
+    const { data: existing } = await db
+      .from("registrations")
+      .select("full_name, registration_code")
+      .eq("phone", payload.phone)
+      .maybeSingle();
+
+    if (existing) {
+      throw new Error(
+        `This mobile number is already registered as "${existing.full_name}". ` +
+        `Registration code: ${existing.registration_code}. ` +
+        `Please contact us if you need help.`
+      );
+    }
+
+    /* === Insert === */
     const { data, error } = await db
       .from("registrations")
       .insert(payload)
       .select("registration_code")
       .single();
 
-    if (error) throw error;
+    if (error) {
+      if (error.code === '23505') {
+        throw new Error('This mobile number is already registered. Please use a different number.');
+      }
+      throw error;
+    }
 
     const code = data.registration_code;
 
-    /* Show success */
     document.getElementById("regCode").textContent = code;
     document.getElementById("qrcode").innerHTML = "";
 
@@ -536,7 +496,6 @@ document.getElementById("visitorForm").addEventListener("submit", async function
       correctLevel: QRCode.CorrectLevel.H
     });
 
-    /* Hide form, show result */
     document.getElementById("visitorForm").hidden = true;
     document.getElementById("formHeader").hidden = true;
     document.getElementById("infoNote").hidden = true;
