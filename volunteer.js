@@ -1,6 +1,6 @@
 /* ==========================================
    SYLF — VOLUNTEER REGISTRATION SYSTEM
-   Supabase Integration (with new fields)
+   Supabase Integration (with all new fields)
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -14,9 +14,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const SUPABASE_KEY = "sb_publishable_-VqtiLQQuMvcc3qzbsSWig_AT2yRmav";
   const FUNCTION_URL = `${SUPABASE_URL}/functions/v1/volunteer-submit`;
 
-  const qualification = document.getElementById("qualification");
-  const universityFields = document.getElementById("universityFields");
-
   /* === CNIC auto-format === */
   const cnic = form.querySelector('[name="cnic"]');
   if (cnic) {
@@ -28,6 +25,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /* === Phone auto-format === */
+  const phone = form.querySelector('[name="phone"]');
+  if (phone) {
+    phone.addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "").slice(0, 11);
+    });
+  }
+
   /* === Message helper === */
   function showMessage(text, success = false) {
     if (!message) { alert(text); return; }
@@ -36,6 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
     message.style.padding = "14px 18px";
     message.style.background = success ? "#e8f5e9" : "#ffe8e8";
     message.style.borderRadius = "4px";
+    message.style.display = "block";
   }
 
   /* === Form submit === */
@@ -70,13 +76,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* === Phone check === */
-    const phone = form.querySelector('[name="phone"]').value;
-    if (!/^03\d{9}$/.test(phone)) {
+    const phoneValue = phone.value;
+    if (!/^03\d{9}$/.test(phoneValue)) {
       showMessage("Please enter a valid Pakistani mobile number (03xxxxxxxxx).");
       return;
     }
 
     /* === University fields check === */
+    const qualification = form.querySelector('[name="qualification"]');
     const isUniversity = qualification?.value === "University Student";
     if (isUniversity) {
       const universityCard = form.querySelector('[name="university_card"]');
@@ -117,7 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const formData = new FormData(form);
 
-      /* ✅ Only apikey header (no Authorization) */
+      /* ✅ Only apikey header */
       const response = await fetch(FUNCTION_URL, {
         method: "POST",
         headers: {
@@ -137,26 +144,12 @@ document.addEventListener("DOMContentLoaded", () => {
         true
       );
 
+      /* Reset form */
       form.reset();
 
-      /* Reset custom dropdowns */
-      document.querySelectorAll('.custom-select').forEach(select => {
-        select.dataset.value = "";
-        select.classList.remove('open');
-        const trigger = select.querySelector('.custom-select-trigger');
-        const span = trigger?.querySelector('span');
-        if (span) {
-          span.textContent = select.dataset.placeholder || "Select";
-          span.classList.add('placeholder');
-          span.classList.remove('selected');
-        }
-        select.querySelectorAll('.custom-select-option').forEach(o => o.classList.remove('selected'));
-        const hidden = select.querySelector('input[type="hidden"]');
-        if (hidden) hidden.value = "";
-      });
-
       /* Hide university fields */
-      if (universityFields) universityFields.hidden = true;
+      const uniFields = document.getElementById("universityFields");
+      if (uniFields) uniFields.hidden = true;
 
     } catch (error) {
       console.error("SYLF Volunteer Error:", error);
