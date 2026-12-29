@@ -20,9 +20,7 @@
   --indigo:#1a1a4e;
   --indigo-deep:#0e0e2c;
   --crimson:#b8243c;
-  --crimson-bright:#d92e4a;
   --cream:#faf3e8;
-  --cream-warm:#f4e9d4;
   --gold:#d4a04c;
   --gold-light:#e8c176;
   --white:#ffffff;
@@ -69,7 +67,7 @@ h1,h2,h3,h4{font-family:var(--serif);text-transform:uppercase;letter-spacing:1.5
 .login-box input{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:4px;font-size:15px;background:var(--cream);font-family:var(--sans);transition:.25s}
 .login-box input:focus{outline:none;border-color:var(--crimson);background:var(--white);box-shadow:0 0 0 3px rgba(184,36,60,.1)}
 .login-box button{width:100%;padding:16px;background:var(--crimson);color:var(--cream);font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:4px;margin-top:10px;transition:.3s}
-.login-box button:hover{background:var(--crimson-bright);transform:translateY(-2px)}
+.login-box button:hover{background:var(--crimson);filter:brightness(1.15)}
 .login-box button:disabled{opacity:.6;cursor:not-allowed}
 #loginMsg{color:var(--crimson);font-size:13px;margin-top:16px;min-height:20px;font-weight:600}
 .login-footer{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);letter-spacing:1px}
@@ -107,10 +105,7 @@ h1,h2,h3,h4{font-family:var(--serif);text-transform:uppercase;letter-spacing:1.5
 .action-btn{padding:12px 22px;background:var(--indigo);color:var(--cream);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;border-radius:4px;cursor:pointer;transition:.25s}
 .action-btn:hover{background:var(--indigo-deep);transform:translateY(-2px)}
 .action-btn.crimson{background:var(--crimson)}
-.action-btn.crimson:hover{background:var(--crimson-bright)}
 .action-btn.gold{background:var(--gold);color:var(--ink)}
-.action-btn.green{background:#176b35;color:var(--cream)}
-.action-btn.red{background:#a40000;color:var(--cream)}
 
 .admin-form{background:var(--white);border:1px solid var(--line);padding:32px;border-radius:4px;margin-bottom:30px}
 .admin-form h3{font-size:20px;color:var(--indigo);margin-bottom:20px}
@@ -147,7 +142,7 @@ h1,h2,h3,h4{font-family:var(--serif);text-transform:uppercase;letter-spacing:1.5
     <h1>SUPER ADMIN</h1>
     <p>SYLF CENTRAL MANAGEMENT</p>
     <div class="field">
-      <label>Email Address</label>
+      <label>Email</label>
       <input type="email" id="adminEmail" placeholder="admin@sylf.org" autocomplete="email">
     </div>
     <div class="field">
@@ -177,19 +172,17 @@ h1,h2,h3,h4{font-family:var(--serif);text-transform:uppercase;letter-spacing:1.5
     <button class="tab" data-tab="family">Family</button>
     <button class="tab" data-tab="volunteers">Volunteers</button>
     <button class="tab" data-tab="announcements">Announcements</button>
-    <button class="tab" data-tab="events">Event Dates</button>
+    <button class="tab" data-tab="events">Events</button>
     <button class="tab" data-tab="settings">Settings</button>
   </div>
 
-  <!-- DASHBOARD -->
   <div class="tab-content active" id="dashboard">
     <div class="stats-grid" id="statsGrid"></div>
     <div class="action-bar">
-      <button class="action-btn crimson" onclick="exportAllPDF()">Download Complete PDF</button>
+      <button class="action-btn crimson" onclick="exportAllPDF()">Complete PDF Report</button>
     </div>
   </div>
 
-  <!-- REGISTRATIONS -->
   <div class="tab-content" id="registrations">
     <div class="action-bar">
       <button class="action-btn crimson" onclick="exportPDF('all')">All</button>
@@ -199,12 +192,11 @@ h1,h2,h3,h4{font-family:var(--serif);text-transform:uppercase;letter-spacing:1.5
       <button class="action-btn gold" onclick="exportPDF('individual')">Individual</button>
     </div>
     <div style="margin-bottom:20px">
-      <input type="text" id="searchReg" placeholder="Search name, phone..." oninput="loadRegistrations()" style="padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--white);width:100%;max-width:400px">
+      <input type="text" id="searchReg" placeholder="Search..." oninput="loadRegistrations()" style="padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--white);width:100%;max-width:400px">
     </div>
     <div id="registrationsTable" class="loading">Loading...</div>
   </div>
 
-  <!-- FAMILY -->
   <div class="tab-content" id="family">
     <div class="action-bar">
       <button class="action-btn crimson" onclick="exportPDF('family')">Family PDF</button>
@@ -213,7 +205,6 @@ h1,h2,h3,h4{font-family:var(--serif);text-transform:uppercase;letter-spacing:1.5
     <div id="familyTable" class="loading">Loading...</div>
   </div>
 
-  <!-- VOLUNTEERS -->
   <div class="tab-content" id="volunteers">
     <div class="action-bar">
       <button class="action-btn crimson" onclick="exportVolunteersPDF('all')">All</button>
@@ -223,7 +214,6 @@ h1,h2,h3,h4{font-family:var(--serif);text-transform:uppercase;letter-spacing:1.5
     <div id="volunteersTable" class="loading">Loading...</div>
   </div>
 
-  <!-- ANNOUNCEMENTS -->
   <div class="tab-content" id="announcements">
     <div class="admin-form">
       <h3>Add Announcement</h3>
@@ -239,7 +229,6 @@ h1,h2,h3,h4{font-family:var(--serif);text-transform:uppercase;letter-spacing:1.5
     <div id="announcementsTable" class="loading">Loading...</div>
   </div>
 
-  <!-- EVENTS -->
   <div class="tab-content" id="events">
     <div class="admin-form">
       <h3>Add Event Date</h3>
@@ -253,14 +242,13 @@ h1,h2,h3,h4{font-family:var(--serif);text-transform:uppercase;letter-spacing:1.5
     <div id="eventsTable" class="loading">Loading...</div>
   </div>
 
-  <!-- SETTINGS -->
   <div class="tab-content" id="settings">
     <div class="settings-grid">
 
       <div class="setting-card">
         <div class="setting-info">
           <h3>Audience Registration</h3>
-          <p>Open or close registration</p>
+          <p>Open / close registration</p>
         </div>
         <div class="toggle-switch" id="toggle-registration" onclick="toggleSetting('registration_open', 'toggle-registration')"></div>
       </div>
@@ -268,7 +256,7 @@ h1,h2,h3,h4{font-family:var(--serif);text-transform:uppercase;letter-spacing:1.5
       <div class="setting-card">
         <div class="setting-info">
           <h3>Volunteer Applications</h3>
-          <p>Open or close volunteer</p>
+          <p>Open / close volunteer form</p>
         </div>
         <div class="toggle-switch" id="toggle-volunteer" onclick="toggleSetting('volunteer_open', 'toggle-volunteer')"></div>
       </div>
@@ -276,7 +264,7 @@ h1,h2,h3,h4{font-family:var(--serif);text-transform:uppercase;letter-spacing:1.5
       <div class="setting-card">
         <div class="setting-info">
           <h3>Network Membership</h3>
-          <p>Open or close network</p>
+          <p>Open / close network form</p>
         </div>
         <div class="toggle-switch" id="toggle-network" onclick="toggleSetting('network_open', 'toggle-network')"></div>
       </div>
@@ -319,12 +307,10 @@ function login() {
   const password = document.getElementById('adminPassword').value;
   const msg = document.getElementById('loginMsg');
   const btn = document.getElementById('loginBtn');
-
   if (!email || !password) { msg.textContent = 'Enter email and password.'; return; }
   btn.disabled = true; btn.textContent = 'SIGNING IN...';
 
   const account = ADMIN_ACCOUNTS.find(a => a.email.toLowerCase() === email && a.password === password);
-
   if (account) {
     currentAdmin = account;
     document.getElementById('adminName').textContent = account.name;
@@ -367,7 +353,6 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-/* === TABS === */
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -377,7 +362,6 @@ document.querySelectorAll('.tab').forEach(tab => {
   });
 });
 
-/* === LOAD ALL === */
 async function loadAll() {
   await loadStats();
   await loadRegistrations();
@@ -388,7 +372,6 @@ async function loadAll() {
   await loadSettings();
 }
 
-/* === STATS === */
 async function loadStats() {
   const { data: regs } = await db.from('registrations').select('*');
   const { data: vols } = await db.from('volunteer_applications').select('*');
@@ -412,7 +395,6 @@ async function loadStats() {
   `;
 }
 
-/* === REGISTRATIONS === */
 async function loadRegistrations() {
   const search = document.getElementById('searchReg')?.value || '';
   let data = allRegistrations;
@@ -446,11 +428,10 @@ async function loadRegistrations() {
   `;
 }
 
-/* === FAMILY === */
 async function loadFamily() {
   const { data: families } = await db.from('registrations').select('*').eq('registration_type', 'family');
   if (!families || families.length === 0) {
-    document.getElementById('familyTable').innerHTML = '<div class="loading">No family registrations found</div>';
+    document.getElementById('familyTable').innerHTML = '<div class="loading">No family registrations</div>';
     return;
   }
   const familyIds = families.map(f => f.id);
@@ -476,10 +457,9 @@ async function loadFamily() {
   `;
 }
 
-/* === VOLUNTEERS === */
 async function loadVolunteers() {
   if (allVolunteers.length === 0) {
-    document.getElementById('volunteersTable').innerHTML = '<div class="loading">No volunteers found</div>';
+    document.getElementById('volunteersTable').innerHTML = '<div class="loading">No volunteers</div>';
     return;
   }
   document.getElementById('volunteersTable').innerHTML = `
@@ -502,18 +482,333 @@ async function loadVolunteers() {
   `;
 }
 
-/* === ANNOUNCEMENTS === */
 async function loadAnnouncements() {
   const { data } = await db.from('announcements').select('*').order('created_at', { ascending: false });
   if (!data || data.length === 0) {
-    document.getElementById('announcementsTable').innerHTML = '<div class="loading">No announcements yet</div>';
+    document.getElementById('announcementsTable').innerHTML = '<div class="loading">No announcements</div>';
     return;
   }
   document.getElementById('announcementsTable').innerHTML = `
     <table class="data-table">
-      <thead><tr><th>Title</th><th>Content</th><th>Priority</th><th>Date</th><th>Action</th></tr></thead>
+      <thead><tr><th>Title</th><th>Content</th><th>Priority</th><th>Date</th></tr></thead>
       <tbody>
         ${data.map(a => `
           <tr>
             <td><strong>${a.title || '—'}</strong></td>
-            <td>${(a.content || '').substring(
+            <td>${(a.content || '').substring(0, 80)}...</td>
+            <td>${a.priority || 'normal'}</td>
+            <td>${new Date(a.created_at).toLocaleDateString()}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+async function addAnnouncement() {
+  const title = document.getElementById('annTitle').value;
+  const content = document.getElementById('annContent').value;
+  const priority = document.getElementById('annPriority').value;
+  if (!title || !content) return alert('Title and content required');
+  await db.from('announcements').insert({ title, content, priority });
+  document.getElementById('annTitle').value = '';
+  document.getElementById('annContent').value = '';
+  loadAnnouncements();
+  alert('Announcement added!');
+}
+
+async function loadEvents() {
+  const { data } = await db.from('event_dates').select('*').order('event_date', { ascending: true });
+  if (!data || data.length === 0) {
+    document.getElementById('eventsTable').innerHTML = '<div class="loading">No events</div>';
+    return;
+  }
+  document.getElementById('eventsTable').innerHTML = `
+    <table class="data-table">
+      <thead><tr><th>Event</th><th>Date</th><th>Time</th><th>Venue</th></tr></thead>
+      <tbody>
+        ${data.map(e => `
+          <tr>
+            <td><strong>${e.event_name || '—'}</strong></td>
+            <td>${e.event_date || '—'}</td>
+            <td>${e.event_time || '—'}</td>
+            <td>${e.venue || '—'}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+async function addEvent() {
+  const event_name = document.getElementById('evName').value;
+  const event_date = document.getElementById('evDate').value;
+  const event_time = document.getElementById('evTime').value;
+  const venue = document.getElementById('evVenue').value;
+  const description = document.getElementById('evDesc').value;
+  if (!event_name || !event_date) return alert('Event name and date required');
+  await db.from('event_dates').insert({ event_name, event_date, event_time, venue, description });
+  document.getElementById('evName').value = '';
+  document.getElementById('evDate').value = '';
+  document.getElementById('evTime').value = '';
+  document.getElementById('evVenue').value = '';
+  document.getElementById('evDesc').value = '';
+  loadEvents();
+  alert('Event added!');
+}
+
+/* === SETTINGS === */
+async function loadSettings() {
+  const { data } = await db.from('site_settings').select('*');
+  if (!data) return;
+  settings = {};
+  data.forEach(s => { settings[s.setting_key] = s.setting_value; });
+
+  const regToggle = document.getElementById('toggle-registration');
+  const volToggle = document.getElementById('toggle-volunteer');
+  const netToggle = document.getElementById('toggle-network');
+  if (regToggle) regToggle.classList.toggle('on', settings.registration_open === 'true');
+  if (volToggle) volToggle.classList.toggle('on', settings.volunteer_open === 'true');
+  if (netToggle) netToggle.classList.toggle('on', settings.network_open === 'true');
+
+  document.getElementById('festName').value = settings.festival_name || '';
+  document.getElementById('festDates').value = settings.festival_dates || '';
+  document.getElementById('festVenue').value = settings.festival_venue || '';
+  document.getElementById('contactEmail').value = settings.contact_email || '';
+  document.getElementById('contactPhone').value = settings.contact_phone || '';
+}
+
+async function toggleSetting(key, toggleId) {
+  const toggle = document.getElementById(toggleId);
+  const newValue = !toggle.classList.contains('on');
+  toggle.classList.toggle('on', newValue);
+
+  const { error } = await db.from('site_settings').upsert({
+    setting_key: key,
+    setting_value: newValue ? 'true' : 'false',
+    setting_type: 'boolean',
+    updated_at: new Date().toISOString()
+  }, { onConflict: 'setting_key' });
+
+  if (error) {
+    alert('Error: ' + error.message);
+    toggle.classList.toggle('on', !newValue);
+  }
+}
+
+async function saveSettings() {
+  const updates = [
+    { key: 'festival_name', value: document.getElementById('festName').value },
+    { key: 'festival_dates', value: document.getElementById('festDates').value },
+    { key: 'festival_venue', value: document.getElementById('festVenue').value },
+    { key: 'contact_email', value: document.getElementById('contactEmail').value },
+    { key: 'contact_phone', value: document.getElementById('contactPhone').value }
+  ];
+
+  for (const u of updates) {
+    await db.from('site_settings').upsert({
+      setting_key: u.key,
+      setting_value: u.value,
+      setting_type: 'text',
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'setting_key' });
+  }
+
+  alert('Settings saved!');
+  loadSettings();
+}
+
+/* === PDF === */
+function createPDF(title, subtitle, columns, rows, filename) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: columns.length > 5 ? 'landscape' : 'portrait' });
+
+  doc.setFillColor(26, 26, 78);
+  doc.rect(0, 0, doc.internal.pageSize.getWidth(), 30, 'F');
+
+  doc.setTextColor(232, 193, 118);
+  doc.setFont('times', 'bold');
+  doc.setFontSize(18);
+  doc.text('SYLF', 14, 12);
+
+  doc.setTextColor(250, 243, 232);
+  doc.setFontSize(10);
+  doc.setFont('times', 'normal');
+  doc.text('Sindh Youth Literature Festival', 14, 19);
+
+  doc.setTextColor(232, 193, 118);
+  doc.setFontSize(10);
+  doc.text(new Date().toLocaleString(), doc.internal.pageSize.getWidth() - 14, 12, { align: 'right' });
+
+  doc.setTextColor(26, 26, 78);
+  doc.setFont('times', 'bold');
+  doc.setFontSize(20);
+  doc.text(title, 14, 42);
+
+  doc.setFontSize(11);
+  doc.setFont('times', 'normal');
+  doc.setTextColor(107, 107, 126);
+  doc.text(subtitle, 14, 49);
+
+  doc.autoTable({
+    startY: 56,
+    head: [columns],
+    body: rows,
+    styles: { fontSize: 8, font: 'times', cellPadding: 3, overflow: 'linebreak' },
+    headStyles: { fillColor: [184, 36, 60], textColor: [250, 243, 232], fontStyle: 'bold', fontSize: 8 },
+    alternateRowStyles: { fillColor: [250, 243, 232] },
+    margin: { top: 56, left: 10, right: 10 }
+  });
+
+  const pageCount = doc.internal.getNumberOfPages();
+  for (let i = 1; i <= pageCount; i++) {
+    doc.setPage(i);
+    doc.setFontSize(8);
+    doc.setTextColor(107, 107, 126);
+    doc.text(
+      `SYLF — Youth First, Literature Always | Page ${i} of ${pageCount}`,
+      doc.internal.pageSize.getWidth() / 2,
+      doc.internal.pageSize.getHeight() - 8,
+      { align: 'center' }
+    );
+  }
+  doc.save(filename);
+}
+
+function exportPDF(type) {
+  let data = [...allRegistrations];
+  let title = 'All Registrations';
+  let filename = 'sylf-all-registrations.pdf';
+
+  if (type === 'male') { data = data.filter(r => r.gender === 'Male'); title = 'Male Registrations'; filename = 'sylf-male.pdf'; }
+  else if (type === 'female') { data = data.filter(r => r.gender === 'Female'); title = 'Female Registrations'; filename = 'sylf-female.pdf'; }
+  else if (type === 'family') { data = data.filter(r => r.registration_type === 'family'); title = 'Family Registrations'; filename = 'sylf-family.pdf'; }
+  else if (type === 'individual') { data = data.filter(r => r.registration_type === 'individual'); title = 'Individual Registrations'; filename = 'sylf-individual.pdf'; }
+  else if (type === 'family-members') {
+    const columns = ['#', 'Family Code', 'Member Name', 'Gender', 'Age', 'CNIC', 'Phone'];
+    const rows = allFamilyMembers.map((m, i) => {
+      const f = allRegistrations.find(r => r.id === m.registration_id);
+      return [i+1, f?.registration_code || '—', m.name || '—', m.gender || '—', m.age || '—', m.cnic || '—', m.phone || '—'];
+    });
+    createPDF('Family Members', `Total: ${allFamilyMembers.length}`, columns, rows, 'sylf-family-members.pdf');
+    return;
+  }
+
+  const subtitle = `Total: ${data.length} — ${new Date().toLocaleDateString()}`;
+  const columns = ['#', 'Code', 'Name', 'Phone', 'City', 'District', 'Type', 'Gender', 'Days', 'Check-in'];
+  const rows = data.map((r, i) => [
+    i+1, r.registration_code || '—', r.full_name || '—', r.phone || '—',
+    r.city || '—', r.district || '—', r.registration_type || 'individual',
+    r.gender || '—', Array.isArray(r.days) ? r.days.join(', ') : '—',
+    r.check_in ? 'Yes' : 'No'
+  ]);
+  createPDF(title, subtitle, columns, rows, filename);
+}
+
+function exportVolunteersPDF(type) {
+  let data = [...allVolunteers];
+  let title = 'All Volunteers';
+  let filename = 'sylf-volunteers.pdf';
+  if (type === 'male') { data = data.filter(v => v.gender === 'Male'); title = 'Male Volunteers'; filename = 'sylf-male-volunteers.pdf'; }
+  else if (type === 'female') { data = data.filter(v => v.gender === 'Female'); title = 'Female Volunteers'; filename = 'sylf-female-volunteers.pdf'; }
+
+  const subtitle = `Total: ${data.length} — ${new Date().toLocaleDateString()}`;
+  const columns = ['#', 'Name', 'Father', 'Phone', 'Gender', 'District', 'Qualification', 'First Choice', 'Status'];
+  const rows = data.map((v, i) => [
+    i+1, v.full_name || v.name || '—', v.father_name || '—', v.phone || '—',
+    v.gender || '—', v.district || '—', v.qualification || '—',
+    v.first_choice || '—', v.status || 'pending'
+  ]);
+  createPDF(title, subtitle, columns, rows, filename);
+}
+
+function exportAllPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'landscape' });
+
+  doc.setFillColor(26, 26, 78);
+  doc.rect(0, 0, doc.internal.pageSize.getWidth(), doc.internal.pageSize.getHeight(), 'F');
+
+  doc.setTextColor(232, 193, 118);
+  doc.setFont('times', 'bold');
+  doc.setFontSize(42);
+  doc.text('SYLF', doc.internal.pageSize.getWidth() / 2, 90, { align: 'center' });
+
+  doc.setFontSize(18);
+  doc.text('SINDH YOUTH LITERATURE FESTIVAL', doc.internal.pageSize.getWidth() / 2, 115, { align: 'center' });
+
+  doc.setFontSize(14);
+  doc.setFont('times', 'normal');
+  doc.setTextColor(250, 243, 232);
+  doc.text('Complete Registration Report', doc.internal.pageSize.getWidth() / 2, 145, { align: 'center' });
+
+  doc.setFontSize(11);
+  doc.text(`Generated: ${new Date().toLocaleString()}`, doc.internal.pageSize.getWidth() / 2, 165, { align: 'center' });
+
+  doc.setFontSize(12);
+  doc.setTextColor(232, 193, 118);
+  doc.text(`Total Registrations: ${allRegistrations.length}`, doc.internal.pageSize.getWidth() / 2, 195, { align: 'center' });
+  doc.text(`Total Volunteers: ${allVolunteers.length}`, doc.internal.pageSize.getWidth() / 2, 210, { align: 'center' });
+
+  doc.addPage();
+
+  doc.setFillColor(26, 26, 78);
+  doc.rect(0, 0, doc.internal.pageSize.getWidth(), 20, 'F');
+  doc.setTextColor(232, 193, 118);
+  doc.setFontSize(14);
+  doc.setFont('times', 'bold');
+  doc.text('ALL REGISTRATIONS', 14, 14);
+
+  doc.autoTable({
+    startY: 26,
+    head: [['#', 'Code', 'Name', 'Phone', 'City', 'District', 'Type', 'Gender', 'Days', 'Check-in']],
+    body: allRegistrations.map((r, i) => [
+      i+1, r.registration_code || '—', r.full_name || '—', r.phone || '—',
+      r.city || '—', r.district || '—', r.registration_type || 'individual',
+      r.gender || '—', Array.isArray(r.days) ? r.days.join(', ') : '—',
+      r.check_in ? 'Yes' : 'No'
+    ]),
+    styles: { fontSize: 7, font: 'times', cellPadding: 2 },
+    headStyles: { fillColor: [184, 36, 60], textColor: [250, 243, 232], fontSize: 7 },
+    alternateRowStyles: { fillColor: [250, 243, 232] }
+  });
+
+  doc.addPage();
+
+  doc.setFillColor(26, 26, 78);
+  doc.rect(0, 0, doc.internal.pageSize.getWidth(), 20, 'F');
+  doc.setTextColor(232, 193, 118);
+  doc.setFontSize(14);
+  doc.setFont('times', 'bold');
+  doc.text('ALL VOLUNTEERS', 14, 14);
+
+  doc.autoTable({
+    startY: 26,
+    head: [['#', 'Name', 'Phone', 'Gender', 'District', 'Qualification', 'First Choice', 'Status']],
+    body: allVolunteers.map((v, i) => [
+      i+1, v.full_name || v.name || '—', v.phone || '—', v.gender || '—',
+      v.district || '—', v.qualification || '—', v.first_choice || '—', v.status || 'pending'
+    ]),
+    styles: { fontSize: 7, font: 'times', cellPadding: 2 },
+    headStyles: { fillColor: [184, 36, 60], textColor: [250, 243, 232], fontSize: 7 },
+    alternateRowStyles: { fillColor: [250, 243, 232] }
+  });
+
+  const pageCount = doc.internal.getNumberOfPages();
+  for (let i = 1; i <= pageCount; i++) {
+    doc.setPage(i);
+    doc.setFontSize(7);
+    doc.setTextColor(107, 107, 126);
+    doc.text(
+      `SYLF — Youth First, Literature Always | Page ${i} of ${pageCount}`,
+      doc.internal.pageSize.getWidth() / 2,
+      doc.internal.pageSize.getHeight() - 6,
+      { align: 'center' }
+    );
+  }
+  doc.save('sylf-complete-report.pdf');
+}
+</script>
+
+</body>
+</html>
