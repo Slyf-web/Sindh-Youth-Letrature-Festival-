@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Volunteer Application | SYLF — Celebrating Youth, Inspiring Literature</title>
+<meta name="description" content="Apply to join the SYLF Volunteer Programme — submit your application for the Sindh Youth Literature Festival.">
+<meta name="theme-color" content="#1a1a4e">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --indigo:#1a1a4e;
+  --indigo-deep:#0e0e2c;
+  --crimson:#b8243c;
+  --crimson-bright:#d92e4a;
+  --cream:#faf3e8;
+  --cream-warm:#f4e9d4;
+  --gold:#d4a04c;
+  --gold-light:#e8c176;
+  --white:#ffffff;
+  --ink:#151520;
+  --muted:#6b6b7e;
+  --line:rgba(26,26,78,.12);
+  --serif:'Times New Roman', Times, 'Noto Nastaliq Urdu', serif;
+  --sans:'Times New Roman', Times, serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.container{width:min(1240px,90%);margin:auto}
+
+h1,h2,h3,h4,h5,h6{
+  font-family:var(--serif);
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-weight:700;
+  line-height:1.15;
+}
+
+/* HEADER */
+.site-header{
+  position:absolute;top:0;left:0;right:0;z-index:1000;
+  padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(to bottom,rgba(14,14,44,.65),transparent);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--cream)}
+.logo-mark{
+  width:44px;height:44px;display:grid;place-items:center;
+  background:var(--crimson);color:var(--cream);
+  font-family:var(--serif);font-size:23px;font-weight:800;position:relative;
+}
+.logo-mark::before,.logo-mark::after{content:"";position:absolute;width:6px;height:6px;background:var(--gold)}
+.logo-mark::before{top:4px;right:4px}
+.logo-mark::after{bottom:4px;left:4px}
+.logo-text strong{display:block;font-family:var(--serif);font-size:21px;font-weight:800;line-height:1;text-transform:uppercase;letter-spacing:2px}
+.logo-text small{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-light)}
+.main-nav{display:flex;align-items:center;gap:20px}
+.main-nav a{font-size:13px;font-weight:600;color:rgba(250,243,232,.88);transition:.25s;text-transform:uppercase;letter-spacing:1px}
+.main-nav a:hover,.main-nav a.active{color:var(--gold-light)}
+.nav-cta{padding:10px 20px;background:var(--crimson);color:var(--cream) !important;font-weight:700 !important;border-radius:2px}
+.nav-cta:hover{background:var(--crimson-bright)}
+.menu-toggle{display:none;color:var(--cream);font-size:26px;padding:6px 10px}
+
+/* HERO */
+.vol-hero{
+  padding:170px 0 90px;color:var(--cream);position:relative;overflow:hidden;text-align:center;
+  background-color:var(--indigo-deep);
+  background-image:
+    radial-gradient(circle at 15% 20%,rgba(184,36,60,.35),transparent 40%),
+    radial-gradient(circle at 85% 80%,rgba(212,160,76,.25),transparent 45%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 30px);
+}
+.vol-hero h1{
+  font-family:var(--serif);
+  font-size:clamp(42px,6.5vw,84px);
+  font-weight:800;line-height:1.02;letter-spacing:1.5px;
+  margin-bottom:22px;
+}
+.vol-hero h1 em{font-style:normal;color:var(--gold-light);font-weight:700}
+.vol-hero p{max-width:620px;margin:0 auto;font-size:16px;line-height:1.8;color:rgba(250,243,232,.8)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--gold-light);font-size:11px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:18px;
+}
+.eyebrow::before{content:"◆";color:var(--crimson-bright);font-size:9px}
+
+/* FORM SECTION */
+.form-section{padding:70px 0 100px;background:var(--cream);position:relative}
+.form-container{
+  max-width:960px;margin:0 auto;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-top:5px solid var(--crimson);
+  border-radius:6px;
+  padding:48px 44px;
+  box-shadow:0 25px 60px rgba(26,26,78,.1);
+}
+.form-header{margin-bottom:34px;text-align:center}
+.form-header h2{font-family:var(--serif);font-size:32px;font-weight:700;color:var(--indigo);margin-bottom:10px}
+.form-header p{color:var(--muted);font-size:14.5px;line-height:1.8;max-width:600px;margin:0 auto}
+
+.section-sub-title{
+  font-family:var(--serif);font-size:18px;font-weight:700;
+  color:var(--crimson);letter-spacing:2px;text-transform:uppercase;
+  margin:28px 0 18px;padding-bottom:10px;
+  border-bottom:2px solid var(--gold);
+}
+.section-sub-title:first-of-type{margin-top:0}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.form-field{display:grid;gap:8px;position:relative}
+.form-field.full{grid-column:1/-1}
+.form-field label{
+  color:var(--indigo);font-size:12px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+}
+.form-field label .required{color:var(--crimson)}
+.form-field input,
+.form-field textarea{
+  width:100%;padding:14px 16px;
+  border:1.5px solid var(--line);
+  border-radius:4px;
+  font:inherit;font-size:14.5px;
+  background:var(--cream);
+  color:var(--ink);
+  transition:.25s;
+  font-family:var(--sans);
+}
+.form-field input:focus,
+.form-field textarea:focus{
+  outline:none;
+  border-color:var(--crimson);
+  background:var(--white);
+  box-shadow:0 0 0 3px rgba(184,36,60,.1);
+}
+.form-field textarea{resize:vertical;min-height:80px}
+.form-field input[type="file"]{padding:12px;font-size:13px;cursor:pointer}
+.form-field small.hint{color:var(--muted);font-size:11.5px;font-style:italic;margin-top:-4px}
+
+/* ========== CUSTOM DROPDOWN ========== */
+.custom-select{position:relative;width:100%}
+
+.custom-select-trigger{
+  width:100%;
+  padding:14px 44px 14px 16px;
+  border:1.5px solid var(--line);
+  border-radius:4px;
+  font-family:var(--sans);
+  font-size:14.5px;
+  background:var(--cream);
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  transition:.25s;
+  min-height:52px;
+}
+.custom-select-trigger:hover{border-color:var(--gold)}
+.custom-select-trigger:focus,
+.custom-select.open .custom-select-trigger{
+  outline:none;
+  border-color:var(--crimson);
+  background:var(--white);
+  box-shadow:0 0 0 3px rgba(184,36,60,.1);
+}
+.custom-select-trigger .placeholder{color:#8a8a9e}
+.custom-select-trigger .selected{color:var(--ink)}
+
+.custom-select-trigger::after{
+  content:"";
+  position:absolute;
+  right:16px;
+  top:50%;
+  transform:translateY(-50%);
+  width:14px;height:14px;
+  background-image:
+    url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231a1a4e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:center;
+  transition:transform .25s;
+  pointer-events:none;
+}
+.custom-select.open .custom-select-trigger::after{transform:translateY(-50%) rotate(180deg)}
+
+.custom-select-menu{
+  position:absolute;
+  top:calc(100% + 6px);
+  left:0;right:0;
+  background:var(--indigo-deep);
+  border:1px solid var(--gold);
+  border-radius:4px;
+  max-height:280px;
+  overflow-y:auto;
+  z-index:100;
+  display:none;
+  box-shadow:0 20px 45px rgba(0,0,0,.35);
+  padding:6px 0;
+}
+.custom-select.open .custom-select-menu{display:block}
+
+.custom-select-menu::-webkit-scrollbar{width:8px}
+.custom-select-menu::-webkit-scrollbar-track{background:rgba(255,255,255,.05)}
+.custom-select-menu::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
+
+.custom-select-option{
+  padding:12px 18px;
+  color:var(--cream);
+  font-size:14px;
+  font-family:var(--sans);
+  cursor:pointer;
+  transition:.15s;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(250,243,232,.06);
+}
+.custom-select-option:last-child{border-bottom:none}
+.custom-select-option:hover{background:rgba(212,160,76,.2);color:var(--gold-light)}
+.custom-select-option.selected{
+  background:var(--crimson);
+  color:var(--cream);
+  font-weight:700;
+}
+.custom-select-option.selected::after{
+  content:"◆";
+  color:var(--gold-light);
+  font-size:11px;
+}
+
+/* CONSENT */
+.consent{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:16px 18px;
+  background:var(--cream-warm);
+  border-left:3px solid var(--gold);
+  border-radius:4px;
+  font-size:13.5px;color:#454555;line-height:1.7;
+  cursor:pointer;
+  margin:24px 0 18px;
+}
+.consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--crimson);cursor:pointer;flex-shrink:0}
+
+.form-submit{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:18px 32px;
+  background:var(--crimson);color:var(--cream);
+  font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  border-radius:4px;cursor:pointer;transition:.3s;width:100%;
+  font-family:var(--sans);
+}
+.form-submit:hover:not(:disabled){
+  background:var(--crimson-bright);
+  transform:translateY(-2px);
+  box-shadow:0 15px 35px rgba(184,36,60,.35);
+}
+.form-submit:disabled{opacity:.6;cursor:not-allowed}
+
+#formMessage{
+  margin-top:18px;padding:14px 18px;border-radius:4px;
+  font-size:14px;font-weight:600;text-align:center;min-height:22px;
+}
+
+.university-fields{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  padding:22px;
+  background:var(--cream-warm);
+  border-left:3px solid var(--gold);
+  border-radius:4px;
+  margin-bottom:8px;
+}
+.university-fields[hidden]{display:none}
+
+/* FOOTER */
+.site-footer{background:var(--indigo-deep);color:var(--cream);padding:70px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;padding-bottom:42px;border-bottom:1px solid rgba(250,243,232,.1)}
+.footer-about p{color:rgba(250,243,232,.55);font-size:13px;line-height:1.8;max-width:280px;margin-top:20px}
+.footer-col h4{font-family:var(--serif);font-size:16px;color:var(--gold-light);margin-bottom:18px;text-transform:uppercase;letter-spacing:1.5px}
+.footer-col a{display:block;font-size:13px;color:rgba(250,243,232,.6);margin-bottom:11px;transition:.25s}
+.footer-col a:hover{color:var(--gold-light)}
+.footer-bottom{padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:12px;color:rgba(250,243,232,.45)}
+
+/* RESPONSIVE */
+@media(max-width:1050px){
+  .menu-toggle{display:block}
+  .main-nav{display:none;position:absolute;top:82px;left:0;right:0;background:var(--indigo-deep);padding:22px 5%;flex-direction:column;align-items:flex-start;gap:16px;border-top:1px solid rgba(250,243,232,.1)}
+  .main-nav.show{display:flex}
+  .main-nav a{font-size:15px}
+}
+@media(max-width:700px){
+  .form-container{padding:32px 24px}
+  .form-grid,.university-fields{grid-template-columns:1fr}
+  .vol-hero{padding:120px 0 60px}
+  .vol-hero h1{font-size:38px;letter-spacing:1px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .footer-grid{grid-template-columns:1fr;gap:30px}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+<div class="container nav-wrap">
+  <a href="index.html" class="logo">
+    <span class="logo-mark">S</span>
+    <span class="logo-text">
+      <strong>SYLF</strong>
+      <small>Sindh Youth Literature Festival</small>
+    </span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="festival.html">Festival</a>
+    <a href="programs.html">Programs</a>
+    <a href="speakers.html">Sindh Literature</a>
+    <a href="talent.html">Young Voices</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="archive.html">Archive</a>
+    <a href="volunteer.html" class="active">Volunteer</a>
+    <a href="contact.html">Contact</a>
+    <a href="visitor-registration.html" class="nav-cta">Register</a>
+  </nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="vol-hero">
+<div class="container">
+  <span class="eyebrow">Volunteer Application</span>
+  <h1>JOIN THE <em>VOLUNTEER PROGRAMME.</em></h1>
+  <p>Submit your application to become part of the SYLF Volunteer Programme — contribute to Sindh's literary youth movement.</p>
+</div>
+</section>
+
+<!-- FORM -->
+<section class="form-section">
+<div class="container">
+  <div class="form-container">
+    <div class="form-header">
+      <h2>VOLUNTEER APPLICATION</h2>
+      <p>Fill in your details below. All information is kept confidential and used only for volunteer selection.</p>
+    </div>
+
+    <form id="volunteerForm">
+
+      <!-- PERSONAL INFORMATION -->
+      <div class="section-sub-title">◆ Personal Information</div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Full Name <span class="required">*</span></label>
+          <input type="text" name="full_name" required placeholder="Your full name">
+        </div>
+        <div class="form-field">
+          <label>Father's Name <span class="required">*</span></label>
+          <input type="text" name="father_name" required placeholder="Father's name">
+        </div>
+        <div class="form-field">
+          <label>CNIC Number <span class="required">*</span></label>
+          <input type="text" name="cnic" required placeholder="xxxxx-xxxxxxx-x" maxlength="15">
+          <small class="hint">Format: 5 digits - 7 digits - 1 digit</small>
+        </div>
+        <div class="form-field">
+          <label>Date of Birth <span class="required">*</span></label>
+          <input type="date" name="dob" required>
+        </div>
+        <div class="form-field">
+          <label>Gender <span class="required">*</span></label>
+          <div class="custom-select" data-name="gender" data-placeholder="Select gender">
+            <button type="button" class="custom-select-trigger">
+              <span class="placeholder">Select gender</span>
+            </button>
+            <div class="custom-select-menu">
+              <div class="custom-select-option" data-value="Male">Male</div>
+              <div class="custom-select-option" data-value="Female">Female</div>
+              <div class="custom-select-option" data-value="Other">Other</div>
+            </div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Mobile Number <span class="required">*</span></label>
+          <input type="tel" name="phone" required placeholder="03XXXXXXXXX" maxlength="11">
+          <small class="hint">Format: 03xxxxxxxxx (11 digits)</small>
+        </div>
+        <div class="form-field full">
+          <label>Email <span class="required">*</span></label>
+          <input type="email" name="email" required placeholder="you@example.com">
+        </div>
+      </div>
+
+      <!-- LOCATION -->
+      <div class="section-sub-title">◆ Location</div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Country <span class="required">*</span></label>
+          <div class="custom-select" data-name="country" data-placeholder="Select country" data-default="Pakistan">
+            <button type="button" class="custom-select-trigger">
+              <span class="placeholder">Select country</span>
+            </button>
+            <div class="custom-select-menu">
+              <div class="custom-select-option" data-value="Pakistan">Pakistan</div>
+              <div class="custom-select-option" data-value="India">India</div>
+              <div class="custom-select-option" data-value="UAE">United Arab Emirates</div>
+              <div class="custom-select-option" data-value="Saudi Arabia">Saudi Arabia</div>
+              <div class="custom-select-option" data-value="UK">United Kingdom</div>
+              <div class="custom-select-option" data-value="USA">United States</div>
+              <div class="custom-select-option" data-value="Other">Other</div>
+            </div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Province <span class="required">*</span></label>
+          <div class="custom-select" data-name="province" data-placeholder="Select province" data-default="Sindh">
+            <button type="button" class="custom-select-trigger">
+              <span class="placeholder">Select province</span>
+            </button>
+            <div class="custom-select-menu">
+              <div class="custom-select-option" data-value="Sindh">Sindh</div>
+              <div class="custom-select-option" data-value="Punjab">Punjab</div>
+              <div class="custom-select-option" data-value="Balochistan">Balochistan</div>
+              <div class="custom-select-option" data-value="Khyber Pakhtunkhwa">Khyber Pakhtunkhwa</div>
+              <div class="custom-select-option" data-value="Islamabad">Islamabad Capital Territory</div>
+              <div class="custom-select-option" data-value="Other">Other</div>
+            </div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>District <span class="required">*</span></label>
+          <div class="custom-select" id="districtDropdown" data-name="district" data-placeholder="Select district">
+            <button type="button" class="custom-select-trigger">
+              <span class="placeholder">Select district</span>
+            </button>
+            <div class="custom-select-menu">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Tehsil <span class="required">*</span></label>
+          <div class="custom-select" id="tehsilDropdown" data-name="tehsil" data-placeholder="Select tehsil">
+            <button type="button" class="custom-select-trigger">
+              <span class="placeholder">Select tehsil</span>
+            </button>
+            <div class="custom-select-menu">
+              <!-- Populated by JS based on district -->
+            </div>
+          </div>
+        </div>
+        <div class="form-field full">
+          <label>Address <span class="required">*</span></label>
+          <input type="text" name="address" required placeholder="House no., street, area">
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="section-sub-title">◆ Education &amp; Qualification</div>
+
+      <div class="form-grid">
+        <div class="form-field full">
+          <label>Qualification <span class="required">*</span></label>
+          <div class="custom-select" id="qualificationDropdown" data-name="qualification" data-placeholder="Select qualification">
+            <button type="button" class="custom-select-trigger">
+              <span class="placeholder">Select qualification</span>
+            </button>
+            <div class="custom-select-menu">
+              <div class="custom-select-option" data-value="School Student">School Student</div>
+              <div class="custom-select-option" data-value="College Student">College Student</div>
+              <div class="custom-select-option" data-value="University Student">University Student</div>
+              <div class="custom-select-option" data-value="Graduate">Graduate</div>
+              <div class="custom-select-option" data-value="Post Graduate">Post Graduate</div>
+              <div class="custom-select-option" data-value="Professional">Professional</div>
+              <div class="custom-select-option" data-value="Other">Other</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UNIVERSITY FIELDS -->
+      <div id="universityFields" class="university-fields" hidden>
+        <div class="form-field">
+          <label>University Name <span class="required">*</span></label>
+          <input type="text" name="university" placeholder="e.g. University of Sindh">
+        </div>
+        <div class="form-field">
+          <label>Department <span class="required">*</span></label>
+          <input type="text" name="department" placeholder="e.g. Sindhi Literature">
+        </div>
+        <div class="form-field">
+          <label>Year of Study <span class="required">*</span></label>
+          <div class="custom-select" data-name="year_of_study" data-placeholder="Select year">
+            <button type="button" class="custom-select-trigger">
+              <span class="placeholder">Select year</span>
+            </button>
+            <div class="custom-select-menu">
+              <div class="custom-select-option" data-value="1st Year">1st Year</div>
+              <div class="custom-select-option" data-value="2nd Year">2nd Year</div>
+              <div class="custom-select-option" data-value="3rd Year">3rd Year</div>
+              <div class="custom-select-option" data-value="4th Year">4th Year</div>
+              <div class="custom-select-option" data-value="5th Year">5th Year</div>
+            </div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>University ID Card <span class="required">*</span></label>
+          <input type="file" name="university_card" accept="image/jpeg,image/png,image/webp">
+          <small class="hint">JPG, PNG or WEBP (max 5 MB)</small>
+        </div>
+      </div>
+
+      <!-- COMMITTEE PREFERENCES -->
+      <div class="section-sub-title">◆ Committee Preferences</div>
+
+      <div class="form-grid">
+        <div class="form-field full">
+          <label>First Choice <span class="required">*</span></label>
+          <div class="custom-select" data-name="first_choice" data-placeholder="Select first choice" data-committee="true">
+            <button type="button" class="custom-select-trigger">
+              <span class="placeholder">Select first choice</span>
+            </button>
+            <div class="custom-select-menu">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Second Choice <span class="required">*</span></label>
+          <div class="custom-select" data-name="second_choice" data-placeholder="Select second choice" data-committee="true">
+            <button type="button" class="custom-select-trigger">
+              <span class="placeholder">Select second choice</span>
+            </button>
+            <div class="custom-select-menu">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Third Choice <span class="required">*</span></label>
+          <div class="custom-select" data-name="third_choice" data-placeholder="Select third choice" data-committee="true">
+            <button type="button" class="custom-select-trigger">
+              <span class="placeholder">Select third choice</span>
+            </button>
+            <div class="custom-select-menu">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="section-sub-title">◆ Experience &amp; Skills</div>
+
+      <div class="form-grid">
+        <div class="form-field full">
+          <label>Volunteering / Work Experience</label>
+          <textarea name="experience" placeholder="Briefly describe any previous volunteer or work experience..."></textarea>
+        </div>
+        <div class="form-field full">
+          <label>Skills <span class="required">*</span></label>
+          <textarea name="skills" required placeholder="e.g. Communication, event management, photography, social media, writing..."></textarea>
+        </div>
+        <div class="form-field full">
+          <label>Availability <span class="required">*</span></label>
+          <input type="text" name="availability" required placeholder="e.g. 3 days per week, weekends only">
+        </div>
+      </div>
+
+      <!-- DOCUMENTS -->
+      <div class="section-sub-title">◆ Documents</div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Passport Size Photo <span class="required">*</span></label>
+          <input type="file" name="photo" required accept="image/jpeg,image/png,image/webp">
+          <small class="hint">JPG, PNG or WEBP (max 5 MB)</small>
+        </div>
+        <div class="form-field">
+          <label>CNIC Front <span class="required">*</span></label>
+          <input type="file" name="cnic_front" required accept="image/jpeg,image/png,image/webp">
+          <small class="hint">JPG, PNG or WEBP (max 5 MB)</small>
+        </div>
+        <div class="form-field">
+          <label>CNIC Back <span class="required">*</span></label>
+          <input type="file" name="cnic_back" required accept="image/jpeg,image/png,image/webp">
+          <small class="hint">JPG, PNG or WEBP (max 5 MB)</small>
+        </div>
+      </div>
+
+      <!-- CONSENT -->
+      <label class="consent">
+        <input type="checkbox" name="consent" required>
+        <span>I declare that all information provided above is accurate and complete. I agree to the volunteer programme terms, code of conduct and privacy policy of SYLF. I consent to receive festival updates via WhatsApp/SMS.</span>
+      </label>
+
+      <button type="submit" class="form-submit" id="submitBtn">
+        Submit Application →
+      </button>
+
+      <p id="formMessage"></p>
+
+    </form>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+<div class="container">
+  <div class="footer-grid">
+    <div class="footer-about">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">S</span>
+        <span class="logo-text">
+          <strong>SYLF</strong>
+          <small>Sindh Youth Literature Festival</small>
+        </span>
+      </a>
+      <p>Youth First, Literature Always — empowering young voices, celebrating literary heritage.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="about.html">About Us</a>
+      <a href="festival.html">The Festival</a>
+      <a href="programs.html">Programs</a>
+      <a href="speakers.html">Sindh Literature</a>
+      <a href="talent.html">Young Voices</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="archive.html">Archive</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <a href="visitor-registration.html">Registration</a>
+      <a href="volunteer.html">Volunteer</a>
+      <a href="network.html">Network</a>
+      <a href="join-network.html">Join Network</a>
+      <a href="sponsors.html">Sponsors</a>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html">Our Mission</a>
+      <a href="festival.html">Festival Info</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> Sindh Youth Literature Festival. All rights reserved.</p>
+    <p>Crafted with ◆ for the youth of Sindh</p>
+  </div>
+</div>
+</footer>
+
+<script>
+/* ============ MENU TOGGLE ============ */
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+menuToggle.addEventListener('click', () => mainNav.classList.toggle('show'));
+document.querySelectorAll('.main-nav a').forEach(a => {
+  a.addEventListener('click', () => mainNav.classList.remove('show'));
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ============ SINDH DISTRICTS & TEHSILS ============ */
+const sindhDistricts = {
+  "Karachi": ["Karachi Central", "Karachi East", "Karachi South", "Karachi West", "Korangi", "Malir"],
+  "Hyderabad": ["Hyderabad City", "Hyderabad Rural", "Latifabad", "Qasimabad"],
+  "Sujawal": ["Sujawal", "Jati", "Mirpur Bathoro", "Shah Bandar"],
+  "Thatta": ["Thatta", "Mirpur Sakro", "Ghorabari", "Keti Bandar"],
+  "Jamshoro": ["Jamshoro", "Kotri", "Manjhand", "Sehwan", "Thano Bula Khan"],
+  "Dadu": ["Dadu", "Johi", "Khairpur Nathan Shah", "Mehar"],
+  "Matiari": ["Matiari", "Hala", "Saeedabad"],
+  "Tando Allahyar": ["Tando Allahyar", "Chamber", "Jhando Mari"],
+  "Tando Muhammad Khan": ["Tando Muhammad Khan", "Bulri Shah Karim", "Tando Ghulam Hyder"],
+  "Badin": ["Badin", "Golarchi", "Matli", "Talhar", "Tando Bago"],
+  "Tharparkar": ["Mithi", "Chachro", "Diplo", "Islamkot", "Kaloi", "Nagar Parkar"],
+  "Umerkot": ["Umerkot", "Kunri", "Pithoro", "Samaro"],
+  "Mirpurkhas": ["Mirpurkhas", "Digri", "Hussain Bux Mari", "Jhudo", "Kot Ghulam Muhammad", "Shujaabad", "Sindhri"],
+  "Sanghar": ["Sanghar", "Jam Nawaz Ali", "Khipro", "Khadro", "Shahdadpur", "Sinjhoro", "Tando Adam"],
+  "Nawabshah": ["Nawabshah", "Daulatpur", "Daur", "Jam Saheb", "Mari Taluka", "Sakrand"],
+  "Shaheed Benazirabad": ["Nawabshah City", "Sakrand", "Daur", "Kazi Ahmed"],
+  "Khairpur": ["Khairpur", "Faiz Ganj", "Gambat", "Kingri", "Kot Diji", "Mirwah", "Nara", "Sobhodero"],
+  "Sukkur": ["Sukkur City", "Rohri", "Salehpat", "Pano Aqil"],
+  "Ghotki": ["Ghotki", "Daharki", "Khangarh", "Mirpur Mathelo", "Ubauro"],
+  "Shikarpur": ["Shikarpur", "Garhi Yasin", "Khanpur", "Lakhi"],
+  "Jacobabad": ["Jacobabad", "Garhi Khairo", "Thul"],
+  "Kashmore": ["Kandhkot", "Kashmore", "Tangwani"],
+  "Larkana": ["Larkana", "Bakrani", "Dokri", "Ratodero"],
+  "Qambar Shahdadkot": ["Qambar", "Shahdadkot", "Miro Khan", "Nasirabad", "Qubo Saeed Khan", "Sijawal Junejo", "Warah"],
+  "Naushehro Feroze": ["Naushehro Feroze", "Bhiria", "Kandiaro", "Moro", "Tando Bago"]
+};
+
+/* ============ COMMITTEES ============ */
+const committees = [
+  "Registration Committee",
+  "Reception Committee",
+  "Hospitality Committee",
+  "Hall Management Committee",
+  "Stage Management Committee",
+  "Media & Documentation Committee",
+  "Social Media & Digital Committee",
+  "Food & Refreshment Committee",
+  "Volunteer Coordination Committee",
+  "Security & Discipline Committee",
+  "Information Desk Committee",
+  "Stall Management Committee"
+];
+
+/* ============ CUSTOM DROPDOWN ENGINE ============ */
+function initCustomSelects() {
+  const selects = document.querySelectorAll('.custom-select');
+
+  selects.forEach(select => {
+    const trigger = select.querySelector('.custom-select-trigger');
+    const menu = select.querySelector('.custom-select-menu');
+    const placeholderSpan = trigger.querySelector('.placeholder');
+
+    // Close other dropdowns when opening one
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.querySelectorAll('.custom-select.open').forEach(s => {
+        if (s !== select) s.classList.remove('open');
+      });
+      select.classList.toggle('open');
+    });
+
+    // Option click
+    menu.addEventListener('click', (e) => {
+      const option = e.target.closest('.custom-select-option');
+      if (!option) return;
+
+      const value = option.dataset.value;
+      select.dataset.value = value;
+
+      // Update trigger display
+      placeholderSpan.textContent = value;
+      placeholderSpan.classList.remove('placeholder');
+      placeholderSpan.classList.add('selected');
+
+      // Update selected state
+      menu.querySelectorAll('.custom-select-option').forEach(o => {
+        o.classList.toggle('selected', o === option);
+      });
+
+      select.classList.remove('open');
+
+      // Trigger change event for special dropdowns
+      select.dispatchEvent(new CustomEvent('custom-select-change', {
+        detail: { name: select.dataset.name, value }
+      }));
+
+      // Hidden input for form submission
+      let hidden = select.querySelector('input[type="hidden"]');
+      if (!hidden) {
+        hidden = document.createElement('input');
+        hidden.type = 'hidden';
+        hidden.name = select.dataset.name;
+        select.appendChild(hidden);
+      }
+      hidden.value = value;
+    });
+  });
+
+  // Close on outside click
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.custom-select.open').forEach(s => s.classList.remove('open'));
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.custom-select.open').forEach(s => s.classList.remove('open'));
+    }
+  });
+}
+
+/* ============ POPULATE DISTRICTS ============ */
+function populateDistricts() {
+  const districtSelect = document.getElementById('districtDropdown');
+  if (!districtSelect) return;
+  const menu = districtSelect.querySelector('.custom-select-menu');
+  menu.innerHTML = '';
+
+  Object.keys(sindhDistricts).sort().forEach(d => {
+    const option = document.createElement('div');
+    option.className = 'custom-select-option';
+    option.dataset.value = d;
+    option.textContent = d;
+    menu.appendChild(option);
+  });
+}
+
+/* ============ POPULATE TEHSILS ============ */
+function populateTehsils(district) {
+  const tehsilSelect = document.getElementById('tehsilDropdown');
+  if (!tehsilSelect) return;
+  const menu = tehsilSelect.querySelector('.custom-select-menu');
+  const trigger = tehsilSelect.querySelector('.custom-select-trigger');
+  const placeholderSpan = trigger.querySelector('span');
+  menu.innerHTML = '';
+  placeholderSpan.textContent = 'Select tehsil';
+  placeholderSpan.classList.add('placeholder');
+  placeholderSpan.classList.remove('selected');
+  tehsilSelect.dataset.value = '';
+
+  if (district && sindhDistricts[district]) {
+    sindhDistricts[district].forEach(t => {
+      const option = document.createElement('div');
+      option.className = 'custom-select-option';
+      option.dataset.value = t;
+      option.textContent = t;
+      menu.appendChild(option);
+    });
+  }
+}
+
+/* ============ POPULATE COMMITTEES ============ */
+function populateCommittees() {
+  document.querySelectorAll('[data-committee="true"]').forEach(select => {
+    const menu = select.querySelector('.custom-select-menu');
+    menu.innerHTML = '';
+    committees.forEach(c => {
+      const option = document.createElement('div');
+      option.className = 'custom-select-option';
+      option.dataset.value = c;
+      option.textContent = c;
+      menu.appendChild(option);
+    });
+  });
+}
+
+/* ============ QUALIFICATION → UNIVERSITY FIELDS ============ */
+function setupQualificationListener() {
+  const qualSelect = document.getElementById('qualificationDropdown');
+  if (!qualSelect) return;
+
+  qualSelect.addEventListener('custom-select-change', (e) => {
+    const isUniversity = e.detail.value === 'University Student';
+    const uniFields = document.getElementById('universityFields');
+    uniFields.hidden = !isUniversity;
+    uniFields.querySelectorAll('input, .custom-select').forEach(el => {
+      // For custom selects, set required flag via dataset
+      if (el.classList.contains('custom-select')) {
+        el.dataset.required = isUniversity ? 'true' : 'false';
+      } else if (el.tagName === 'INPUT') {
+        el.required = isUniversity;
+      }
+    });
+  });
+}
+
+/* ============ DISTRICT → TEHSIL ============ */
+function setupDistrictListener() {
+  const districtSelect = document.getElementById('districtDropdown');
+  if (!districtSelect) return;
+
+  districtSelect.addEventListener('custom-select-change', (e) => {
+    populateTehsils(e.detail.value);
+  });
+}
+
+/* ============ INIT ============ */
+document.addEventListener('DOMContentLoaded', () => {
+  populateDistricts();
+  populateCommittees();
+  initCustomSelects();
+  setupQualificationListener();
+  setupDistrictListener();
+
+  // Set default values for country & province
+  document.querySelectorAll('.custom-select[data-default]').forEach(select => {
+    const defaultVal = select.dataset.default;
+    const option = select.querySelector(`.custom-select-option[data-value="${defaultVal}"]`);
+    if (option) {
+      // Simulate click
+      setTimeout(() => {
+        option.click();
+      }, 100);
+    }
+  });
+
+  // Re-init custom selects after populating (so newly added options work)
+  setTimeout(() => {
+    initCustomSelects();
+  }, 200);
+});
+</script>
+
+<!-- Volunteer JS for form submission -->
+<script src="volunteer.js"></script>
+
+</body>
+</html>
