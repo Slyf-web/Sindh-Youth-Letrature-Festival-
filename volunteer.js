@@ -1,6 +1,6 @@
 /* ==========================================
    SYLF - VOLUNTEER REGISTRATION SYSTEM
-   Supabase Integration
+   Supabase Integration (fixed 401)
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -10,20 +10,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!form) return;
 
-    const SUPABASE_URL =
-        "https://ixebadhefgraosxamure.supabase.co";
+    const SUPABASE_URL = "https://ixebadhefgraosxamure.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_-VqtiLQQuMvcc3qzbsSWig_AT2yRmav";
+    const FUNCTION_URL = `${SUPABASE_URL}/functions/v1/volunteer-submit`;
 
-    const SUPABASE_KEY =
-        "sb_publishable_-VqtiLQQuMvcc3qzbsSWig_AT2yRmav";
-
-    const FUNCTION_URL =
-        `${SUPABASE_URL}/functions/v1/volunteer-submit`;
-
-    const qualification =
-        document.getElementById("qualification");
-
-    const universityFields =
-        document.getElementById("universityFields");
+    const qualification = document.getElementById("qualification");
+    const universityFields = document.getElementById("universityFields");
 
     const committees = [
         "Registration Committee",
@@ -40,10 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Stall Management Committee"
     ];
 
-    /* COMMITTEE OPTIONS */
-    const committeeSelects =
-        document.querySelectorAll(".committee-choice");
-
+    const committeeSelects = document.querySelectorAll(".committee-choice");
     committeeSelects.forEach(select => {
         committees.forEach(name => {
             const option = document.createElement("option");
@@ -53,10 +42,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    /* UNIVERSITY FIELDS */
     function updateUniversityFields() {
-        const isUniversity =
-            qualification.value === "University Student";
+        if (!qualification) return;
+        const isUniversity = qualification.value === "University Student";
+        if (!universityFields) return;
         universityFields.hidden = !isUniversity;
         universityFields.querySelectorAll("input").forEach(input => {
             input.required = isUniversity;
@@ -64,98 +53,68 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (qualification) {
-        qualification.addEventListener(
-            "change",
-            updateUniversityFields
-        );
+        qualification.addEventListener("change", updateUniversityFields);
         updateUniversityFields();
     }
 
-    /* CNIC FORMAT */
     const cnic = form.querySelector('[name="cnic"]');
-
     if (cnic) {
         cnic.addEventListener("input", function () {
             let value = this.value.replace(/\D/g, "").slice(0, 13);
-            if (value.length > 5) {
-                value = value.slice(0, 5) + "-" + value.slice(5);
-            }
-            if (value.length > 13) {
-                value = value.slice(0, 13) + "-" + value.slice(13);
-            }
+            if (value.length > 5) value = value.slice(0, 5) + "-" + value.slice(5);
+            if (value.length > 13) value = value.slice(0, 13) + "-" + value.slice(13);
             this.value = value;
         });
     }
 
-    /* MESSAGE */
     function showMessage(text, success = false) {
+        if (!message) { alert(text); return; }
         message.textContent = text;
         message.style.color = success ? "green" : "red";
     }
 
-    /* SUBMIT FORM */
     form.addEventListener("submit", async function(event) {
 
         event.preventDefault();
-
         if (!form.reportValidity()) return;
 
-        const first =
-            form.querySelector('[name="first_choice"]').value;
-
-        const second =
-            form.querySelector('[name="second_choice"]').value;
-
-        const third =
-            form.querySelector('[name="third_choice"]').value;
+        const first  = form.querySelector('[name="first_choice"]').value;
+        const second = form.querySelector('[name="second_choice"]').value;
+        const third  = form.querySelector('[name="third_choice"]').value;
 
         if (new Set([first, second, third]).size !== 3) {
-            showMessage(
-                "Please select three different committees."
-            );
+            showMessage("Please select three different committees.");
             return;
         }
 
-        const consent =
-            form.querySelector('[name="consent"]');
-
+        const consent = form.querySelector('[name="consent"]');
         if (!consent.checked) {
             showMessage("Please accept the declaration.");
             return;
         }
 
         const cnicValue = cnic.value;
-
         if (!/^\d{5}-\d{7}-\d{1}$/.test(cnicValue)) {
             showMessage("Please enter a valid CNIC number.");
             return;
         }
 
-        const phone =
-            form.querySelector('[name="phone"]').value;
-
+        const phone = form.querySelector('[name="phone"]').value;
         if (!/^03\d{9}$/.test(phone)) {
-            showMessage(
-                "Please enter a valid Pakistani mobile number."
-            );
+            showMessage("Please enter a valid Pakistani mobile number.");
             return;
         }
 
-        const universityStudent =
-            qualification.value === "University Student";
-
+        const universityStudent = qualification.value === "University Student";
         if (universityStudent) {
-            const universityCard =
-                form.querySelector('[name="university_card"]');
+            const universityCard = form.querySelector('[name="university_card"]');
             if (!universityCard.files.length) {
                 showMessage("Upload your University ID Card.");
                 return;
             }
         }
 
-        /* FILE VALIDATION */
         const files = form.querySelectorAll('input[type="file"]');
-
         for (const input of files) {
             if (!input.files.length && input.required) {
                 showMessage("Please upload all required documents.");
@@ -174,21 +133,15 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        const submitButton =
-            form.querySelector('button[type="submit"]');
+        const submitButton = form.querySelector('button[type="submit"]');
 
         try {
             submitButton.disabled = true;
             submitButton.textContent = "Submitting...";
-
-            showMessage(
-                "Your application is being submitted...",
-                true
-            );
+            showMessage("Your application is being submitted...", true);
 
             const formData = new FormData(form);
 
-            /* ✅ Authorization header HATA DIYA - sirf apikey */
             const response = await fetch(FUNCTION_URL, {
                 method: "POST",
                 headers: {
@@ -200,24 +153,16 @@ document.addEventListener("DOMContentLoaded", () => {
             const result = await response.json();
 
             if (!response.ok || !result.success) {
-                throw new Error(
-                    result.message || "Submission failed."
-                );
+                throw new Error(result.message || "Submission failed.");
             }
 
-            showMessage(
-                "Congratulations! Your Volunteer Application has been submitted successfully.",
-                true
-            );
-
+            showMessage("Congratulations! Your Volunteer Application has been submitted successfully.", true);
             form.reset();
             updateUniversityFields();
 
         } catch (error) {
             console.error("SYLF Volunteer Error:", error);
-            showMessage(
-                error.message || "Something went wrong. Please try again."
-            );
+            showMessage(error.message || "Something went wrong. Please try again.");
         } finally {
             submitButton.disabled = false;
             submitButton.textContent = "Submit Application";
