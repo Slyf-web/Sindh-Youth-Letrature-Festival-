@@ -3,552 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Network Membership | SYLF — Celebrating Youth, Inspiring Literature</title>
-<meta name="description" content="Explore membership, institutional collaboration and provincial network opportunities with Sindh Youth Literature Festival.">
+<title>Network Membership | SYLF</title>
 <meta name="theme-color" content="#1a1a4e">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
-
 <style>
-:root{
-  --indigo:#1a1a4e;
-  --indigo-deep:#0e0e2c;
-  --crimson:#b8243c;
-  --crimson-bright:#d92e4a;
-  --cream:#faf3e8;
-  --cream-warm:#f4e9d4;
-  --gold:#d4a04c;
-  --gold-light:#e8c176;
-  --white:#ffffff;
-  --ink:#151520;
-  --muted:#6b6b7e;
-  --line:rgba(26,26,78,.12);
-  --serif:'Times New Roman', Times, 'Noto Nastaliq Urdu', serif;
-  --sans:'Times New Roman', Times, serif;
-}
+:root{--indigo:#1a1a4e;--indigo-deep:#0e0e2c;--crimson:#b8243c;--cream:#faf3e8;--cream-warm:#f4e9d4;--gold:#d4a04c;--white:#fff;--ink:#151520;--muted:#6b6b7e;--line:rgba(26,26,78,.12);--serif:'Times New Roman',Times,serif;--sans:'Times New Roman',Times,serif}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65}
 a{text-decoration:none;color:inherit}
-img{max-width:100%;display:block}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .container{width:min(1240px,90%);margin:auto}
-
-h1,h2,h3,h4,h5,h6{
-  font-family:var(--serif);
-  text-transform:uppercase;
-  letter-spacing:1.5px;
-  font-weight:700;
-  line-height:1.15;
-}
-
-.site-header{position:absolute;top:0;left:0;right:0;z-index:1000;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12);background:linear-gradient(to bottom,rgba(14,14,44,.65),transparent)}
-.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo{display:flex;align-items:center;gap:12px;color:var(--cream)}
-.logo-mark{width:44px;height:44px;display:grid;place-items:center;background:var(--crimson);color:var(--cream);font-family:var(--serif);font-size:23px;font-weight:800;position:relative}
-.logo-mark::before,.logo-mark::after{content:"";position:absolute;width:6px;height:6px;background:var(--gold)}
-.logo-mark::before{top:4px;right:4px}
-.logo-mark::after{bottom:4px;left:4px}
-.logo-text strong{display:block;font-family:var(--serif);font-size:21px;font-weight:800;line-height:1;text-transform:uppercase;letter-spacing:2px}
-.logo-text small{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-light)}
-.main-nav{display:flex;align-items:center;gap:20px}
-.main-nav a{font-size:13px;font-weight:600;color:rgba(250,243,232,.88);transition:.25s;text-transform:uppercase;letter-spacing:1px}
-.main-nav a:hover,.main-nav a.active{color:var(--gold-light)}
-.nav-cta{padding:10px 20px;background:var(--crimson);color:var(--cream) !important;font-weight:700 !important;border-radius:2px}
-.nav-cta:hover{background:var(--crimson-bright)}
-.menu-toggle{display:none;color:var(--cream);font-size:26px;padding:6px 10px}
-
-.join-hero{padding:170px 0 100px;color:var(--cream);position:relative;overflow:hidden;background-color:var(--indigo-deep);background-image:radial-gradient(circle at 15% 20%,rgba(184,36,60,.35),transparent 40%),radial-gradient(circle at 85% 80%,rgba(212,160,76,.25),transparent 45%),repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 30px)}
-.join-hero h1{font-family:var(--serif);font-size:clamp(42px,6.5vw,84px);font-weight:800;line-height:1.02;letter-spacing:1.5px;margin-bottom:22px;max-width:900px}
-.join-hero h1 em{font-style:normal;color:var(--gold-light);font-weight:700;position:relative}
-.join-hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;background:var(--crimson-bright)}
-.join-hero p{max-width:660px;font-size:16px;line-height:1.8;color:rgba(250,243,232,.8);margin-bottom:32px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold-light);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:18px}
-.eyebrow::before{content:"◆";color:var(--crimson-bright);font-size:9px}
-.eyebrow-dark{display:inline-flex;align-items:center;gap:10px;color:var(--crimson);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
-.eyebrow-dark::before{content:"◆";color:var(--gold);font-size:9px}
-
-.section{padding:100px 0;position:relative}
-.section-head{text-align:center;max-width:760px;margin:0 auto 55px}
-.section-title{font-family:var(--serif);font-size:clamp(32px,4.6vw,54px);font-weight:700;color:var(--indigo);line-height:1.12;margin-bottom:18px;letter-spacing:1px}
-.section-title em{font-style:normal;color:var(--crimson);border-bottom:3px solid var(--gold)}
-.section-sub{color:var(--muted);font-size:15px;line-height:1.85;max-width:600px;margin:0 auto}
-
-.levels{background:var(--cream-warm)}
-.levels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.level-card{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--gold);padding:36px 28px;transition:.35s;position:relative;overflow:hidden}
-.level-card:hover{transform:translateY(-6px);box-shadow:0 25px 55px rgba(26,26,78,.13);border-top-color:var(--crimson)}
-.level-card .level-label{display:inline-block;color:var(--crimson);background:var(--cream-warm);padding:6px 14px;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
-.level-card h3{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--indigo);line-height:1.3;margin-bottom:12px}
-.level-card p{color:var(--muted);font-size:13.5px;line-height:1.85}
-
-.divisions{background:var(--cream)}
-.divisions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.division{background:var(--white);border:1px solid var(--line);border-left:3px solid var(--crimson);padding:28px 24px;transition:.3s}
-.division:hover{transform:translateY(-4px);box-shadow:0 20px 45px rgba(26,26,78,.12);border-left-color:var(--gold)}
-.division h3{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--indigo);line-height:1.3;margin-bottom:10px}
-.division p{color:var(--muted);font-size:13.5px;line-height:1.8}
-
-.purpose{background:var(--cream-warm)}
-.purpose-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
-.purpose-left p{color:var(--muted);font-size:15px;line-height:1.9;margin-bottom:18px}
-.purpose-left .section-title{font-size:clamp(30px,4vw,46px);line-height:1.15}
-.purpose-list{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--gold);padding:32px 34px;list-style:none}
-.purpose-list li{padding:14px 0 14px 26px;border-bottom:1px solid var(--line);color:#454555;font-size:14.5px;line-height:1.7;position:relative}
-.purpose-list li:last-child{border-bottom:none}
-.purpose-list li::before{content:"◆";position:absolute;left:0;top:14px;color:var(--crimson);font-size:10px}
-
-.process{background:var(--cream)}
-.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.process-card{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--crimson);padding:36px 28px;transition:.35s;position:relative}
-.process-card:hover{transform:translateY(-6px);box-shadow:0 25px 55px rgba(26,26,78,.13);border-top-color:var(--gold)}
-.process-card .process-mark{
-  display:inline-block;
-  color:var(--gold);
-  font-family:var(--serif);
-  font-size:14px;
-  font-weight:700;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  margin-bottom:14px;
-  padding-bottom:10px;
-  border-bottom:1px solid var(--line);
-}
-.process-card h3{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--indigo);line-height:1.3;margin-bottom:12px}
-.process-card p{color:var(--muted);font-size:13.5px;line-height:1.85}
-
-.notice{max-width:900px;margin:50px auto 0;background:var(--white);border-left:4px solid var(--crimson);padding:26px 30px;font-size:14px;line-height:1.9;color:#454555}
-.notice strong{color:var(--indigo);display:block;margin-bottom:8px;font-family:var(--serif);letter-spacing:1px;text-transform:uppercase}
-
-.form-section{background:var(--indigo);color:var(--cream);position:relative;overflow:hidden}
-.form-section::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 15% 20%,rgba(184,36,60,.25),transparent 45%),radial-gradient(circle at 85% 80%,rgba(212,160,76,.2),transparent 45%),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 30px)}
+.join-hero{padding:170px 0 100px;color:var(--cream);background:var(--indigo-deep)}
+.join-hero h1{font-family:var(--serif);font-size:clamp(42px,6.5vw,84px);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:22px;max-width:900px}
+.join-hero h1 em{font-style:normal;color:var(--gold);font-weight:700}
+.join-hero p{max-width:660px;color:rgba(250,243,232,.8)}
+.form-section{background:var(--indigo);color:var(--cream);padding:100px 0;position:relative}
 .form-section .container{position:relative;z-index:1}
-.form-section .section-title{color:var(--cream)}
-.form-section .section-title em{color:var(--gold-light);border-bottom-color:var(--crimson-bright)}
-.form-section .section-sub{color:rgba(250,243,232,.7)}
-.form-section .eyebrow-dark{color:var(--gold-light)}
-
+.section-head{text-align:center;max-width:760px;margin:0 auto 55px}
+.section-title{font-family:var(--serif);font-size:clamp(32px,4.6vw,54px);font-weight:700;color:var(--cream);text-transform:uppercase;margin-bottom:18px}
+.section-title em{font-style:normal;color:var(--gold);border-bottom:3px solid var(--crimson)}
 .form-container{max-width:760px;margin:0 auto;background:var(--white);color:var(--ink);padding:48px 44px;border-top:5px solid var(--crimson);border-radius:6px;box-shadow:0 25px 60px rgba(0,0,0,.3)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
 .form-field{display:grid;gap:8px}
 .form-field.full{grid-column:1/-1}
-.form-field label{color:var(--indigo);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.form-field label{color:var(--indigo);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
 .form-field label .required{color:var(--crimson)}
-.form-field input,.form-field select,.form-field textarea{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:4px;font:inherit;font-size:14.5px;background:var(--cream);color:var(--ink);transition:.25s;font-family:var(--sans)}
+.form-field input,.form-field select,.form-field textarea{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:4px;font:inherit;font-size:14.5px;background:var(--cream);color:var(--ink);-webkit-appearance:none;appearance:none}
 .form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:none;border-color:var(--crimson);background:var(--white);box-shadow:0 0 0 3px rgba(184,36,60,.1)}
 .form-field textarea{resize:vertical;min-height:100px}
-.form-submit{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 32px;background:var(--crimson);color:var(--cream);font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:4px;cursor:pointer;transition:.3s;margin-top:8px;width:100%;font-family:var(--sans)}
-.form-submit:hover:not(:disabled){background:var(--crimson-bright);transform:translateY(-2px);box-shadow:0 15px 35px rgba(184,36,60,.35)}
+.form-submit{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 32px;background:var(--crimson);color:var(--cream);font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:4px;cursor:pointer;width:100%}
+.form-submit:hover:not(:disabled){background:#d92e4a}
 .form-submit:disabled{opacity:.6;cursor:not-allowed}
 #networkMessage{margin-top:18px;padding:14px 18px;border-radius:4px;font-size:14px;font-weight:600;display:none;text-align:center}
-
-.join-cta{background:var(--crimson);color:var(--cream);padding:100px 0;text-align:center;position:relative;overflow:hidden}
-.join-cta::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0,rgba(255,255,255,.05) 1px,transparent 1px,transparent 25px),radial-gradient(circle at 20% 50%,rgba(212,160,76,.25),transparent 40%),radial-gradient(circle at 80% 50%,rgba(26,26,78,.35),transparent 45%)}
-.join-cta .container{position:relative;z-index:1}
-.join-cta .eyebrow{color:var(--gold-light)}
-.join-cta h2{font-family:var(--serif);font-size:clamp(34px,5vw,60px);font-weight:800;line-height:1.1;margin-bottom:20px;letter-spacing:1px}
-.join-cta h2 em{font-style:normal;color:var(--gold-light);border-bottom:3px solid var(--cream)}
-.join-cta p{max-width:600px;margin:0 auto 32px;color:rgba(250,243,232,.88);font-size:15.5px;line-height:1.8}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;font-size:13px;font-weight:700;letter-spacing:1px;transition:.3s;border-radius:2px;text-transform:uppercase}
-.btn-cream{background:var(--cream);color:var(--crimson)}
-.btn-cream:hover{background:var(--white);transform:translateY(-3px)}
-
-.site-footer{background:var(--indigo-deep);color:var(--cream);padding:70px 0 28px}
-.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;padding-bottom:42px;border-bottom:1px solid rgba(250,243,232,.1)}
-.footer-about p{color:rgba(250,243,232,.55);font-size:13px;line-height:1.8;max-width:280px;margin-top:20px}
-.footer-col h4{font-family:var(--serif);font-size:16px;color:var(--gold-light);margin-bottom:18px;text-transform:uppercase;letter-spacing:1.5px}
-.footer-col a{display:block;font-size:13px;color:rgba(250,243,232,.6);margin-bottom:11px;transition:.25s}
-.footer-col a:hover{color:var(--gold-light)}
-.footer-bottom{padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:12px;color:rgba(250,243,232,.45)}
-
-@media(max-width:1050px){
-  .menu-toggle{display:block}
-  .main-nav{display:none;position:absolute;top:82px;left:0;right:0;background:var(--indigo-deep);padding:22px 5%;flex-direction:column;align-items:flex-start;gap:16px;border-top:1px solid rgba(250,243,232,.1)}
-  .main-nav.show{display:flex}
-  .main-nav a{font-size:15px}
-  .levels-grid,.divisions-grid,.process-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:900px){
-  .purpose-grid{grid-template-columns:1fr;gap:35px}
-  .footer-grid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:600px){
-  .join-hero{padding:140px 0 70px}
-  .join-hero h1{font-size:40px;letter-spacing:1px}
-  .section{padding:70px 0}
-  .levels-grid,.divisions-grid,.process-grid{grid-template-columns:1fr}
-  .form-container{padding:32px 24px}
-  .form-grid{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr;gap:30px}
-  .footer-bottom{flex-direction:column;text-align:center}
-}
+@media(max-width:600px){.join-hero{padding:140px 0 70px}.join-hero h1{font-size:40px}.form-container{padding:32px 24px}.form-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<header class="site-header">
-<div class="container nav-wrap">
-  <a href="index.html" class="logo">
-    <span class="logo-mark">S</span>
-    <span class="logo-text">
-      <strong>SYLF</strong>
-      <small>Sindh Youth Literature Festival</small>
-    </span>
-  </a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
-  <nav class="main-nav" id="mainNav">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="festival.html">Festival</a>
-    <a href="programs.html">Programs</a>
-    <a href="speakers.html">Sindh Literature</a>
-    <a href="talent.html">Young Voices</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="archive.html">Archive</a>
-    <a href="volunteer.html">Volunteer</a>
-    <a href="contact.html">Contact</a>
-    <a href="visitor-registration.html" class="nav-cta">Register</a>
-  </nav>
-</div>
-</header>
-
 <section class="join-hero">
 <div class="container">
-  <span class="eyebrow">Organisational Development &amp; Provincial Engagement</span>
   <h1>NETWORK <em>MEMBERSHIP.</em></h1>
-  <p>Building meaningful connections between literary communities, educational institutions, emerging writers and cultural contributors across Sindh through an organised provincial network.</p>
+  <p>Building meaningful connections between literary communities, educational institutions, emerging writers and cultural contributors across Sindh.</p>
 </div>
 </section>
 
-<section class="section levels">
+<section class="form-section">
 <div class="container">
+
+<!-- CLOSED MESSAGE (settings.js controls) -->
+<div id="registrationClosed" style="display:none;"></div>
+
+<!-- FORM -->
+<div id="registrationForm">
   <div class="section-head">
-    <span class="eyebrow-dark">◆ Our Organisational Network</span>
-    <h2 class="section-title">A CONNECTED <em>LITERARY COMMUNITY.</em></h2>
-    <p class="section-sub">The Sindh Youth Literature Festival Provincial Network provides an organisational framework for regional representation, institutional collaboration and community engagement.</p>
-  </div>
-
-  <div class="levels-grid">
-    <article class="level-card">
-      <span class="level-label">PROVINCIAL LEVEL</span>
-      <h3>Provincial Coordination</h3>
-      <p>Strategic coordination, organisational development, provincial communication and supervision of network activities.</p>
-    </article>
-    <article class="level-card">
-      <span class="level-label">DIVISIONAL LEVEL</span>
-      <h3>Divisional Representation</h3>
-      <p>Regional coordination, district engagement and implementation of provincial initiatives within respective divisions.</p>
-    </article>
-    <article class="level-card">
-      <span class="level-label">DISTRICT LEVEL</span>
-      <h3>District Representation</h3>
-      <p>Connecting local literary communities, educational institutions, students and emerging creative contributors.</p>
-    </article>
-    <article class="level-card">
-      <span class="level-label">INSTITUTIONAL LEVEL</span>
-      <h3>University &amp; College Network</h3>
-      <p>Developing institutional relationships and encouraging student participation in literary, educational and cultural activities.</p>
-    </article>
-    <article class="level-card">
-      <span class="level-label">COMMUNITY LEVEL</span>
-      <h3>Literary Contributors</h3>
-      <p>Engaging writers, poets, researchers, readers and individuals contributing to literature and intellectual development.</p>
-    </article>
-    <article class="level-card">
-      <span class="level-label">COLLABORATION</span>
-      <h3>Institutional Partnerships</h3>
-      <p>Encouraging collaboration with educational, literary, cultural and community-based organisations.</p>
-    </article>
-  </div>
-</div>
-</section>
-
-<section class="section divisions">
-<div class="container">
-  <div class="section-head">
-    <span class="eyebrow-dark">◆ Regional Representation</span>
-    <h2 class="section-title">PROVINCIAL <em>COVERAGE.</em></h2>
-    <p class="section-sub">The proposed network structure aims to establish regional coordination throughout the six administrative divisions of Sindh.</p>
-  </div>
-
-  <div class="divisions-grid">
-    <article class="division">
-      <h3>Karachi Division</h3>
-      <p>Regional literary and institutional engagement.</p>
-    </article>
-    <article class="division">
-      <h3>Hyderabad Division</h3>
-      <p>Connecting literary communities and educational institutions.</p>
-    </article>
-    <article class="division">
-      <h3>Mirpurkhas Division</h3>
-      <p>Encouraging regional participation and youth development.</p>
-    </article>
-    <article class="division">
-      <h3>Shaheed Benazirabad Division</h3>
-      <p>Developing district-level literary connections.</p>
-    </article>
-    <article class="division">
-      <h3>Sukkur Division</h3>
-      <p>Promoting institutional and community collaboration.</p>
-    </article>
-    <article class="division">
-      <h3>Larkana Division</h3>
-      <p>Supporting regional literary representation.</p>
-    </article>
-  </div>
-</div>
-</section>
-
-<section class="section purpose">
-<div class="container purpose-grid">
-  <div class="purpose-left">
-    <span class="eyebrow-dark">◆ Purpose &amp; Contribution</span>
-    <h2 class="section-title">BUILDING A STRONGER <em>LITERARY ECOSYSTEM.</em></h2>
-    <p>The provincial network is intended to create sustainable connections between young people, literary personalities, educational institutions and cultural organisations.</p>
-    <p>Its purpose extends beyond event participation. It aims to encourage continuous engagement, knowledge sharing and the development of regional literary communities.</p>
-  </div>
-  <ul class="purpose-list">
-    <li>Literary activities and reading initiatives</li>
-    <li>Creative writing and poetry development</li>
-    <li>Research and literary documentation</li>
-    <li>University and college engagement</li>
-    <li>Regional literary gatherings</li>
-    <li>Youth leadership and intellectual development</li>
-    <li>Institutional and cultural collaboration</li>
-  </ul>
-</div>
-</section>
-
-<section class="section process">
-<div class="container">
-  <div class="section-head">
-    <span class="eyebrow-dark">◆ Organisational Governance</span>
-    <h2 class="section-title">MEMBERSHIP &amp; <em>APPOINTMENT FRAMEWORK.</em></h2>
-    <p class="section-sub">Membership and organisational representation will follow an internal review and approval process.</p>
-  </div>
-
-  <div class="process-grid">
-    <article class="process-card">
-      <span class="process-mark">STEP ONE</span>
-      <h3>Expression of Interest</h3>
-      <p>Interested individuals and institutions may communicate their interest through official SYLF communication channels.</p>
-    </article>
-    <article class="process-card">
-      <span class="process-mark">STEP TWO</span>
-      <h3>Review &amp; Assessment</h3>
-      <p>Relevant qualifications, experience, geographical representation and potential contributions may be assessed.</p>
-    </article>
-    <article class="process-card">
-      <span class="process-mark">STEP THREE</span>
-      <h3>Official Approval</h3>
-      <p>Membership confirmation and organisational appointments will be subject to approval by the authorised SYLF administration.</p>
-    </article>
-  </div>
-
-  <div class="notice">
-    <strong>Organisational Notice</strong>
-    The provincial network structure is a proposed organisational framework. Representation, membership status and appointments are not automatically granted through an expression of interest. All official appointments and membership confirmations remain subject to the organisation's internal approval process.
-  </div>
-</div>
-</section>
-
-<section class="section form-section">
-<div class="container">
-  <div class="section-head">
-    <span class="eyebrow-dark">◆ Application Form</span>
     <h2 class="section-title">JOIN THE <em>NETWORK.</em></h2>
-    <p class="section-sub">Submit your expression of interest to become part of the SYLF Provincial Network.</p>
+    <p style="color:rgba(250,243,232,.7)">Submit your expression of interest to become part of the SYLF Provincial Network.</p>
   </div>
 
   <div class="form-container">
     <form id="networkForm">
       <div class="form-grid">
-
-        <div class="form-field">
-          <label>Full Name <span class="required">*</span></label>
-          <input type="text" name="full_name" required placeholder="Your full name">
-        </div>
-
-        <div class="form-field">
-          <label>Email <span class="required">*</span></label>
-          <input type="email" name="email" required placeholder="you@example.com">
-        </div>
-
-        <div class="form-field">
-          <label>Phone / WhatsApp <span class="required">*</span></label>
-          <input type="tel" name="phone" required placeholder="+92XXXXXXXXXX">
-        </div>
-
-        <div class="form-field">
-          <label>City <span class="required">*</span></label>
-          <input type="text" name="city" required placeholder="Your city">
-        </div>
-
-        <div class="form-field">
-          <label>Division <span class="required">*</span></label>
-          <select name="division" required>
-            <option value="">Select your division</option>
-            <option value="Karachi">Karachi</option>
-            <option value="Hyderabad">Hyderabad</option>
-            <option value="Mirpurkhas">Mirpurkhas</option>
-            <option value="Shaheed Benazirabad">Shaheed Benazirabad</option>
-            <option value="Sukkur">Sukkur</option>
-            <option value="Larkana">Larkana</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label>Profession / Field <span class="required">*</span></label>
-          <input type="text" name="profession" required placeholder="e.g. Poet, Writer, Teacher, Student">
-        </div>
-
-        <div class="form-field full">
-          <label>Literary Interest <span class="required">*</span></label>
-          <select name="interest" required>
-            <option value="">Select your primary interest</option>
-            <option value="Poet">Poet</option>
-            <option value="Writer">Writer</option>
-            <option value="Researcher">Researcher</option>
-            <option value="Teacher">Teacher / Academic</option>
-            <option value="Student">Student</option>
-            <option value="Cultural Contributor">Cultural Contributor</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-
-        <div class="form-field full">
-          <label>Why do you want to join the network? <span class="required">*</span></label>
-          <textarea name="motivation" required placeholder="Tell us briefly about your background and what you hope to contribute..."></textarea>
-        </div>
-
+        <div class="form-field"><label>Full Name <span class="required">*</span></label><input type="text" name="full_name" required placeholder="Your full name"></div>
+        <div class="form-field"><label>Email <span class="required">*</span></label><input type="email" name="email" required placeholder="you@example.com"></div>
+        <div class="form-field"><label>Phone / WhatsApp <span class="required">*</span></label><input type="tel" name="phone" required placeholder="+92XXXXXXXXXX"></div>
+        <div class="form-field"><label>City <span class="required">*</span></label><input type="text" name="city" required placeholder="Your city"></div>
+        <div class="form-field"><label>Division <span class="required">*</span></label><select name="division" required><option value="">Select your division</option><option>Karachi</option><option>Hyderabad</option><option>Mirpurkhas</option><option>Shaheed Benazirabad</option><option>Sukkur</option><option>Larkana</option></select></div>
+        <div class="form-field"><label>Profession / Field <span class="required">*</span></label><input type="text" name="profession" required placeholder="e.g. Poet, Writer"></div>
+        <div class="form-field full"><label>Literary Interest <span class="required">*</span></label><select name="interest" required><option value="">Select your primary interest</option><option>Poet</option><option>Writer</option><option>Researcher</option><option>Teacher / Academic</option><option>Student</option><option>Cultural Contributor</option><option>Other</option></select></div>
+        <div class="form-field full"><label>Why do you want to join? <span class="required">*</span></label><textarea name="motivation" required placeholder="Tell us briefly..."></textarea></div>
       </div>
-
-      <button type="submit" class="form-submit" id="submitBtn">
-        Submit Application →
-      </button>
-
+      <button type="submit" class="form-submit" id="submitBtn">SUBMIT APPLICATION →</button>
       <div id="networkMessage"></div>
     </form>
   </div>
 </div>
-</section>
 
-<section class="join-cta">
-<div class="container">
-  <span class="eyebrow">Connect With SYLF</span>
-  <h2>CONNECT WITH <em>OUR NETWORK.</em></h2>
-  <p>For institutional collaboration, organisational enquiries and information regarding provincial network membership, contact the SYLF administration.</p>
-  <a href="contact.html" class="btn btn-cream">Contact SYLF Administration →</a>
 </div>
 </section>
-
-<footer class="site-footer">
-<div class="container">
-  <div class="footer-grid">
-    <div class="footer-about">
-      <a href="index.html" class="logo">
-        <span class="logo-mark">S</span>
-        <span class="logo-text">
-          <strong>SYLF</strong>
-          <small>Sindh Youth Literature Festival</small>
-        </span>
-      </a>
-      <p>Youth First, Literature Always — empowering young voices, celebrating literary heritage.</p>
-    </div>
-
-    <div class="footer-col">
-      <h4>Explore</h4>
-      <a href="about.html">About Us</a>
-      <a href="festival.html">The Festival</a>
-      <a href="programs.html">Programs</a>
-      <a href="speakers.html">Sindh Literature</a>
-      <a href="talent.html">Young Voices</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="archive.html">Archive</a>
-    </div>
-
-    <div class="footer-col">
-      <h4>Get Involved</h4>
-      <a href="visitor-registration.html">Registration</a>
-      <a href="volunteer.html">Volunteer</a>
-      <a href="network.html">Network</a>
-      <a href="join-network.html">Join Network</a>
-      <a href="sponsors.html">Sponsors</a>
-    </div>
-
-    <div class="footer-col">
-      <h4>Information</h4>
-      <a href="contact.html">Contact Us</a>
-      <a href="about.html">Our Mission</a>
-      <a href="festival.html">Festival Info</a>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>© <span id="year"></span> Sindh Youth Literature Festival. All rights reserved.</p>
-    <p>Crafted with ◆ for the youth of Sindh</p>
-  </div>
-</div>
-</footer>
 
 <script src="config.js"></script>
-<script>
-const menuToggle = document.getElementById('menuToggle');
-const mainNav = document.getElementById('mainNav');
-menuToggle.addEventListener('click', () => mainNav.classList.toggle('show'));
-document.querySelectorAll('.main-nav a').forEach(a => {
-  a.addEventListener('click', () => mainNav.classList.remove('show'));
-});
-document.getElementById('year').textContent = new Date().getFullYear();
-
-const SUPABASE_URL = window.SYLF_CONFIG.SUPABASE_URL;
-const SUPABASE_KEY = window.SYLF_CONFIG.SUPABASE_ANON_KEY;
-
-const form = document.getElementById("networkForm");
-const msgBox = document.getElementById("networkMessage");
-
-form.addEventListener("submit", async function(e){
-  e.preventDefault();
-  const btn = document.getElementById("submitBtn");
-  const originalText = btn.textContent;
-  btn.disabled = true;
-  btn.textContent = "SUBMITTING...";
-
-  const formData = new FormData(form);
-  const payload = {};
-  formData.forEach((v, k) => payload[k] = v.trim());
-
-  try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/network-submit`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY },
-      body: JSON.stringify(payload)
-    });
-    const result = await res.json();
-    if (!res.ok) throw new Error(result.error || result.message || "Submission failed.");
-
-    msgBox.style.display = "block";
-    msgBox.style.background = "#e8f5e9";
-    msgBox.style.color = "#176b35";
-    msgBox.textContent = `Application submitted successfully! Your Application Code: ${result.application_code}`;
-    form.reset();
-
-  } catch (err) {
-    msgBox.style.display = "block";
-    msgBox.style.background = "#ffe8e8";
-    msgBox.style.color = "#a40000";
-    msgBox.textContent = err.message || "Something went wrong.";
-  } finally {
-    btn.disabled = false;
-    btn.textContent = originalText;
-  }
-});
-</script>
-
+<script src="settings.js"></script>
+<script src="join-network.js"></script>
 </body>
 </html>
