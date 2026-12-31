@@ -1,14 +1,35 @@
 /* ==========================================
    SYLF — SETTINGS LOADER
    Complete: Registration + Volunteer + Network
-   Immediate form hiding + Beautiful closed messages
+   Immediate hide + Closed messages
 ========================================== */
+
+(function() {
+  /* === FORCE HIDE FORMS IMMEDIATELY (before Supabase loads) === */
+  const isRegPage = location.pathname.includes('visitor-registration');
+  const isVolPage = location.pathname.includes('volunteer-application');
+  const isNetPage = location.pathname.includes('join-network');
+
+  if (isRegPage || isVolPage || isNetPage) {
+    const hideForm = () => {
+      const formDiv = document.getElementById('registrationForm');
+      if (formDiv) formDiv.style.display = 'none';
+    };
+
+    hideForm();
+    document.addEventListener('DOMContentLoaded', hideForm);
+    setTimeout(hideForm, 50);
+    setTimeout(hideForm, 200);
+    setTimeout(hideForm, 500);
+    setTimeout(hideForm, 1000);
+  }
+})();
 
 (async function loadSylfSettings() {
   try {
     const config = window.SYLF_CONFIG;
     if (!config || !window.supabase) {
-      console.log('SYLF Settings: config or supabase not loaded');
+      console.log('SYLF Settings: config not loaded');
       return;
     }
 
@@ -17,31 +38,18 @@
       config.SUPABASE_ANON_KEY
     );
 
-    /* === PAGE DETECTION === */
-    const isRegPage = location.pathname.includes('visitor-registration');
-    const isVolPage = location.pathname.includes('volunteer-application');
-    const isNetPage = location.pathname.includes('join-network');
-
-    /* === IMMEDIATELY HIDE FORMS (before loading settings) === */
-    if (isRegPage || isVolPage || isNetPage) {
-      const formDiv = document.getElementById('registrationForm');
-      if (formDiv) {
-        formDiv.style.display = 'none';
-      }
-    }
-
-    /* === LOAD SETTINGS FROM SUPABASE === */
     const { data, error } = await db.from('site_settings').select('*');
     if (error || !data) {
-      console.log('SYLF Settings: unable to load settings');
-      /* === FALLBACK: Show form if settings fail === */
-      const formDiv = document.getElementById('registrationForm');
-      if (formDiv) formDiv.style.display = 'block';
+      console.log('SYLF Settings: unable to load');
       return;
     }
 
     const settings = {};
     data.forEach(s => { settings[s.setting_key] = s.setting_value; });
+
+    const isRegPage = location.pathname.includes('visitor-registration');
+    const isVolPage = location.pathname.includes('volunteer-application');
+    const isNetPage = location.pathname.includes('join-network');
 
     /* ==========================================
        CLOSED MESSAGE TEMPLATE
@@ -62,7 +70,6 @@
           position: relative;
           overflow: hidden;
         ">
-          <!-- Top Ajrak pattern strip -->
           <div style="
             position: absolute;
             top: 0; left: 0; right: 0;
@@ -75,7 +82,6 @@
               #b8243c 80%, #b8243c 100%);
           "></div>
 
-          <!-- Icon -->
           <div style="
             width: 110px;
             height: 110px;
@@ -92,7 +98,6 @@
             border: 3px solid #d4a04c;
           ">${icon}</div>
 
-          <!-- Notice badge -->
           <div style="
             display: inline-block;
             padding: 8px 20px;
@@ -108,7 +113,6 @@
             font-family: 'Times New Roman', serif;
           ">NOTICE</div>
 
-          <!-- Title -->
           <h2 style="
             font-family: 'Times New Roman', serif;
             font-size: 36px;
@@ -120,7 +124,6 @@
             margin-bottom: 20px;
           ">${title}</h2>
 
-          <!-- Divider -->
           <div style="
             width: 80px;
             height: 3px;
@@ -128,7 +131,6 @@
             margin: 0 auto 24px;
           "></div>
 
-          <!-- Message -->
           <p style="
             font-family: 'Times New Roman', serif;
             font-size: 16px;
@@ -138,7 +140,6 @@
             margin: 0 auto 32px;
           ">${message}</p>
 
-          <!-- Buttons -->
           <div style="
             display: flex;
             gap: 14px;
@@ -182,7 +183,6 @@
             ">CONTACT US →</a>
           </div>
 
-          <!-- Footer note -->
           <div style="
             margin-top: 40px;
             padding-top: 24px;
@@ -194,7 +194,6 @@
             letter-spacing: 1px;
           ">Youth First, Literature Always</div>
 
-          <!-- Bottom Ajrak pattern strip -->
           <div style="
             position: absolute;
             bottom: 0; left: 0; right: 0;
@@ -210,9 +209,7 @@
       `;
     }
 
-    /* ==========================================
-       REGISTRATION PAGE
-    ========================================== */
+    /* === REGISTRATION PAGE === */
     if (isRegPage) {
       const closedDiv = document.getElementById('registrationClosed');
       const formDiv = document.getElementById('registrationForm');
@@ -232,9 +229,7 @@
       }
     }
 
-    /* ==========================================
-       VOLUNTEER PAGE
-    ========================================== */
+    /* === VOLUNTEER PAGE === */
     if (isVolPage) {
       const closedDiv = document.getElementById('registrationClosed');
       const formDiv = document.getElementById('registrationForm');
@@ -254,9 +249,7 @@
       }
     }
 
-    /* ==========================================
-       NETWORK PAGE
-    ========================================== */
+    /* === NETWORK PAGE === */
     if (isNetPage) {
       const closedDiv = document.getElementById('registrationClosed');
       const formDiv = document.getElementById('registrationForm');
@@ -276,9 +269,7 @@
       }
     }
 
-    /* ==========================================
-       UPDATE CONTACT INFO
-    ========================================== */
+    /* === UPDATE CONTACT INFO === */
     document.querySelectorAll('[data-contact-email]').forEach(el => {
       if (settings.contact_email) el.textContent = settings.contact_email;
     });
@@ -294,9 +285,7 @@
       }
     });
 
-    /* ==========================================
-       UPDATE FESTIVAL INFO
-    ========================================== */
+    /* === UPDATE FESTIVAL INFO === */
     document.querySelectorAll('[data-festival-name]').forEach(el => {
       if (settings.festival_name) el.textContent = settings.festival_name;
     });
@@ -311,8 +300,5 @@
 
   } catch (err) {
     console.error('SYLF Settings error:', err);
-    /* === FALLBACK: Show form if any error === */
-    const formDiv = document.getElementById('registrationForm');
-    if (formDiv) formDiv.style.display = 'block';
   }
 })();
