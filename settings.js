@@ -1,6 +1,6 @@
 /* ==========================================
    SYLF — SETTINGS LOADER
-   Beautiful Closed/Open Messages
+   Applied to all public pages
 ========================================== */
 
 (async function loadSylfSettings() {
@@ -61,7 +61,7 @@
             background: linear-gradient(135deg, #1a1a4e 0%, #0e0e2c 100%);
             color: #d4a04c;
             border-radius: 50%;
-            font-family: 'Playfair Display', serif;
+            font-family: 'Times New Roman', serif;
             font-size: 52px;
             font-weight: 800;
             box-shadow: 0 15px 40px rgba(26,26,78,.35);
@@ -84,12 +84,12 @@
             text-transform: uppercase;
             color: #b8243c;
             margin-bottom: 20px;
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Times New Roman', serif;
           ">NOTICE</div>
 
           <!-- Title -->
           <h2 style="
-            font-family: 'Playfair Display', serif;
+            font-family: 'Times New Roman', serif;
             font-size: 36px;
             font-weight: 800;
             color: #1a1a4e;
@@ -109,7 +109,7 @@
 
           <!-- Message -->
           <p style="
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Times New Roman', serif;
             font-size: 16px;
             line-height: 1.9;
             color: #454555;
@@ -133,7 +133,7 @@
               background: #b8243c;
               color: #faf3e8;
               text-decoration: none;
-              font-family: 'DM Sans', sans-serif;
+              font-family: 'Times New Roman', serif;
               font-size: 13px;
               font-weight: 800;
               letter-spacing: 1px;
@@ -152,7 +152,7 @@
               background: #ffffff;
               color: #1a1a4e;
               text-decoration: none;
-              font-family: 'DM Sans', sans-serif;
+              font-family: 'Times New Roman', serif;
               font-size: 13px;
               font-weight: 800;
               letter-spacing: 1px;
@@ -168,25 +168,12 @@
             margin-top: 40px;
             padding-top: 24px;
             border-top: 1px solid rgba(26,26,78,.1);
-            font-family: 'Playfair Display', serif;
+            font-family: 'Times New Roman', serif;
             font-size: 13px;
             font-style: italic;
             color: #d4a04c;
             letter-spacing: 1px;
           ">Youth First, Literature Always</div>
-
-          <!-- Bottom Ajrak pattern strip -->
-          <div style="
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            height: 6px;
-            background: linear-gradient(90deg,
-              #b8243c 0%, #b8243c 20%,
-              #d4a04c 20%, #d4a04c 40%,
-              #1a1a4e 40%, #1a1a4e 60%,
-              #d4a04c 60%, #d4a04c 80%,
-              #b8243c 80%, #b8243c 100%);
-          "></div>
         </div>
       `;
     }
@@ -207,16 +194,6 @@
             settings.registration_message || 'Audience registration is currently closed. Please check back soon or contact us for more information.',
             '◆'
           );
-        } else {
-          // Fallback — replace container
-          const container = document.querySelector('.reg-container');
-          if (container) {
-            container.innerHTML = closedMessage(
-              'REGISTRATION CLOSED',
-              settings.registration_message || 'Audience registration is currently closed. Please check back soon.',
-              '◆'
-            );
-          }
         }
       }
     }
@@ -226,9 +203,13 @@
     ========================================== */
     if (settings.volunteer_open === 'false') {
       if (location.pathname.includes('volunteer-application')) {
-        const container = document.querySelector('.form-container');
-        if (container) {
-          container.innerHTML = closedMessage(
+        const closedDiv = document.getElementById('registrationClosed');
+        const formDiv = document.getElementById('registrationForm');
+
+        if (closedDiv && formDiv) {
+          formDiv.style.display = 'none';
+          closedDiv.style.display = 'block';
+          closedDiv.innerHTML = closedMessage(
             'APPLICATIONS CLOSED',
             settings.volunteer_message || 'Volunteer applications are currently closed. Please check back soon or contact us for more information.',
             '✦'
@@ -242,9 +223,13 @@
     ========================================== */
     if (settings.network_open === 'false') {
       if (location.pathname.includes('join-network')) {
-        const container = document.querySelector('.form-container');
-        if (container) {
-          container.innerHTML = closedMessage(
+        const closedDiv = document.getElementById('registrationClosed');
+        const formDiv = document.getElementById('registrationForm');
+
+        if (closedDiv && formDiv) {
+          formDiv.style.display = 'none';
+          closedDiv.style.display = 'block';
+          closedDiv.innerHTML = closedMessage(
             'NETWORK CLOSED',
             settings.network_message || 'Network membership is currently closed. Please check back soon or contact us for more information.',
             '◆'
@@ -295,7 +280,6 @@
 
       if (anns && anns.length > 0) {
         const ann = anns[0];
-        // Show only on homepage
         if (location.pathname === '/' || location.pathname.includes('index.html')) {
           const banner = document.createElement('div');
           banner.id = 'announcementBanner';
@@ -311,7 +295,7 @@
             padding: 20px 24px;
             box-shadow: 0 15px 45px rgba(26,26,78,.2);
             z-index: 9999;
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Times New Roman', serif;
           `;
           banner.innerHTML = `
             <button onclick="this.parentElement.remove()" style="
@@ -333,7 +317,7 @@
               margin-bottom: 6px;
             ">${ann.priority === 'urgent' ? '◆ URGENT' : ann.priority === 'high' ? '◆ ANNOUNCEMENT' : '◆ UPDATE'}</div>
             <div style="
-              font-family: 'Playfair Display', serif;
+              font-family: 'Times New Roman', serif;
               font-size: 17px;
               font-weight: 700;
               color: #1a1a4e;
@@ -348,7 +332,6 @@
           `;
           document.body.appendChild(banner);
 
-          // Auto dismiss after 10 seconds
           setTimeout(() => {
             const b = document.getElementById('announcementBanner');
             if (b) b.remove();
