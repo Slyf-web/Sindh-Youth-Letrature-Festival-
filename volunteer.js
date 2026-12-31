@@ -53,4 +53,62 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
         </div>
         <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px;">
-          <a href="https://wa.me/923243572874" target="_blank" rel="noopener" style="display:
+          <a href="https://wa.me/923243572874" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;padding:14px 28px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;border-radius:4px;">WhatsApp Us →</a>
+          <a href="index.html" style="display:inline-flex;align-items:center;justify-content:center;padding:14px 28px;background:#b8243c;color:#fff;text-decoration:none;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;border-radius:4px;">Back to Home →</a>
+        </div>
+      </div>
+      <style>@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}</style>
+    `;
+    container.innerHTML = html;
+  }
+
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const first = form.querySelector('[name="first_choice"]')?.value || "";
+    const second = form.querySelector('[name="second_choice"]')?.value || "";
+    const third = form.querySelector('[name="third_choice"]')?.value || "";
+    if (new Set([first, second, third]).size !== 3) { showMessage("Please select three different committees."); return; }
+
+    const consent = form.querySelector('[name="consent"]');
+    if (!consent.checked) { showMessage("Please accept the declaration."); return; }
+
+    if (!/^\d{5}-\d{7}-\d{1}$/.test(cnic.value)) { showMessage("Please enter a valid CNIC number (xxxxx-xxxxxxx-x)."); return; }
+    if (!/^03\d{9}$/.test(phone.value)) { showMessage("Please enter a valid Pakistani mobile number (03xxxxxxxxx)."); return; }
+
+    const qualification = form.querySelector('[name="qualification"]');
+    if (qualification?.value === "University Student") {
+      const uc = form.querySelector('[name="university_card"]');
+      if (!uc?.files?.length) { showMessage("Please upload your University ID Card."); return; }
+    }
+
+    const files = form.querySelectorAll('input[type="file"]');
+    for (const input of files) {
+      if (!input.files.length && input.required) { showMessage("Please upload all required documents."); return; }
+      if (input.files.length) {
+        const file = input.files[0];
+        if (file.size > 5 * 1024 * 1024) { showMessage("Maximum image size is 5 MB."); return; }
+        if (!["image/jpeg","image/png","image/webp"].includes(file.type)) { showMessage("Only JPG, PNG and WEBP images are allowed."); return; }
+      }
+    }
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    try {
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
+      showMessage("Your application is being submitted...", true);
+      const formData = new FormData(form);
+      const userName = formData.get('full_name') || 'Volunteer';
+      const response = await fetch(FUNCTION_URL, { method: "POST", headers: { "apikey": SUPABASE_KEY }, body: formData });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Submission failed.");
+      showSuccessScreen(userName, result.application_id);
+    } catch (error) {
+      console.error("SYLF Volunteer Error:", error);
+      showMessage(error.message || "Something went wrong. Please try again.");
+      submitButton.disabled = false;
+      submitButton.textContent = "SUBMIT APPLICATION →";
+    }
+  });
+});
