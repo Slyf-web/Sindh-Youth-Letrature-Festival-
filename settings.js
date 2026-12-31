@@ -1,12 +1,15 @@
 /* ==========================================
    SYLF — SETTINGS LOADER
-   Applied to all public pages
+   Complete Settings System
 ========================================== */
 
 (async function loadSylfSettings() {
   try {
     const config = window.SYLF_CONFIG;
-    if (!config || !window.supabase) return;
+    if (!config || !window.supabase) {
+      console.log('SYLF Settings: config or supabase not loaded');
+      return;
+    }
 
     const db = window.supabase.createClient(
       config.SUPABASE_URL,
@@ -14,7 +17,10 @@
     );
 
     const { data, error } = await db.from('site_settings').select('*');
-    if (error || !data) return;
+    if (error || !data) {
+      console.log('SYLF Settings: unable to load settings');
+      return;
+    }
 
     const settings = {};
     data.forEach(s => { settings[s.setting_key] = s.setting_value; });
@@ -38,7 +44,6 @@
           position: relative;
           overflow: hidden;
         ">
-          <!-- Top Ajrak pattern strip -->
           <div style="
             position: absolute;
             top: 0; left: 0; right: 0;
@@ -51,7 +56,6 @@
               #b8243c 80%, #b8243c 100%);
           "></div>
 
-          <!-- Icon -->
           <div style="
             width: 110px;
             height: 110px;
@@ -71,7 +75,6 @@
             ${icon}
           </div>
 
-          <!-- Label -->
           <div style="
             display: inline-block;
             padding: 8px 20px;
@@ -87,7 +90,6 @@
             font-family: 'Times New Roman', serif;
           ">NOTICE</div>
 
-          <!-- Title -->
           <h2 style="
             font-family: 'Times New Roman', serif;
             font-size: 36px;
@@ -99,7 +101,6 @@
             margin-bottom: 20px;
           ">${title}</h2>
 
-          <!-- Divider -->
           <div style="
             width: 80px;
             height: 3px;
@@ -107,7 +108,6 @@
             margin: 0 auto 24px;
           "></div>
 
-          <!-- Message -->
           <p style="
             font-family: 'Times New Roman', serif;
             font-size: 16px;
@@ -117,7 +117,6 @@
             margin: 0 auto 32px;
           ">${message}</p>
 
-          <!-- Buttons -->
           <div style="
             display: flex;
             gap: 14px;
@@ -163,7 +162,6 @@
             ">Contact Us →</a>
           </div>
 
-          <!-- Footer note -->
           <div style="
             margin-top: 40px;
             padding-top: 24px;
@@ -244,9 +242,11 @@
     document.querySelectorAll('[data-contact-email]').forEach(el => {
       if (settings.contact_email) el.textContent = settings.contact_email;
     });
+
     document.querySelectorAll('[data-contact-phone]').forEach(el => {
       if (settings.contact_phone) el.textContent = settings.contact_phone;
     });
+
     document.querySelectorAll('[data-whatsapp]').forEach(el => {
       if (settings.contact_phone) {
         const phone = settings.contact_phone.replace(/[^0-9]/g, '');
@@ -260,87 +260,14 @@
     document.querySelectorAll('[data-festival-name]').forEach(el => {
       if (settings.festival_name) el.textContent = settings.festival_name;
     });
+
     document.querySelectorAll('[data-festival-dates]').forEach(el => {
       if (settings.festival_dates) el.textContent = settings.festival_dates;
     });
+
     document.querySelectorAll('[data-festival-venue]').forEach(el => {
       if (settings.festival_venue) el.textContent = settings.festival_venue;
     });
-
-    /* ==========================================
-       ANNOUNCEMENTS BANNER
-    ========================================== */
-    try {
-      const { data: anns } = await db
-        .from('announcements')
-        .select('*')
-        .eq('is_active', true)
-        .order('created_at', { ascending: false })
-        .limit(1);
-
-      if (anns && anns.length > 0) {
-        const ann = anns[0];
-        if (location.pathname === '/' || location.pathname.includes('index.html')) {
-          const banner = document.createElement('div');
-          banner.id = 'announcementBanner';
-          banner.style.cssText = `
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            max-width: 420px;
-            background: #ffffff;
-            border: 1px solid rgba(26,26,78,.15);
-            border-left: 5px solid ${ann.priority === 'urgent' ? '#b8243c' : ann.priority === 'high' ? '#d4a04c' : '#1a1a4e'};
-            border-radius: 6px;
-            padding: 20px 24px;
-            box-shadow: 0 15px 45px rgba(26,26,78,.2);
-            z-index: 9999;
-            font-family: 'Times New Roman', serif;
-          `;
-          banner.innerHTML = `
-            <button onclick="this.parentElement.remove()" style="
-              position: absolute;
-              top: 10px;
-              right: 12px;
-              background: none;
-              border: none;
-              font-size: 18px;
-              color: #6b6b7e;
-              cursor: pointer;
-            ">×</button>
-            <div style="
-              font-size: 10px;
-              font-weight: 800;
-              letter-spacing: 2px;
-              text-transform: uppercase;
-              color: ${ann.priority === 'urgent' ? '#b8243c' : ann.priority === 'high' ? '#d4a04c' : '#1a1a4e'};
-              margin-bottom: 6px;
-            ">${ann.priority === 'urgent' ? '◆ URGENT' : ann.priority === 'high' ? '◆ ANNOUNCEMENT' : '◆ UPDATE'}</div>
-            <div style="
-              font-family: 'Times New Roman', serif;
-              font-size: 17px;
-              font-weight: 700;
-              color: #1a1a4e;
-              margin-bottom: 6px;
-              line-height: 1.3;
-            ">${ann.title}</div>
-            <div style="
-              font-size: 13px;
-              color: #454555;
-              line-height: 1.6;
-            ">${ann.content}</div>
-          `;
-          document.body.appendChild(banner);
-
-          setTimeout(() => {
-            const b = document.getElementById('announcementBanner');
-            if (b) b.remove();
-          }, 10000);
-        }
-      }
-    } catch(e) {
-      console.log('Announcements not loaded');
-    }
 
   } catch (err) {
     console.error('SYLF Settings error:', err);
