@@ -1,82 +1,48 @@
-const SUPABASE_URL = "https://ixebadhefgraosxamure.supabase.co";
+/* ==========================================
+   SYLF — NETWORK SUBMISSION
+========================================== */
 
-const SUPABASE_KEY =
-  "sb_publishable_-VqtiLQQuMvcc3qzbsSWig_AT2yRmav";
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("networkForm");
+  if (!form) return;
 
-const form = document.getElementById("networkForm");
+  const SUPABASE_URL = "https://ixebadhefgraosxamure.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_-VqtiLQQuMvcc3qzbsSWig_AT2yRmav";
+  const FUNCTION_URL = `${SUPABASE_URL}/functions/v1/network-submit`;
+  const msgBox = document.getElementById("networkMessage");
 
-if (form) {
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    const submitButton = form.querySelector(
-      'button[type="submit"], input[type="submit"]'
-    );
-
-    const originalText = submitButton
-      ? submitButton.textContent
-      : "";
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+    const originalText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "SUBMITTING...";
 
     const formData = new FormData(form);
-    const application = {};
-
-    formData.forEach((value, key) => {
-      application[key] = value.trim();
-    });
-
-    const messageBox = document.getElementById("networkMessage");
-
-    function showMessage(message, success = false) {
-      if (messageBox) {
-        messageBox.textContent = message;
-        messageBox.style.display = "block";
-        messageBox.style.color = success ? "green" : "red";
-      } else {
-        alert(message);
-      }
-    }
-
-    if (submitButton) {
-      submitButton.disabled = true;
-      submitButton.textContent = "Submitting...";
-    }
+    const payload = {};
+    formData.forEach((v, k) => payload[k] = v.trim());
 
     try {
-      const response = await fetch(
-        `${SUPABASE_URL}/functions/v1/network-submit`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "apikey": SUPABASE_KEY
-          },
-          body: JSON.stringify(application)
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.error || result.message || "Submission failed."
-        );
-      }
-
-      showMessage(
-        `Application submitted successfully! Your Application Code: ${result.application_code}`,
-        true
-      );
-
+      const res = await fetch(FUNCTION_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY },
+        body: JSON.stringify(payload)
+      });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.error || result.message || "Submission failed.");
+      msgBox.style.display = "block";
+      msgBox.style.background = "#e8f5e9";
+      msgBox.style.color = "#176b35";
+      msgBox.textContent = `Application submitted successfully! Your Application Code: ${result.application_code}`;
       form.reset();
-
-    } catch (error) {
-      console.error("Network submission error:", error);
-      showMessage(error.message || "Something went wrong.");
+    } catch (err) {
+      msgBox.style.display = "block";
+      msgBox.style.background = "#ffe8e8";
+      msgBox.style.color = "#a40000";
+      msgBox.textContent = err.message || "Something went wrong.";
     } finally {
-      if (submitButton) {
-        submitButton.disabled = false;
-        submitButton.textContent = originalText || "Submit Application";
-      }
+      btn.disabled = false;
+      btn.textContent = originalText;
     }
   });
-}
+});
